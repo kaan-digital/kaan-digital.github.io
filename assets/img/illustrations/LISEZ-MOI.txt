@@ -1,0 +1,4 @@
+Déposez ici les images d'illustration du site KAAN DIGITAL.
+Le nom de chaque fichier doit être EXACTEMENT celui indiqué dans le fichier
+« PROMPTS_IMAGES_KAAN_DIGITAL_v2 » (minuscules, sans accents, en .jpg).
+Dès qu'un fichier est présent, il remplace automatiquement l'emplacement « Image à venir ».

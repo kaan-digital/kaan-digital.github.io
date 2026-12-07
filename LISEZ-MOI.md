@@ -1,0 +1,132 @@
+# KAAN DIGITAL — Site v4 (05/12/2026)
+
+> Nouveautés de la v4 :
+> - **jade** à la place du doré (`css/tokens.css`) ; lignes de code en filigrane retirées (serpent conservé) ;
+> - **extensions** selon la grille du 04/12/2026 (`js/data.js`) : 01, 02, 03, 04, 06, 07 et 12 commandables ; 05, 08, 09, 10, 11 et 13 « En construction » (sans case ni lien). La 03 remplace la 01 et la 02. Choix du nombre de pages supplémentaires (1 à 5) et de langues (1 ou 2) ;
+> - offre de base : 5 pages + mentions légales + confidentialité (7 pages) ;
+> - **formulaires réels** (contact, devis, accès aux démos) : Web3Forms, puis Formspree en secours, sinon une fenêtre avec vos coordonnées et le message à copier. Sans clé : simulation, signalée à l'écran ;
+> - **pages légales** rédigées (CGV, mentions, confidentialité) avec des passages surlignés [À COMPLÉTER] ;
+> - référencement : `robots.txt`, `sitemap.xml`, adresse canonique, `.nojekyll` pour GitHub Pages.
+>
+> **À renseigner avant la mise en ligne** :
+> 1. `js/data.js`, bloc `KAAN.config` : `email`, `phone`, `whatsapp`, `web3formsKey`, `formspreeId` ;
+> 2. adresse du site : https://creatormex.github.io/kaan-digital/ (déjà renseignée ; à changer dans `index.html`, `robots.txt` et `sitemap.xml` avec un nom de domaine) ;
+> 3. compléter les passages [À COMPLÉTER] des pages légales (`js/pages-main.js`, fonction `K.pages.legal`) et de la page À propos.
+
+## Historique — v3
+
+> Nouveautés de la v3 :
+> - palette bleu nuit et beige avec une touche dorée, en mode clair (beige) et en mode sombre (bleu nuit) ;
+> - nouvelle page « À propos » (photo `assets/img/illustrations/alain.jpg`, textes [À COMPLÉTER] dans `js/pages-main.js`) ;
+> - « Extensions » et « À propos » dans le menu principal ;
+> - pastilles flottantes retirées ;
+> - galerie 3D visible dès l'arrivée sur l'accueil, espaces entre sections réduits de moitié ;
+> - relief et ombres animées sur les cartes ;
+> - images de « Comment ça marche » réduites de moitié ;
+> - filigranes des extensions plus visibles.
+
+## Historique v2
+
+> Nouveautés de la v2 :
+> - fond clair et lumineux par défaut, avec un mode sombre au choix (bouton soleil/lune mémorisé) ;
+> - page « Comment ça marche » refaite : étapes alternées texte/image qui se déroulent au survol, suivi de commande animé jusqu'à « Livré », SEO/GEO illustrés et dépliables, un appel à l'action toutes les 2 sections ;
+> - page Extensions : une mini-animation en code par extension, des emplacements d'images en filigrane, des tarifs marqués provisoires ;
+> - catalogue : un menu « Filtres » discret, en panneau latéral, avec sous-filtres et pastilles retirables ;
+> - images : déposez-les dans `assets/img/illustrations/` avec les noms du fichier « PROMPTS_IMAGES_KAAN_DIGITAL_v2 ».
+
+Site complet en HTML, CSS et JavaScript natifs. Le design s'inspire de la structure de Marketly (Framer) : menu flottant, galerie 3D en arc, cartes de modèles, fiche produit avec récapitulatif fixe, FAQ en accordéon, grand nom en bas de page. Il est habillé aux couleurs de KAAN DIGITAL : graphite doux, acier brossé et jade, avec une touche « développeur ».
+
+## Ouvrir le site
+
+1. Décompressez l'archive en conservant tous les dossiers.
+2. Double-cliquez sur `index.html`. Le site fonctionne sans serveur, grâce à des adresses du type `#/sites/kine-horizon`.
+3. Pour un test plus représentatif, lancez `python3 -m http.server 8000` dans le dossier, puis ouvrez `http://localhost:8000`.
+
+Les polices (Stack Sans Headline, Instrument Serif, Inter, JetBrains Mono) se chargent depuis Google Fonts : une connexion Internet est donc nécessaire pour les afficher.
+
+## Organisation des fichiers
+
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | Point d'entrée, balises SEO, chargement des styles et scripts |
+| `css/tokens.css` | **Couleurs des deux thèmes (clair / sombre)**, polices, tailles : modifier ici pour changer l'identité |
+| `css/interactive.css` | Blocs déroulants, emplacements d'images, suivi de commande, bandeaux d'action, menu de filtres |
+| `css/ext-anim.css` + `js/ext-anim.js` | Mini-animations des extensions |
+| `css/base.css` | Fond (lignes, serpent en filigrane, code), typographie, utilitaires |
+| `css/components.css` | Boutons en relief, menu, cartes, galerie 3D, FAQ, formulaires, modales, pied de page |
+| `css/pages.css` | Styles propres à chaque page (fiche, commande, démo Kiné Horizon…) |
+| `js/data.js` | **Tous les contenus** : modèles, extensions et prix, FAQ, coordonnées, textes SEO/GEO |
+| `js/core.js` | État, calculs de prix, icônes, routeur, SEO dynamique |
+| `js/ui.js` | En-tête, pied de page, cartes, galerie 3D, modales, bandeau cookies |
+| `js/pages-main.js` | Accueil, catalogue, extensions, comment ça marche, FAQ, contact, pages légales |
+| `js/pages-shop.js` | Fiche modèle, commande, confirmation, démonstration Kiné Horizon |
+| `js/main.js` | Démarrage, navigation, interactions globales |
+| `assets/img/` | Logos détourés : versions claires (mode sombre) et `-dark` graphite (mode clair) ; icônes d'onglet |
+| `assets/img/illustrations/` | **Vos images d'illustration**, à déposer avec les noms indiqués |
+| `assets/models/` | Visuels provisoires des modèles (cartes, ordinateur, mobile), avec filigrane « VISUEL MAQUETTE » |
+
+## À renseigner avant publication (`js/data.js`, bloc `KAAN.config`)
+
+- `email` : adresse e-mail professionnelle.
+- `whatsapp` : numéro au format international, sans « + » (ex. 33612345678). Le lien WhatsApp avec message prérempli s'active alors automatiquement.
+- Instagram est déjà renseigné : `kaan.digital.pro`.
+- `showTestimonials: true` : à activer uniquement quand de vrais avis clients, autorisés, seront disponibles.
+
+## Pages et fonctions
+
+- **Accueil :**
+  - accroche et galerie 3D des 9 modèles (défilement de droite à gauche, pause au survol, clic vers la fiche) ;
+  - modèles filtrables par activité et « Voir tous nos modèles » ;
+  - les 4 étapes et les 4 atouts de KAAN DIGITAL ;
+  - tarifs : 499 € d'un côté, extensions de l'autre ;
+  - double bande d'extensions avec un bouton central fixe ;
+  - FAQ abrégée et bloc contact.
+  - La section « Ils nous font confiance » est prête mais **masquée**.
+- **Nos sites (catalogue) :**
+  - 20 emplacements : 9 modèles disponibles et 11 « Bientôt disponible », non commandables ;
+  - recherche, filtres par activité et par style, tri, bouton « Afficher plus de modèles ».
+- **Fiche modèle**, à une adresse propre à chaque modèle (`#/sites/kine-horizon`), avec son titre, sa description et ses données structurées pour le référencement :
+  - grande capture, description commerciale, « idéal pour… » ;
+  - choix des 5 pages, avec alerte en cas de doublon ;
+  - mockups ordinateur, tablette et smartphone ;
+  - extensions en 3 groupes dépliables ;
+  - choix de l'outil de réservation (Cal.com, Calendly, TidyCal) et du paiement (Stripe, PayPal), avec un texte descriptif ;
+  - nombre de langues (1 ou 2) ;
+  - total et acompte calculés en direct ;
+  - récapitulatif fixe à droite et barre de commande en bas sur mobile ;
+  - demande de devis ;
+  - liens vers le modèle précédent et suivant, et 3 suggestions.
+- **Démonstration :**
+  - formulaire de 6 questions, avec un consentement marketing facultatif ;
+  - **démo de 5 pages pour Kiné Horizon** ;
+  - message « en préparation » pour les 8 autres modèles.
+- **Commande :**
+  - coordonnées (dont SIRET facultatif) ;
+  - acompte de 50 % ou paiement intégral ;
+  - carte bancaire (Stripe) ou PayPal ;
+  - acceptation des CGV ;
+  - récapitulatif modifiable.
+- **Confirmation :** numéro de commande, détail des choix, montant payé et solde, bouton « Compléter mon questionnaire ».
+- **Comment ça marche :**
+  - le parcours détaillé et les états de suivi de commande ;
+  - le détail SEO et GEO, avec la mention qu'aucun classement n'est garanti ;
+  - tout ce qui est inclus dans 499 €, et ce qui se passe après la mise en ligne.
+- **Extensions** (page d'information), **FAQ** filtrable par thème, **Contact**, **CGV**, **Mentions légales**, **Confidentialité**, **gestion des cookies** et **page 404**.
+- **Partout :** menu fixe, menu mobile, bouton de retour en haut, apparition au défilement, mouvements réduits si l'utilisateur le demande, navigation au clavier.
+
+## Ce qui est SIMULÉ (rien n'est réellement envoyé)
+
+- Paiements (acompte ou intégral), factures, numéros de commande.
+- Envoi des formulaires **tant que les clés Web3Forms / Formspree ne sont pas renseignées** ; le formulaire de commande reste simulé.
+- E-mails de confirmation, questionnaire Google Forms, suivi Google Sheets.
+- Les choix sont seulement gardés dans le navigateur pendant la session.
+
+Les visuels des modèles sont **provisoires**. Ils seront remplacés par de vraies captures responsive.
+
+## Pour une mise en production
+
+- Paiement sécurisé côté serveur (Stripe, PayPal), facturation conforme.
+- Suivi des commandes (Google Sheets, Apps Script).
+- Pages statiques par modèle avec de vraies adresses (`/sites/kine-horizon`) : aujourd'hui, les pages internes utilisent des adresses `#/…`, que Google indexe mal. Seul l'accueil est dans le sitemap.
+- Version vectorielle (SVG) du logo, captures réelles des modèles.
+- Rédaction et vérification juridique des CGV, des mentions légales et de la politique de confidentialité.

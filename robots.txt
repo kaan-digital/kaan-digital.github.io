@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://creatormex.github.io/kaan-digital/sitemap.xml

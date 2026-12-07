@@ -1,0 +1,167 @@
+/* =========================================================================
+   KAAN DIGITAL v3 — Variables de design
+   Palette : BLEU NUIT + BEIGE, touche JADE (v4).
+   Thème CLAIR par défaut (beige), thème SOMBRE au choix (bleu nuit).
+   Remarque : les variables « --jade-* » gardent leur nom historique mais
+   portent désormais la couleur d'accent (bleu nuit en clair, jade en sombre).
+   ========================================================================= */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  /* Fonds — beige doux, ivoire */
+  --bg: #F6F1E7;
+  --bg-deep: #EEE6D6;
+  --bg-transparent: rgba(246, 241, 231, 0);
+  --surface: #FFFDF8;
+  --surface-2: #F3ECDF;
+  --surface-3: #E9DFCC;
+  --surface-sunk: #F8F3EA;
+  --surface-soft: rgba(255, 253, 248, .75);
+  --field: #FFFDF8;
+  --border: #E3D8C4;
+  --border-2: #D2C3A8;
+  --nav-bg: rgba(255, 253, 248, .8);
+  --nav-bg-scrolled: rgba(255, 253, 248, .94);
+  --panel-bg: #FFFDF8;
+  --overlay-bg: rgba(255, 253, 248, .92);
+  --scrim: rgba(15, 26, 46, .42);
+
+  /* Textes — bleu nuit */
+  --heading: #14213D;
+  --text: #1B2436;
+  --text-2: #4A5163;
+  --text-3: #5E6370;
+  --warn-text: #7A5A00;
+  --danger-text: #B42318;
+
+  /* Accent : bleu nuit (petits textes, remplissages) + jade (grands accents) */
+  --acc: 31, 58, 104;
+  --jade: #1F3A68;
+  --jade-hover: #2A4C85;
+  --jade-grad: linear-gradient(180deg, #2E4C80 0%, #1F3A68 100%);
+  --on-jade: #FFFFFF;
+  --jade-text: #1F3A68;
+  --jade-bright: #1A7A5E;
+  --jade-pale: #1A3157;
+  --jade-soft: rgba(31, 58, 104, .08);
+  --jade-line: rgba(31, 58, 104, .32);
+  --gold: #2A9D7B;
+  --glass-bg: linear-gradient(180deg, rgba(42, 157, 123, .18) 0%, rgba(42, 157, 123, .08) 100%);
+  --glass-text: #14513F;
+  --glass-border: rgba(26, 122, 94, .4);
+
+  /* Métal : acier bleu nuit sur fond beige */
+  --steel-grad: linear-gradient(180deg, #0F1A30 0%, #26395C 55%, #5A6B88 100%);
+  --metal-btn: linear-gradient(180deg, #3D5480 0%, #1F3054 48%, #14213D 52%, #203157 100%);
+  --metal-text: #FFFFFF;
+  --metal-border: rgba(255, 255, 255, .14);
+  --metal-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -2px 0 rgba(0, 0, 0, .25), 0 10px 22px rgba(20, 33, 61, .25), 0 2px 4px rgba(20, 33, 61, .2);
+  --giant-grad: linear-gradient(180deg, #14213D 0%, #8A93A6 60%, rgba(238, 230, 214, 0) 100%);
+
+  /* Décor de fond */
+  --lines: rgba(60, 45, 20, .035);
+  --mark-filter: invert(1) brightness(.35) sepia(.4) hue-rotate(185deg) saturate(2.2);
+  --mark-opacity: .08;
+  --code-color: rgba(31, 58, 104, .2);
+  --blob-1: rgba(214, 184, 132, .30);
+  --blob-2: rgba(90, 120, 180, .13);
+  --blob-3: rgba(255, 250, 238, .6);
+
+  /* Relief : ombres en plusieurs couches, teinte chaude */
+  --sh-color: rgba(60, 42, 15, .12);
+  --shadow: 0 1px 2px rgba(60, 42, 15, .06), 0 6px 16px rgba(60, 42, 15, .07), 0 18px 36px rgba(60, 42, 15, .06);
+  --shadow-lg: 0 2px 4px rgba(60, 42, 15, .06), 0 14px 30px rgba(60, 42, 15, .12), 0 32px 64px rgba(60, 42, 15, .12);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, .95);
+  --logo-light: none;
+  --logo-dark: block;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Fonds — bleu nuit profond */
+  --bg: #0F1A2E;
+  --bg-deep: #0B1424;
+  --bg-transparent: rgba(15, 26, 46, 0);
+  --surface: #16233B;
+  --surface-2: #1C2B47;
+  --surface-3: #243555;
+  --surface-sunk: #132037;
+  --surface-soft: rgba(22, 35, 59, .7);
+  --field: #111D33;
+  --border: #26385A;
+  --border-2: #34486E;
+  --nav-bg: rgba(22, 35, 59, .82);
+  --nav-bg-scrolled: rgba(18, 30, 52, .94);
+  --panel-bg: #16233B;
+  --overlay-bg: rgba(15, 26, 46, .92);
+  --scrim: rgba(5, 10, 20, .7);
+
+  /* Textes — beige clair */
+  --heading: #F6EEDD;
+  --text: #ECE3D1;
+  --text-2: #C3BAA7;
+  --text-3: #A39A88;
+  --warn-text: #E9D9A6;
+  --danger-text: #F2A7A7;
+
+  /* Accent : jade */
+  --acc: 79, 201, 164;
+  --jade: #3DBB95;
+  --jade-hover: #55CDA8;
+  --jade-grad: linear-gradient(180deg, #5BD1AC 0%, #33AA86 100%);
+  --on-jade: #0F1A2E;
+  --jade-text: #6FD6B4;
+  --jade-bright: #7FDDBD;
+  --jade-pale: #B5EBD8;
+  --jade-soft: rgba(79, 201, 164, .12);
+  --jade-line: rgba(79, 201, 164, .45);
+  --gold: #3DBB95;
+  --glass-bg: linear-gradient(180deg, rgba(79, 201, 164, .20) 0%, rgba(79, 201, 164, .08) 100%);
+  --glass-text: #CFF3E6;
+  --glass-border: rgba(79, 201, 164, .5);
+
+  /* Métal : laiton / beige clair sur bleu nuit */
+  --steel-grad: linear-gradient(180deg, #FFF8EA 0%, #E8DCC2 45%, #B9A782 100%);
+  --metal-btn: linear-gradient(180deg, #FBF4E6 0%, #E6D7B9 48%, #CDB88F 52%, #E0CFAD 100%);
+  --metal-text: #14213D;
+  --metal-border: rgba(255, 248, 230, .7);
+  --metal-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0, 0, 0, .18), 0 10px 24px rgba(0, 0, 0, .4), 0 2px 4px rgba(0, 0, 0, .3);
+  --giant-grad: linear-gradient(180deg, #F6EEDD 0%, #A79C86 55%, rgba(11, 20, 36, 0) 100%);
+
+  --lines: rgba(255, 248, 230, .02);
+  --mark-filter: sepia(.5) saturate(1.4);
+  --mark-opacity: .08;
+  --code-color: rgba(221, 191, 132, .16);
+  --blob-1: rgba(201, 162, 98, .12);
+  --blob-2: rgba(70, 110, 190, .14);
+  --blob-3: rgba(255, 248, 230, .025);
+
+  --sh-color: rgba(0, 0, 0, .4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 20px rgba(0, 0, 0, .25), 0 20px 40px rgba(0, 0, 0, .2);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, .3), 0 16px 34px rgba(0, 0, 0, .35), 0 34px 70px rgba(0, 0, 0, .3);
+  --card-inset: inset 0 1px 0 rgba(255, 248, 230, .05);
+  --logo-light: block;
+  --logo-dark: none;
+}
+
+:root {
+  /* Typographie */
+  --font-head: 'Stack Sans Headline', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Mise en page (espaces entre sections réduits de moitié en v3) */
+  --wrap: 1376px;
+  --gutter: 2rem;
+  --section: 56px;
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+@media (max-width: 760px) {
+  :root { --gutter: 1.1rem; --section: 36px; }
+}

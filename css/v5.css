@@ -1,0 +1,126 @@
+/* =========================================================================
+   KAAN DIGITAL v5 — formules, pages cochées, règles des extensions,
+   page Extensions (survol), notice explicative, accompagnement
+   ========================================================================= */
+
+.warn-text { color: var(--warn-text); }
+.ext-num { font-size: .8em; color: var(--jade-text); letter-spacing: .02em; }
+.status.quote { color: var(--warn-text); border-color: var(--border-2); }
+.notice-link { display: inline-flex; align-items: center; gap: 4px; color: var(--jade-text); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+.notice-link:hover { color: var(--heading); }
+.linklike { background: none; border: 0; padding: 0; color: var(--jade-text); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* ---------- Grille des formules (accueil, comment ça marche) ---------- */
+.formula-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.formula-card { padding: 26px 20px 22px; display: flex; flex-direction: column; }
+.formula-card h3 { font-size: 24px; margin-top: 6px; }
+.formula-card .amount { font-size: 40px; margin: 14px 0 6px; }
+.formula-card .amount:not(.steel) { font-size: 28px; color: var(--jade-text); }
+.formula-card .check-list { margin: 16px 0 20px; font-size: 13.5px; gap: 8px; flex: 1; align-content: start; }
+.formula-card .f-num { font-size: 12px; color: var(--text-3); }
+.formula-card .badge { top: 14px; right: 14px; }
+.formula-card.key { border-color: var(--jade-line); }
+@media (max-width: 1180px) { .formula-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .formula-cards { grid-template-columns: 1fr; } }
+
+/* ---------- Choix de la formule (fiche) ---------- */
+.formula-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.formula-opt { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-sunk); cursor: pointer; transition: border-color .2s, background .2s; }
+.formula-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.formula-opt:hover { border-color: var(--border-2); }
+.formula-opt.on { border-color: var(--jade-text); background: rgba(var(--acc), .08); box-shadow: 0 0 0 1px var(--jade-line); }
+.formula-opt:focus-within { outline: 2px solid var(--jade-text); outline-offset: 2px; }
+.formula-opt .f-num { font-size: 11px; color: var(--text-3); }
+.formula-opt b { font-weight: 500; color: var(--heading); font-size: 16px; }
+.formula-opt .f-price { font-family: var(--font-head); font-size: 22px; color: var(--jade-text); }
+.formula-opt small { color: var(--text-3); font-size: 12.5px; line-height: 1.4; }
+.formula-points { margin-top: 18px; }
+@media (max-width: 900px) { .formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Vos pages (cases à cocher) ---------- */
+.pages-check { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 10px; }
+.page-opt { display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-sunk); cursor: pointer; font-size: 14.5px; line-height: 1.45; }
+.page-opt input { width: 18px; height: 18px; accent-color: var(--jade); margin-top: 2px; flex: none; }
+.page-opt b { font-weight: 500; color: var(--text); }
+.page-opt i { color: var(--text-3); font-size: 13px; }
+.page-opt small { color: var(--jade-text); font-size: 11.5px; }
+.page-opt.on { border-color: var(--jade-line); background: rgba(var(--acc), .07); }
+.page-opt.locked { cursor: default; }
+.page-opt.locked:not(.on) { opacity: .55; }
+@media (max-width: 640px) { .pages-check { grid-template-columns: 1fr; } }
+
+/* ---------- Extensions (fiche) : emplacement, bulle d'alerte ---------- */
+.ext-line { display: grid; }
+.ext-row .ext-where { margin-top: 6px; }
+.ext-row .ext-where i { color: var(--text-3); }
+.ext-status.ok { color: var(--jade-text); }
+.ext-status.warn { color: var(--warn-text); }
+.ext-row .ext-bubble { display: none; position: relative; margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: var(--overlay-bg); border: 1px solid var(--warn-text); color: var(--warn-text); font-size: 13px; line-height: 1.45; }
+.ext-row .ext-bubble::before { content: ''; position: absolute; top: -6px; left: 18px; width: 10px; height: 10px; background: inherit; border-left: 1px solid var(--warn-text); border-top: 1px solid var(--warn-text); transform: rotate(45deg); }
+.ext-row .ext-bubble svg { vertical-align: -2px; }
+.ext-row:hover .ext-bubble, .ext-row:focus .ext-bubble, .ext-row:focus-within .ext-bubble { display: block; }
+@media (hover: none) { .ext-row .ext-bubble { display: block; } }
+.ext-row.disabled input { cursor: not-allowed; }
+.ext-quote-ico { color: var(--jade-text); margin-top: 2px; }
+.field-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.field-inline .select { width: auto; min-width: 180px; }
+
+/* ---------- Formule Clé en main : extensions conseillées ---------- */
+.rec-card { border-color: var(--jade-line); }
+.rec-list { list-style: none; padding: 0; margin: 16px 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rec-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--text-2); }
+.rec-list li b { font-weight: 500; color: var(--text); }
+.rec-list li .ext-ico { width: 32px; height: 32px; flex: none; }
+.rec-list li.opt { opacity: .85; }
+@media (max-width: 640px) { .rec-list { grid-template-columns: 1fr; } }
+
+/* ---------- Page Extensions : texte d'introduction et survol ---------- */
+.ext-intro { text-align: center; max-width: 720px; margin: 0 auto 46px; display: grid; gap: 8px; justify-items: center; color: var(--text-2); }
+.ext-intro-title { font-size: 22px; color: var(--heading); font-family: var(--font-head); }
+.ext-intro .btn { margin-top: 10px; }
+.ext-tile .ext-more { display: grid; gap: 8px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .45s var(--ease), opacity .3s; }
+.ext-tile .ext-more p { font-size: 14.5px; color: var(--text-2); }
+.ext-tile .ext-more .ext-where { font-size: 13.5px; color: var(--text-3); }
+.ext-tile:hover .ext-more, .ext-tile:focus .ext-more, .ext-tile:focus-within .ext-more { max-height: 420px; opacity: 1; }
+@media (hover: none) { .ext-tile { cursor: pointer; } }
+.ext-tile h3 .ext-num { margin-right: 4px; }
+
+/* ---------- Notice explicative ---------- */
+.good-to-know { align-items: flex-start; margin-bottom: 26px; }
+.good-to-know ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.notice-toc { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 26px; }
+.notice-toc a { font-family: var(--font-mono); font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); color: var(--text-2); }
+.notice-toc a:hover { border-color: var(--jade-text); color: var(--heading); }
+.notice-card { margin-bottom: 16px; scroll-margin-top: 110px; }
+.notice-card header { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: start; }
+.notice-card h2 { font-size: 22px; }
+.notice-card .notice-price { display: grid; gap: 6px; justify-items: end; text-align: right; }
+.notice-card .notice-price b { font-family: var(--font-head); font-weight: 500; font-size: 20px; color: var(--jade-text); white-space: nowrap; }
+.notice-card .lead-s { margin-top: 14px; color: var(--text-2); }
+.notice-card .check-list { margin-top: 14px; }
+.notice-card .check-list li { display: block; padding-left: 22px; position: relative; }
+.notice-card .check-list li::before { position: absolute; left: 0; }
+.notice-card.flash { animation: kd-flash 1.6s var(--ease); }
+@keyframes kd-flash { 0% { box-shadow: 0 0 0 3px var(--jade-text); } 100% { box-shadow: var(--card-inset), var(--shadow); } }
+@media (max-width: 560px) { .notice-card header { grid-template-columns: auto 1fr; } .notice-card .notice-price { grid-column: 1 / -1; justify-items: start; text-align: left; } }
+
+/* ---------- « Notre accompagnement ne s'arrête pas là » : image ¼, texte à droite au survol ---------- */
+.acc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.acc-card { display: grid; grid-template-columns: 1fr 3fr; gap: 18px; align-items: center; padding: 12px; }
+.acc-card .acc-img { aspect-ratio: 1 / 1; border-radius: 14px; }
+.acc-card .num { font-size: 12px; color: var(--jade-text); }
+.acc-card h3 { font-size: 21px; margin-top: 2px; }
+.acc-card p { max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; color: var(--text-2); font-size: 15px; transition: max-height .45s var(--ease), opacity .3s, margin .3s; }
+.acc-card:hover p, .acc-card:focus p, .acc-card:focus-within p { max-height: 200px; opacity: 1; margin-top: 8px; }
+@media (hover: none) { .acc-card p { max-height: none; opacity: 1; margin-top: 8px; } }
+@media (max-width: 760px) { .acc-grid { grid-template-columns: 1fr; } }
+
+/* Mini-animation de l'extension 11 (fil Instagram / Facebook) */
+.a-insta { display: grid; gap: 6px; width: min(100%, 170px); }
+.a-insta .h { display: inline-flex; gap: 6px; align-items: center; font-size: 11px; color: var(--text-2); }
+.a-insta .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.a-insta .g i { aspect-ratio: 1; border-radius: 6px; background: linear-gradient(135deg, rgba(var(--acc), .55), rgba(var(--acc), .15)); opacity: 0; animation: kd-pop 6s var(--d) infinite; }
+@keyframes kd-pop { 0%, 8% { opacity: 0; transform: scale(.7); } 16%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .a-insta .g i { animation: none; opacity: 1; } }
+
+#rec-block > .card, #rec-block + .card { margin-top: 20px; }

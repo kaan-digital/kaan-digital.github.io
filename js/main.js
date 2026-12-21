@@ -20,7 +20,8 @@
     if (a === 'contact') return K.pages.contact();
     if (a === 'commande') return K.pages.checkout();
     if (a === 'confirmation') return K.pages.confirmation();
-    if (a === 'demo' && b === 'kine-horizon') return K.pages.demo(c || 'accueil');
+    if (a === 'notice') return K.pages.notice(b);
+    if (a === 'demo') { history.replaceState(null, '', '#/sites'); return K.pages.catalog(); }
     if (['cgv', 'mentions-legales', 'confidentialite'].includes(a)) return K.pages.legal(a);
     return K.pages.notFound();
   };

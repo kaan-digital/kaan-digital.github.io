@@ -1,0 +1,40 @@
+/* Design BAT03 « Artisan de quartier » — réglages de style
+   Couleurs de base : principale #1F4E5F · accent #E8833A · fond #F7F4EF · foncé #163843
+   Polices : Outfit + Source Sans 3
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --c-etoiles: #E8833A;
+  --c-urgence: #D8452F;
+  --t-h1: clamp(2.3rem,4.8vw,3.8rem);
+  --t-h2: clamp(1.8rem,3.2vw,2.6rem);
+  --t-h3: 1.25rem;
+  --rayon: 20px;
+  --rayon-btn: 14px;
+  --ombre: 0 2px 4px rgba(22,56,67,.05),0 12px 28px -12px rgba(22,56,67,.18);
+  --ombre-forte: 0 4px 8px rgba(22,56,67,.06),0 28px 56px -22px rgba(22,56,67,.35);
+  --voile-hero: linear-gradient(90deg,rgba(22,56,67,.8),rgba(22,56,67,.2));
+  --espace-section: clamp(3.6rem,7vw,5.6rem);
+  --largeur-max: 1180px;
+  --c-primaire: #1F4E5F;
+  --c-primaire-fonce: #163843;
+  --c-primaire-pale: #E3EDEF;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #B85C1E;
+  --c-accent-sombre: #F2B27C;
+  --c-fond: #F7F4EF;
+  --c-fond-alt: #EFE8DE;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(247,244,239,.92);
+  --c-texte: #26343A;
+  --c-texte-doux: #56656C;
+  --c-titres: #163843;
+  --c-bordure: #E3DDD2;
+  --c-sombre: #163843;
+  --c-sur-sombre: #EAF1F3;
+  --lumiere: rgba(232,131,58,.16);
+  --f-titres: 'Outfit', system-ui, sans-serif;
+  --f-texte: 'Source Sans 3', system-ui, sans-serif;
+  --graisse-titres: 800;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.07;
+}

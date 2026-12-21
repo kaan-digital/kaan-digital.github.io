@@ -1,0 +1,39 @@
+/* Design BIEN01 « Souffle » — réglages de style
+   Couleurs de base : principale #7C8C6C · accent #C67B5C · fond #F6F1E8 · foncé #3D4334
+   Polices : Cormorant Garamond + Jost
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.8rem,6vw,4.8rem);
+  --t-h2: clamp(2.1rem,4vw,3.1rem);
+  --t-h3: 1.55rem;
+  --rayon: 24px;
+  --rayon-btn: 999px;
+  --ombre: 0 2px 6px rgba(61,67,52,.05),0 14px 34px -16px rgba(61,67,52,.22);
+  --ombre-forte: 0 6px 14px rgba(61,67,52,.06),0 30px 60px -26px rgba(61,67,52,.38);
+  --c-etoiles: #C67B5C;
+  --c-urgence: #B5694A;
+  --espace-section: clamp(4rem,8vw,6.4rem);
+  --largeur-max: 1160px;
+  --c-primaire: #7C8C6C;
+  --c-primaire-fonce: #57624C;
+  --c-primaire-pale: #E3E8DA;
+  --c-sur-primaire: #111111;
+  --c-accent: #B5694A;
+  --c-accent-sombre: #E0B096;
+  --c-fond: #F6F1E8;
+  --c-fond-alt: #EFE6D8;
+  --c-surface: #FFFDF8;
+  --c-entete: rgba(246,241,232,0.9);
+  --c-texte: #4A4A3F;
+  --c-texte-doux: #6E6D60;
+  --c-titres: #3D4334;
+  --c-bordure: #E6DCCB;
+  --c-sombre: #3D4334;
+  --c-sur-sombre: #F3EDE2;
+  --lumiere: rgba(198,123,92,.14);
+  --f-titres: 'Cormorant Garamond', Georgia, serif;
+  --f-texte: 'Jost', system-ui, sans-serif;
+  --graisse-titres: 500;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.08;
+}

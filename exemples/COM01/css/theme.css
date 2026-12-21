@@ -1,0 +1,39 @@
+/* Design COM01 « Galerie » — réglages de style
+   Couleurs de base : principale #1F3B33 · accent #B4633A · fond #FFFFFF · foncé #1F3B33
+   Polices : EB Garamond + Inter
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.5rem,5vw,4.3rem);
+  --t-h2: clamp(1.9rem,3.4vw,2.8rem);
+  --t-h3: 1.3rem;
+  --rayon: 0px;
+  --rayon-btn: 0px;
+  --ombre: none;
+  --ombre-forte: 0 20px 40px -28px rgba(31,59,51,.4);
+  --c-etoiles: #B4633A;
+  --c-urgence: #B4633A;
+  --espace-section: clamp(5rem,10vw,8.5rem);
+  --largeur-max: 1200px;
+  --c-primaire: #1F3B33;
+  --c-primaire-fonce: #142822;
+  --c-primaire-pale: #E3EBE7;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #B4633A;
+  --c-accent-sombre: #D99A6C;
+  --c-fond: #FFFFFF;
+  --c-fond-alt: #F4F6F5;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(255,255,255,.96);
+  --c-texte: #24332E;
+  --c-texte-doux: #5B6F68;
+  --c-titres: #1F3B33;
+  --c-bordure: #E3E8E6;
+  --c-sombre: #1F3B33;
+  --c-sur-sombre: #F2E6DA;
+  --lumiere: rgba(192,112,63,0);
+  --f-titres: 'EB Garamond', Georgia, serif;
+  --f-texte: 'Inter', system-ui, sans-serif;
+  --graisse-titres: 500;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.06;
+}

@@ -1,0 +1,39 @@
+/* Design BIEN02 « Silence » — réglages de style
+   Couleurs de base : principale #B9A27E · accent #D8C7A3 · fond #0E1424 · foncé #080C16
+   Polices : Italiana + Jost
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.6rem,5.6vw,4.4rem);
+  --t-h2: clamp(2rem,3.6vw,2.9rem);
+  --t-h3: 1.45rem;
+  --rayon: 18px;
+  --rayon-btn: 999px;
+  --ombre: 0 18px 40px -24px rgba(0,0,0,.7);
+  --ombre-forte: 0 30px 70px -30px rgba(0,0,0,.85);
+  --c-etoiles: #D8C7A3;
+  --c-urgence: #C4664F;
+  --espace-section: clamp(5rem,10vw,8rem);
+  --largeur-max: 1100px;
+  --c-primaire: #B9A27E;
+  --c-primaire-fonce: #A08A66;
+  --c-primaire-pale: #1C2335;
+  --c-sur-primaire: #0E1424;
+  --c-accent: #D8C7A3;
+  --c-accent-sombre: #D8C7A3;
+  --c-fond: #0E1424;
+  --c-fond-alt: #121A2D;
+  --c-surface: #162036;
+  --c-entete: rgba(14,20,36,.85);
+  --c-texte: #C9D3E0;
+  --c-texte-doux: #8C99AD;
+  --c-titres: #F1EBDD;
+  --c-bordure: #243049;
+  --c-sombre: #080C16;
+  --c-sur-sombre: #C9D3E0;
+  --lumiere: rgba(185,162,126,.12);
+  --f-titres: 'Italiana', Georgia, serif;
+  --f-texte: 'Jost', system-ui, sans-serif;
+  --graisse-titres: 400;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.1;
+}

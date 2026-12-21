@@ -45,11 +45,11 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img class="logo-on-light" src="assets/img/kaan-logo-v-dark.png" alt="KAAN DIGITAL" width="500" height="614"><img class="logo-on-dark" src="assets/img/kaan-logo-v.png" alt="" width="500" height="614">
-          <p>Des sites internet professionnels, personnalisés à votre image, pour les indépendants, artisans et petites entreprises. Dès 499 €.</p>
+          <p>Des sites internet professionnels, personnalisés à votre image, pour les indépendants, artisans et petites entreprises. Dès 349 €, sans abonnement.</p>
           <div class="socials"><a class="icon-btn" href="${esc(c.instagram)}" target="_blank" rel="noopener" aria-label="Instagram ${esc(c.instagramHandle)}">${I('instagram', 18)}</a></div>
         </div>
         <div class="footer-col"><h4>Navigation</h4>${K.link('/', 'Accueil')}${K.link('/sites', 'Nos sites')}${K.link('/comment-ca-marche', 'Comment ça marche')}${K.link('/a-propos', 'À propos')}${K.link('/faq', 'FAQ')}${K.link('/contact', 'Contact')}</div>
-        <div class="footer-col"><h4>Extensions</h4>${K.link('/extensions', 'Toutes les extensions')}${K.link('/extensions', 'Réservation en ligne')}${K.link('/extensions', 'Paiement en ligne')}${K.link('/extensions', 'Carte cadeau')}${K.link('/extensions', 'Langues')}</div>
+        <div class="footer-col"><h4>Extensions</h4>${K.link('/extensions', 'Toutes les extensions')}${K.link('/notice', 'Notice explicative')}${K.link('/notice/01', 'Réservation en ligne')}${K.link('/notice/04', 'Carte cadeau')}${K.link('/notice/11', 'Fil Instagram / Facebook')}</div>
         <div class="footer-col"><h4>Contact</h4>${mail}${wa}<a href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram @${esc(c.instagramHandle)}</a><span class="small" style="margin-top:6px">${esc(c.responseTime)}</span></div>
         <div class="footer-col"><h4>Légal</h4>${K.link('/cgv', 'CGV')}${K.link('/mentions-legales', 'Mentions légales')}${K.link('/confidentialite', 'Confidentialité')}<button class="linklike" data-action="cookies">Gestion des cookies</button></div>
       </div>
@@ -62,35 +62,39 @@
   K.waLink = (text = 'Bonjour KAAN DIGITAL, je souhaite des informations sur la création de mon site internet.') =>
     K.config.whatsapp ? `https://wa.me/${K.config.whatsapp}?text=${encodeURIComponent(text)}` : '';
 
-  /* ---------- Carte modèle ---------- */
-  K.modelCard = (m) => {
-    if (!m.available) return `
-    <div class="model-card soon" aria-label="${esc(m.name)} : bientôt disponible">
-      <div class="model-thumb"><img src="${K.img(m)}" alt="" loading="lazy"><span class="soon-badge">Bientôt disponible</span></div>
-      <div class="model-meta"><div class="row"><h3>${esc(m.name)}</h3></div><div class="sub"><span>${esc(m.profession)}</span></div><div class="incl muted">// en préparation</div></div>
-    </div>`;
-    return `
-    <a class="model-card" href="#/sites/${m.id}" aria-label="${esc(m.name)}, ${esc(m.profession)}, dès 499 €">
-      <div class="model-thumb"><img src="${K.img(m)}" alt="Visuel maquette du modèle ${esc(m.name)}" loading="lazy"></div>
+  /* ---------- Carte modèle (v5 : les 20 designs, avec leur site d'exemple) ---------- */
+  K.modelCard = (m) => `
+    <a class="model-card" href="#/sites/${m.id}" aria-label="Modèle ${esc(m.name)}, ${esc(m.category)}, dès 349 €">
+      <div class="model-thumb"><img src="${K.img(m)}" alt="Accueil du site d’exemple ${esc(m.example.name)}, modèle ${esc(m.name)}" loading="lazy"></div>
       <div class="model-meta">
-        <div class="row"><h3>${esc(m.name)}</h3><span class="price-pill">Dès 499 €</span></div>
-        <div class="sub"><span>${esc(m.profession)}</span></div>
-        <div class="incl">${K.icon('check', 14)} Personnalisation incluse</div>
+        <div class="row"><h3>${esc(m.name)}</h3><span class="price-pill">Dès 349 €</span></div>
+        <div class="sub"><span>${esc(m.category)}</span></div>
+        <div class="incl">${K.icon('play', 14)} Exemple : ${esc(m.example.name)}</div>
       </div>
     </a>`;
-  };
 
-  /* ---------- Galerie 3D en arc (22 cartes = 9 modèles répétés) ---------- */
+  /* ---------- Grille des formules ---------- */
+  K.formulaGrid = () => `<div class="formula-cards">${K.formulas.map(f => `
+    <div class="price-card formula-card reveal ${f.popular ? 'featured' : ''} ${f.keyInHand ? 'key' : ''}">
+      <span class="mono f-num">Formule ${f.num}</span>
+      <h3>${esc(f.name)}</h3>
+      <div class="amount ${f.price ? 'steel' : ''}">${f.price ? f.price + ' €' : 'Sur devis'}</div>
+      <p class="small">${esc(f.short)}</p>
+      <ul class="check-list">${f.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${f.quote ? `<a href="#/contact" class="btn btn-ghost btn-block">Demander un devis</a>` : `<a href="#/sites" class="btn ${f.popular ? 'btn-metal' : 'btn-ghost'} btn-block">Choisir un modèle</a>`}
+    </div>`).join('')}</div>`;
+
+  /* ---------- Galerie 3D en arc (20 cartes = les 20 modèles) ---------- */
   K.arcGallery = () => {
-    const nine = K.models.filter(m => m.available);
-    const N = 22, step = 360 / N, R = window.innerWidth < 760 ? 560 : 820;
+    const nine = K.models.filter(m => m.available);  /* v5 : les 20 modèles */
+    const N = 20, step = 360 / N, R = window.innerWidth < 760 ? 560 : 820;
     let cards = '';
     for (let i = 0; i < N; i++) {
       const m = nine[i % nine.length];
       cards += `<a class="arc-card" href="#/sites/${m.id}" style="transform:rotateY(${(i * step).toFixed(2)}deg) translateZ(-${R}px)" aria-label="${esc(m.name)}, voir la fiche" ${i >= nine.length ? 'tabindex="-1" aria-hidden="true"' : ''}>
         <img src="${K.img(m)}" alt="" loading="${i < 6 ? 'eager' : 'lazy'}"><span class="lbl">${esc(m.name)}</span></a>`;
     }
-    return `<div class="arc-stage" role="region" aria-label="Nos 9 modèles en défilement automatique, pause au survol">
+    return `<div class="arc-stage" role="region" aria-label="Nos modèles en défilement automatique, pause au survol">
       <div class="arc-ring">${cards}</div><div class="arc-fade"></div></div>`;
   };
 
@@ -204,7 +208,7 @@
   K.cookieBar = () => K.state.cookies ? '' : `
   <div class="cookie-bar" role="region" aria-label="Cookies">
     <span>${I('cookie', 18)}</span>
-    <span style="flex:1;min-width:220px">Cette maquette n’utilise aucun cookie de mesure ni de publicité. Le bandeau définitif sera configuré selon les services réellement utilisés.</span>
+    <span class="cookie-txt">Cette maquette n’utilise aucun cookie de mesure ni de publicité. Le bandeau définitif sera configuré selon les services réellement utilisés.</span>
     <span class="btn-row"><button class="btn btn-ghost btn-sm" data-cookie="refuse">Tout refuser</button><button class="btn btn-metal btn-sm" data-cookie="accept">Accepter</button></span>
   </div>`;
 })();

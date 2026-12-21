@@ -1,60 +1,153 @@
 /* =========================================================================
    KAAN DIGITAL — Parcours d'achat : fiche modèle, commande, confirmation,
-   démonstration Kiné Horizon. Tous les paiements et envois sont SIMULÉS.
+   sites d’exemple. Tous les paiements et envois sont SIMULÉS.
    ========================================================================= */
 (function () {
   const K = window.KAAN, esc = K.esc, I = K.icon, eur = K.euros;
   K.pages = K.pages || {};
   const avail = () => K.models.filter(m => m.available);
 
-  /* ---------- Sélecteurs de prestataire (réservation / paiement) ---------- */
+  /* ---------- Sélecteur de prestataire (réservation) ---------- */
   const providerSelect = (m, kind, label) => {
     const p = K.prov(m.id), list = K.providers[kind], cur = list.find(x => x.id === p[kind]) || list[0];
+    if (list.length === 1) return `<p class="provider-text"><b>${esc(cur.name)}</b> · ${esc(cur.text)}</p>`;
     return `<div class="field"><label for="prov-${kind}">${label}</label>
       <select class="select" id="prov-${kind}" data-provider="${kind}">${list.map(x => `<option value="${x.id}" ${x.id === cur.id ? 'selected' : ''}>${esc(x.name)}${x.id === 'calcom' ? ' (recommandé)' : ''}</option>`).join('')}</select>
       <p class="provider-text">${esc(cur.text)}</p></div>`;
   };
+  const noticeLink = e => `<a class="notice-link" href="#/notice/${e.num}">Voir la notice ${I('right', 14)}</a>`;
+
+  /* « Intégrer dans : » : seulement les pages cochées compatibles */
+  const whereSelect = (m, e) => {
+    const c = K.compatPages(m, e);
+    if (c.length < 2) return c.length ? `<p class="provider-text">Intégrée dans la page <b>${esc(K.pageName(m, c[0]))}</b>.</p>` : '';
+    const cur = K.whereFor(m, e);
+    return `<div class="field field-inline"><label for="where-${e.id}">Intégrer dans :</label><select class="select" id="where-${e.id}" data-where="${e.id}">${c.map(id => `<option value="${id}" ${id === cur ? 'selected' : ''}>${esc(K.pageName(m, id))}</option>`).join('')}</select></div>`;
+  };
 
   /* ---------- Liste des extensions (accordéons en 3 groupes) ---------- */
-  const extChoices = (m) => {
-    const s = K.sel(m.id);
-    return K.extGroups.map((g, gi) => {
-      const list = K.extensions.filter(e => e.group === g);
-      const nOn = list.filter(e => s[e.id]).length;
-      return `<details class="ext-group" ${gi === 0 || nOn ? 'open' : ''}>
-        <summary><span>${g}<span class="count">${nOn ? nOn + ' sélectionnée' + (nOn > 1 ? 's' : '') : list.length + ' options'}</span></span><span class="chev">${I('chevron', 18)}</span></summary>
-        <div class="ext-options">${list.map(e => {
-          const soon = !!e.soon, on = !soon && !!s[e.id];
-          let sub = '';
-          if (on && e.provider === 'booking') sub = providerSelect(m, 'booking', 'Votre outil de réservation');
-          if (on && e.provider === 'payment') sub = providerSelect(m, 'payment', 'Votre solution de paiement');
-          if (on && e.provider === 'both') sub = providerSelect(m, 'booking', 'Votre outil de réservation') + providerSelect(m, 'payment', 'Votre solution de paiement');
-          if (on && e.id === 'page') { const n = (K.state.extraPages || {})[m.id] || 1; sub = `<div class="field"><label for="page-count">Nombre de pages supplémentaires</label><select class="select" id="page-count">${[1, 2, 3, 4, 5].map(k => `<option value="${k}" ${k === n ? 'selected' : ''}>${k} page${k > 1 ? 's' : ''} (+${k * e.price} €)</option>`).join('')}</select><p class="provider-text">Une autre page du modèle ou une page personnalisée. Au-delà de 5 pages supplémentaires, demandez un devis.</p></div>`; }
-          if (on && e.id === 'language') sub = `<div class="field"><label for="lang-count">Nombre de langues supplémentaires</label><select class="select" id="lang-count"><option value="1" ${(K.state.languages[m.id] || 1) === 1 ? 'selected' : ''}>1 langue (+${e.price} €)</option><option value="2" ${K.state.languages[m.id] === 2 ? 'selected' : ''}>2 langues (+${2 * e.price} €)</option></select><p class="provider-text">Le français est inclus. Trois langues au maximum au total.</p></div>`;
-          return `<label class="ext-row ${on ? 'on' : ''} ${soon ? 'disabled' : ''}">
-            ${soon ? '<input type="checkbox" disabled aria-disabled="true">' : `<input type="checkbox" data-ext="${e.id}" ${on ? 'checked' : ''}>`}
-            <span><b>${esc(e.name)}</b><small>${esc(e.description)}</small>${soon ? '<small class="mono" style="color:var(--warn-text)">· En construction : pas encore commandable</small>' : ''}</span>
-            <span class="price">${soon ? 'En construction' : K.extPrice(e)}</span>
-          </label>${sub ? `<div class="ext-sub">${sub}</div>` : ''}`;
-        }).join('')}</div></details>`;
-    }).join('');
+  const extRow = (m, e) => {
+    const f = K.fm(m), allow = K.extAllowed(m, e), rec = K.isRec(m, e), on = K.extOn(m, e);
+    const shopOpt = e.quote && f.keyInHand && m.optShop;
+    let sub = '';
+    if (on) {
+      if (e.provider === 'booking' || e.provider === 'both') sub += providerSelect(m, 'booking', 'Votre outil de réservation');
+      if (e.provider === 'payment' || e.provider === 'both') sub += providerSelect(m, 'payment', 'Votre solution de paiement');
+      if (e.compat && !(e.compat.length === 1)) sub += whereSelect(m, e);
+      if (e.id === 'page') {
+        const n = K.extraPageCount(m);
+        sub += `<p class="provider-text">Cochez jusqu’à 5 pages de plus dans « Vos pages » ci-dessus : chacune est ajoutée à ${e.price} €. ${n ? `<b>${n} page${n > 1 ? 's' : ''} supplémentaire${n > 1 ? 's' : ''} : +${eur(n * e.price)}</b>` : '<b>Aucune page supplémentaire cochée pour l’instant.</b>'}</p>`;
+      }
+      if (e.id === 'language') {
+        const inc = rec ? (m.langs || []).length : 0, n = K.langCount(m);
+        sub += `<div class="field"><label for="lang-count">Nombre de langues en plus du français</label><select class="select" id="lang-count">${[1, 2, 3, 4, 5].filter(k => k >= inc).map(k => `<option value="${k}" ${k === n ? 'selected' : ''}>${k} langue${k > 1 ? 's' : ''}${inc ? (k > inc ? ` (+${(k - inc) * e.price} €)` : ' (comprises)') : ` (+${k * e.price} €)`}</option>`).join('')}</select>
+          <p class="provider-text">${inc ? `Comprises dans la formule Clé en main : ${esc(m.langs.map(c => K.langNames[c] || c).join(', '))}. ` : ''}Langues en alphabet latin. Plus de 5 langues, ou une langue avec un autre alphabet (russe, arabe, chinois…) : <button type="button" class="linklike" data-quote="${m.id}">demandez un devis</button>.</p></div>`;
+      }
+      if (e.id === 'catalog') {
+        const n = (K.state.catQty || {})[m.id] || 10;
+        sub += `<div class="field"><label for="cat-qty">Nombre de produits</label><select class="select" id="cat-qty">${[10, 20, 30, 40, 50].map(k => `<option value="${k}" ${k === n ? 'selected' : ''}>${k} produits (${K.catalogPrice(k)} €)</option>`).join('')}</select></div>`;
+      }
+    }
+    const bubble = !allow.ok && !allow.quote && !e.soon && !rec ? `<span class="ext-bubble" role="note" id="bub-${e.id}">${I('info', 14)} ${esc(allow.reason)}</span>` : '';
+    let control, price;
+    if (e.soon) { control = '<input type="checkbox" disabled aria-disabled="true">'; price = 'En construction'; }
+    else if (e.quote) { control = `<span class="ext-quote-ico">${I('bag', 16)}</span>`; price = shopOpt ? 'En option sur devis' : 'Sur devis'; }
+    else if (rec) { control = '<input type="checkbox" checked disabled aria-disabled="true">'; price = 'Comprise'; }
+    else { control = `<input type="checkbox" data-ext="${e.id}" ${on ? 'checked' : ''} ${allow.ok ? '' : `disabled aria-disabled="true" aria-describedby="bub-${e.id}"`}>`; price = K.extPrice(e); }
+    const tag = e.soon ? '<small class="mono ext-status warn">· En construction : pas encore commandable</small>'
+      : rec ? '<small class="mono ext-status ok">· Conseillée pour ce modèle : comprise dans la formule Clé en main</small>' : '';
+    return `<div class="ext-line"><label class="ext-row ${on ? 'on' : ''} ${(e.soon || (!allow.ok && !e.quote)) && !rec ? 'disabled' : ''}" ${bubble ? 'tabindex="0"' : ''}>
+        ${control}
+        <span><b><span class="mono ext-num">${e.num}</span> ${esc(e.name)}</b><small>${e.fiche}</small><small class="ext-where"><i>(${esc(e.where)})</i> · ${noticeLink(e)}</small>${tag}${bubble}
+          ${e.quote ? `<span class="btn-row" style="margin-top:8px"><button type="button" class="btn btn-ghost btn-sm" data-quote="${m.id}" data-quote-ext="shop">Demander un devis boutique</button></span>` : ''}</span>
+        <span class="price">${price}</span>
+      </label>${sub ? `<div class="ext-sub">${sub}</div>` : ''}</div>`;
+  };
+  const extChoices = (m) => K.extGroups.map((g, gi) => {
+    const list = K.extensions.filter(e => e.group === g);
+    const nOn = list.filter(e => K.extOn(m, e)).length;
+    return `<details class="ext-group" ${gi === 0 || nOn ? 'open' : ''}>
+      <summary><span>${g}<span class="count">${nOn ? nOn + ' sélectionnée' + (nOn > 1 ? 's' : '') : list.length + ' extensions'}</span></span><span class="chev">${I('chevron', 18)}</span></summary>
+      <div class="ext-options">${list.map(e => extRow(m, e)).join('')}</div></details>`;
+  }).join('');
+
+  /* ---------- Choix de la formule ---------- */
+  const formulaChoices = (m) => {
+    const cur = K.fm(m);
+    return `<div class="formula-grid" role="radiogroup" aria-label="Formules">${K.formulas.map(f => `
+      <label class="formula-opt ${f.id === cur.id ? 'on' : ''}">
+        <input type="radio" name="formula" value="${f.id}" ${f.id === cur.id ? 'checked' : ''}>
+        <span class="f-num mono">Formule ${f.num}</span>
+        <b>${esc(f.name)}</b>
+        <span class="f-price">${f.price ? eur(f.price) : 'Sur devis'}</span>
+        <small>${esc(f.short)}</small>
+      </label>`).join('')}</div>
+      <ul class="check-list formula-points">${cur.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  };
+
+  /* ---------- Vos pages (cases à cocher) ---------- */
+  const pagesBlock = (m) => {
+    const f = K.fm(m);
+    if (f.quote) return `<p class="muted">Pages, fonctions et design sont définis avec vous dans le devis.</p><button class="btn btn-metal" data-quote="${m.id}">Demander un devis sur mesure ${I('arrow', 16)}</button>`;
+    if (f.keyInHand) return `<p class="muted">La formule Clé en main comprend <b>toutes les pages du site d’exemple</b> (${m.examplePages.length} pages), adaptées à votre activité :</p>
+      <div class="chips">${m.examplePages.map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>
+      <p class="small">Mentions légales et confidentialité en plus. Certaines pages accueillent une extension (réservation, cartes cadeaux…).</p>`;
+    const checked = K.checkedPages(m), cap = K.pageCap(m), n = checked.length, extra = K.extraPageCount(m);
+    const list = K.pageList(m).filter(p => f.id !== 'essentiel' || p.fixed || p.essentiel);
+    const row = p => {
+      const on = checked.includes(p.id), lock = p.fixed, full = !on && n >= cap;
+      return `<label class="page-opt ${on ? 'on' : ''} ${lock || full ? 'locked' : ''}">
+        <input type="checkbox" data-pagesel="${p.id}" ${on ? 'checked' : ''} ${lock || full ? 'disabled' : ''}>
+        <span><b>${esc(p.name)}</b>${p.ex ? ` <i>(ex. : ${esc(p.ex)})</i>` : ''}${lock ? ' <small class="mono">· obligatoire</small>' : ''}${p.short ? ' <small class="mono">· page courte</small>' : ''}${p.metier ? ' <small class="mono">· page métier</small>' : ''}</span></label>`;
+    };
+    const status = n < f.minPages ? `<span class="warn-text">Cette formule demande au moins ${f.minPages} pages : cochez-en ${f.minPages - n} de plus.</span>`
+      : extra ? `${f.maxPages} pages comprises dans la formule + ${extra} page${extra > 1 ? 's' : ''} supplémentaire${extra > 1 ? 's' : ''} (extension 06).`
+      : `${n} page${n > 1 ? 's' : ''} cochée${n > 1 ? 's' : ''} sur ${f.maxPages} comprise${f.maxPages > 1 ? 's' : ''}.`;
+    return `<p class="muted">${f.id === 'essentiel' ? 'Accueil et Contact + 1 page au choix.' : `De ${f.minPages} à ${f.maxPages} pages. Accueil et Contact sont obligatoires.`} Le contenu de chaque page sera précisé dans le questionnaire après la commande.</p>
+      <div class="pages-check">${list.map(row).join('')}</div>
+      <p class="small" id="pages-status" role="status">${status}</p>
+      <p class="small">Mentions légales et confidentialité en plus. Une extension ne compte jamais dans le nombre de pages.${f.extraPages && !K.sel(m.id).page && n >= f.maxPages ? ' Besoin de plus de pages ? Ajoutez l’extension 06 « Page supplémentaire ».' : ''}</p>`;
+  };
+
+  /* ---------- Extensions conseillées (formule Clé en main) ---------- */
+  const recBlock = (m) => {
+    const f = K.fm(m), list = (m.rec || []).map(K.ext);
+    return `<div class="card rec-card" id="cle-en-main">
+      <span class="eyebrow" style="margin-bottom:8px"><b>//</b> formule 4 · clé en main · ${eur(K.formula('cle-en-main').price)}</span>
+      <h2><span class="steel">Le site d’exemple, </span><span class="serif-accent">prêt à l’emploi</span></h2>
+      <p class="muted">Toutes les pages du site d’exemple, adaptées à votre activité, avec les extensions conseillées pour ce modèle :</p>
+      <ul class="rec-list">${list.map(e => `<li><span class="ext-ico">${I(e.icon, 16)}</span><span><b>${e.num} · ${esc(e.name)}</b>${e.id === 'language' ? ` <small>(${esc(m.langs.map(c => K.langNames[c] || c).join(', '))})</small>` : ''}${e.soon ? ' <small class="mono ext-status warn">· en construction : ajoutée dès qu’elle est disponible</small>' : ''}</span></li>`).join('')}
+        ${m.optShop ? `<li class="opt"><span class="ext-ico">${I('bag', 16)}</span><span><b>05 · Boutique e-commerce complète</b> <small class="mono">· en option, sur devis (non comprise)</small></span></li>` : ''}</ul>
+      ${f.keyInHand ? `<p class="small">${I('check', 14)} Formule sélectionnée.</p>` : `<button class="btn btn-jade" data-pick-formula="cle-en-main">Choisir la formule Clé en main ${I('arrow', 16)}</button>`}
+    </div>`;
   };
 
   /* ---------- Récapitulatif (colonne fixe à droite) ---------- */
+  const lineFor = (m, i) => `<div class="sum-row"><span>${esc(i.ext.name)}${i.qty > 1 ? ' × ' + i.qty : ''}${i.ext.provider ? `<br><small class="mono">${esc(K.providerLabel(m.id, i.ext))}</small>` : ''}${i.included ? `<br><small class="mono">${i.ext.id === 'language' ? i.incQty + ' comprise' + (i.incQty > 1 ? 's' : '') : 'comprise'} (Clé en main)</small>` : ''}${i.free ? '<br><small class="mono">comprise (formule Complet)</small>' : ''}</span><strong>${i.amount ? '+' + eur(i.amount) : 'comprise'}</strong></div>`;
+  K.orderBlocker = (m) => {
+    const f = K.fm(m);
+    if (f.quote || f.keyInHand) return '';
+    const n = K.checkedPages(m).length;
+    return n < f.minPages ? `Cochez au moins ${f.minPages} pages pour la formule ${f.name}.` : '';
+  };
   const summary = (m) => {
-    const t = K.totals(m.id);
+    const t = K.totals(m.id), f = t.formula, block = K.orderBlocker(m);
+    const pages = K.pagesFor(m);
     return `<div class="card">
       <span class="eyebrow" style="margin-bottom:8px"><b>//</b> votre sélection</span>
-      <h3>${esc(m.name)}</h3><p class="tagline">${esc(m.profession)} · ${esc(m.style)}</p>
-      <button class="live-row" data-demo="${m.id}"><span>${I('play', 16)} &nbsp;Tester ce site</span>${I('arrow', 16)}</button>
-      <div class="sum-row"><span>Site personnalisé · 5 pages</span><strong>499 €</strong></div>
-      ${t.items.map(i => `<div class="sum-row"><span>${esc(i.ext.name)}${i.qty > 1 ? ' × ' + i.qty : ''}${i.ext.provider ? `<br><small class="mono">${esc(K.providerLabel(m.id, i.ext))}</small>` : ''}</span><strong>+${eur(i.amount)}</strong></div>`).join('')}
+      <h3>${esc(m.name)}</h3><p class="tagline">Modèle ${esc(m.category.toLowerCase())}</p>
+      <button class="live-row" data-demo="${m.id}"><span>${I('play', 16)} &nbsp;Voir le site d’exemple</span>${I('arrow', 16)}</button>
+      <div class="sum-row"><span>Formule ${esc(f.name)}${f.quote ? '' : `<br><small class="mono">${pages.length} page${pages.length > 1 ? 's' : ''} · ${f.corrections} série${f.corrections > 1 ? 's' : ''} de corrections</small>`}</span><strong>${f.price ? eur(f.price) : 'Sur devis'}</strong></div>
+      ${t.items.map(i => lineFor(m, i)).join('')}
+      ${t.quote ? `<p class="small">Formule sur mesure : décrivez votre projet, nous vous répondons avec un devis.</p>
+        <button class="btn btn-metal btn-block" data-quote="${m.id}">Demander un devis ${I('arrow', 16)}</button>` : `
       <div class="sum-row total"><span>Total</span><strong id="sum-total">${eur(t.total)}</strong></div>
       <div class="sum-row deposit"><span>Acompte à la commande (50 %)</span><strong>${eur(t.deposit)}</strong></div>
       <p class="small">Solde avant mise en ligne : ${eur(t.balance)}. Domaine, hébergement et services tiers en supplément.</p>
-      <button class="btn btn-metal btn-block" data-order="${m.id}">Commander ce site ${I('arrow', 16)}</button>
-      <button class="btn btn-ghost btn-block" data-quote="${m.id}">Demander un devis personnalisé</button>
-      <p class="small center">${I('clock', 14)} Création : ${K.config.delay} après réception des éléments · Garantie technique : ${K.config.warranty}</p>
+      ${block ? `<p class="small warn-text" role="alert">${esc(block)}</p>` : ''}
+      <button class="btn btn-metal btn-block" data-order="${m.id}" ${block ? 'disabled' : ''}>Commander ce site ${I('arrow', 16)}</button>
+      <button class="btn btn-ghost btn-block" data-quote="${m.id}">Demander un devis personnalisé</button>`}
+      <p class="small center">${I('clock', 14)} En ligne en ${K.config.delay}, après réception de vos éléments · Garantie technique : ${K.config.warranty}</p>
     </div>`;
   };
 
@@ -62,68 +155,70 @@
   K.pages.detail = (id) => {
     const m = K.model(id);
     if (!m) return K.pages.notFound();
-    if (!m.available) return {
-      title: m.name, desc: `${m.name} : modèle de site pour ${m.profession}, bientôt disponible.`,
-      html: `${K.pageHero('bientôt disponible', `<span class="steel">${esc(m.name)}</span>`, `Un modèle pour ${esc(m.profession.toLowerCase())} est en préparation. Il n’est pas encore commandable.`, `<div class="btn-row" style="justify-content:center;margin-top:28px"><a href="#/sites" class="btn btn-metal">${I('left', 16)} Retour au catalogue</a><a href="#/contact" class="btn btn-ghost">Être prévenu·e</a></div>`)}`
-    };
     K.state.activeModel = m.id; K.save();
     const list = avail(), i = list.findIndex(x => x.id === m.id);
     const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
     const related = list.filter(x => x.id !== m.id).sort((a, b) => Number(b.category === m.category) - Number(a.category === m.category) || a.rank - b.rank).slice(0, 3);
-    const pages = K.pagesFor(m), t = K.totals(m.id);
+    const t = K.totals(m.id);
+    const ex = m.example;
     return {
-      title: `${m.name} — site pour ${m.profession.toLowerCase()}`,
-      desc: `${m.name} : modèle de site internet pour ${m.profession.toLowerCase()}. ${m.short} 5 pages personnalisées, SEO/GEO et mise en ligne dès 499 €.`,
-      jsonld: { '@context': 'https://schema.org', '@type': 'Service', name: `Site internet ${m.name}`, serviceType: `Création de site internet pour ${m.profession}`, provider: { '@type': 'Organization', name: 'KAAN DIGITAL' }, offers: { '@type': 'Offer', price: '499', priceCurrency: 'EUR' }, description: m.description },
+      title: `Modèle ${m.name} — site internet ${m.category.toLowerCase()}`,
+      desc: `Modèle de site internet « ${m.name} » (${m.category.toLowerCase()}) : ${m.description} Formules de 349 € à 899 €, SEO/GEO et mise en ligne incluses.`,
+      jsonld: { '@context': 'https://schema.org', '@type': 'Service', name: `Site internet, modèle ${m.name}`, serviceType: `Création de site internet (${m.category})`, provider: { '@type': 'Organization', name: 'KAAN DIGITAL' }, offers: { '@type': 'AggregateOffer', lowPrice: '349', highPrice: '899', priceCurrency: 'EUR' }, description: m.description },
       mobileBar: true,
       html: `
 <section class="detail-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Fil d’Ariane">${K.link('/', 'Accueil')}<span>/</span>${K.link('/sites', 'Nos sites')}<span>/</span><span aria-current="page">${esc(m.name)}</span></nav>
     <h1><span class="steel">${esc(m.name)}</span></h1>
-    <p class="sub">Modèle ${esc(m.profession.toLowerCase())}</p>
+    <p class="sub">Modèle ${esc(m.category.toLowerCase())} · exemple : ${esc(ex.name)}, ${esc(ex.job.toLowerCase())} à ${esc(ex.city)}</p>
   </div>
 </section>
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <div class="detail-preview reveal"><img src="${K.img(m, 'desktop')}" alt="Grande capture provisoire du modèle ${esc(m.name)} (visuel maquette)"></div>
+    <div class="detail-preview reveal"><img src="${K.img(m, 'desktop')}" alt="Capture de l’accueil du site d’exemple ${esc(ex.name)}, modèle ${esc(m.name)}"></div>
     <div class="detail-grid">
       <div class="detail-main">
         <div class="card">
-          <h2><span class="steel">Un site pensé pour </span><span class="serif-accent">votre activité</span></h2>
+          <h2><span class="steel">Un design pensé pour </span><span class="serif-accent">votre activité</span></h2>
           <p class="lead">${esc(m.description)}</p>
-          <h3 style="font-size:19px;margin-top:26px">Ce modèle est idéal pour…</h3>
+          <p class="muted" style="margin-top:14px">Le site d’exemple présente <b>${esc(ex.name)}</b>, ${esc(ex.job.toLowerCase())} à ${esc(ex.city)} (entreprise fictive). Visitez-le comme un vrai site : toutes ses pages et ses extensions sont à essayer.</p>
+          <div class="btn-row" style="margin-top:16px"><button class="btn btn-glass" data-demo="${m.id}">${I('play', 16)} Voir le site d’exemple</button></div>
+          <h3 style="font-size:19px;margin-top:26px">Ce modèle convient par exemple à…</h3>
           <div class="chips">${m.fits.map(x => `<span class="chip chip-jade">${esc(x)}</span>`).join('')}</div>
-          <p class="small">Le design peut aussi être adapté à d’autres métiers, tout en conservant son identité graphique.</p>
+          <p class="small">Le design s’adapte aussi à d’autres métiers, en conservant son identité graphique.</p>
         </div>
 
-        <div class="card">
-          <h2>Vos 5 pages</h2>
-          <p class="muted">Choisissez dès maintenant les cinq rubriques de votre site. Leur contenu sera précisé dans le questionnaire après la commande.</p>
-          <div class="pages-grid">${pages.map((p, idx) => `<div class="field"><label for="pg-${idx}">Page ${idx + 1}</label><select class="select" id="pg-${idx}" data-page="${idx}">${m.pageOptions.map(o => `<option ${o === p ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`).join('')}</div>
-          <p class="small" id="pages-warning" role="status"></p>
-          <p class="small">Mentions légales et politique de confidentialité sont incluses en plus de ces 5 pages. Une page à fonctionnalité particulière peut nécessiter une extension.</p>
+        <div class="card" id="formules">
+          <h2>Choisissez votre formule</h2>
+          <div id="formula-choices">${formulaChoices(m)}</div>
         </div>
+
+        <div class="card" id="pages">
+          <h2>Vos pages</h2>
+          <div id="pages-block">${pagesBlock(m)}</div>
+        </div>
+
+        <div id="rec-block">${recBlock(m)}</div>
 
         <div class="card">
           <h2>Un site prêt pour tous les écrans</h2>
           <div class="devices" aria-label="Aperçu ordinateur, tablette et smartphone">
             <div class="dev-laptop"><div class="screen"><img src="${K.img(m, 'desktop')}" alt="Aperçu ordinateur"></div><div class="base"></div></div>
-            <div class="dev-tablet"><img src="${K.img(m, 'mobile')}" alt="Aperçu tablette"></div>
+            <div class="dev-tablet"><img src="${K.img(m)}" alt="Aperçu tablette"></div>
             <div class="dev-phone"><img src="${K.img(m, 'mobile')}" alt="Aperçu smartphone"></div>
           </div>
-          <p class="small center">Mockups HTML/CSS. Les vraies captures responsive remplaceront ces visuels provisoires.</p>
-          <div class="btn-row" style="justify-content:center;margin-top:18px"><button class="btn btn-glass" data-demo="${m.id}">${I('play', 16)} Voir la démonstration</button><span class="small">${m.id === 'kine-horizon' ? 'Démo navigable de 5 pages' : 'Démo en préparation'}</span></div>
+          <p class="small center">Captures du site d’exemple. Les cadres encore vides attendent leurs photos définitives.</p>
         </div>
 
         <div class="card" id="extensions">
-          <h2>Personnalisez votre site</h2>
-          <p class="muted">Cochez uniquement les extensions utiles : le total se met à jour automatiquement.</p>
+          <h2>Ajoutez des extensions</h2>
+          <p class="muted">Cochez les extensions utiles : le total se met à jour automatiquement. ${K.link('/notice', 'Notice explicative des extensions')}.</p>
           <div id="ext-choices">${extChoices(m)}</div>
         </div>
 
         <div class="card">
-          <h2>Inclus dans les 499 €</h2>
+          <h2>Inclus dans toutes les formules</h2>
           <div class="included-grid">${K.included.map(x => `<div>${x}</div>`).join('')}</div>
           <div class="notice jade" style="margin-top:22px">${I('search', 18)}<span>SEO et GEO à la création : mots-clés métier et ville, balises, structure, données structurées, performances, contenus clairs pour les moteurs à base d’IA. Aucun classement ni aucune citation ne sont garantis.</span></div>
         </div>
@@ -132,56 +227,77 @@
     </div>
 
     <nav class="detail-nav" aria-label="Parcourir le catalogue">
-      <a href="#/sites/${prev.id}" class="btn btn-ghost">${I('left', 16)} Site précédent du catalogue</a>
-      <a href="#/sites/${next.id}" class="btn btn-ghost">Site suivant du catalogue ${I('right', 16)}</a>
+      <a href="#/sites/${prev.id}" class="btn btn-ghost">${I('left', 16)} Modèle précédent</a>
+      <a href="#/sites/${next.id}" class="btn btn-ghost">Modèle suivant ${I('right', 16)}</a>
     </nav>
     <div class="related-head"><h2><span class="steel">Vous pourriez </span><span class="serif-accent">aussi aimer</span></h2><a href="#/sites">Afficher tout +</a></div>
     <div class="model-grid related-grid">${related.map(K.modelCard).join('')}</div>
   </div>
 </section>
-<div class="mobile-bar" role="region" aria-label="Commande"><div><strong id="mb-total">${eur(t.total)}</strong><div class="small">Acompte <span id="mb-deposit">${eur(t.deposit)}</span></div></div><button class="btn btn-metal" data-order="${m.id}">Commander ce site</button></div>`,
+<div class="mobile-bar" role="region" aria-label="Commande"><div><strong id="mb-total">${t.quote ? 'Sur devis' : eur(t.total)}</strong><div class="small" id="mb-sub">${t.quote ? 'Formule sur mesure' : 'Acompte ' + eur(t.deposit)}</div></div><button class="btn btn-metal" id="mb-btn" ${t.quote ? `data-quote="${m.id}"` : `data-order="${m.id}"`}>${t.quote ? 'Demander un devis' : 'Commander ce site'}</button></div>`,
       after: () => bindDetail(m)
     };
   };
 
-  const checkPages = (m) => {
-    const p = K.pagesFor(m), dup = p.filter((x, i) => p.indexOf(x) !== i);
-    const w = K.$('#pages-warning');
-    if (w) w.innerHTML = dup.length ? `<span style="color:var(--warn-text)">Attention : la page « ${esc(dup[0])} » est sélectionnée plusieurs fois.</span>` : '';
-  };
-
+  /* Rafraîchit formule, pages, extensions et récapitulatif */
   const refresh = (m) => {
     const open = K.$$('#ext-choices .ext-group').map(d => d.open);
+    K.$('#formula-choices').innerHTML = formulaChoices(m);
+    K.$('#pages-block').innerHTML = pagesBlock(m);
+    K.$('#rec-block').innerHTML = recBlock(m);
     K.$('#ext-choices').innerHTML = extChoices(m);
     K.$$('#ext-choices .ext-group').forEach((d, i) => { if (open[i]) d.open = true; });
     K.$('#summary').innerHTML = summary(m);
-    const t = K.totals(m.id);
-    K.$('#mb-total').textContent = eur(t.total); K.$('#mb-deposit').textContent = eur(t.deposit);
-    bindExt(m);
+    const t = K.totals(m.id), btn = K.$('#mb-btn');
+    K.$('#mb-total').textContent = t.quote ? 'Sur devis' : eur(t.total);
+    K.$('#mb-sub').textContent = t.quote ? 'Formule sur mesure' : 'Acompte ' + eur(t.deposit);
+    btn.textContent = t.quote ? 'Demander un devis' : 'Commander ce site';
+    btn.removeAttribute('data-quote'); btn.removeAttribute('data-order');
+    btn.setAttribute(t.quote ? 'data-quote' : 'data-order', m.id);
+    btn.disabled = !t.quote && !!K.orderBlocker(m);
   };
 
-  const bindExt = (m) => {
-    K.$$('[data-ext]').forEach(el => el.addEventListener('change', e => {
-      const s = K.sel(m.id), id = e.target.dataset.ext;
-      s[id] = e.target.checked;
-      if (id === 'bookingpay' && s[id]) { s.booking = false; s.payment = false; }
-      if ((id === 'booking' || id === 'payment') && s[id]) s.bookingpay = false;
-      if (id === 'language' && !s[id]) K.state.languages[m.id] = 1;
-      if (id === 'page' && !s[id] && K.state.extraPages) K.state.extraPages[m.id] = 1;
-      K.save(); refresh(m);
-    }));
-    K.$$('[data-provider]').forEach(el => el.addEventListener('change', e => { K.prov(m.id)[el.dataset.provider] = e.target.value; K.save(); refresh(m); }));
-    K.$('#page-count')?.addEventListener('change', e => { K.state.extraPages = K.state.extraPages || {}; K.state.extraPages[m.id] = Number(e.target.value); K.save(); refresh(m); });
-    K.$('#lang-count')?.addEventListener('change', e => { K.state.languages[m.id] = Number(e.target.value); K.save(); refresh(m); });
+  const setFormula = (m, id) => {
+    K.state.formula = K.state.formula || {};
+    const old = K.fm(m); K.state.formula[m.id] = id;
+    const f = K.fm(m);
+    /* Ajuste les pages cochées à la nouvelle formule */
+    if (old.id !== f.id && f.maxPages) { K.state.pagesSel = K.state.pagesSel || {}; delete K.state.pagesSel[m.id]; }
+    K.save(); refresh(m);
   };
 
   const bindDetail = (m) => {
-    bindExt(m);
-    K.$$('[data-page]').forEach(el => el.addEventListener('change', e => {
-      const p = K.pagesFor(m).slice(); p[Number(el.dataset.page)] = e.target.value;
-      K.state.pages[m.id] = p; K.save(); checkPages(m);
-    }));
-    checkPages(m);
+    const root = K.$('.detail-grid');
+    root.addEventListener('change', e => {
+      const t = e.target, s = K.sel(m.id);
+      if (t.name === 'formula') return setFormula(m, t.value);
+      if (t.dataset.pagesel) {
+        const cur = K.checkedPages(m).filter(x => x !== t.dataset.pagesel);
+        if (t.checked) cur.push(t.dataset.pagesel);
+        K.state.pagesSel = K.state.pagesSel || {}; K.state.pagesSel[m.id] = cur;
+        /* Une extension dont la page compatible n'est plus cochée est retirée */
+        K.extensions.forEach(x => { if (s[x.id] && !K.extAllowed(m, x).ok) s[x.id] = false; });
+      } else if (t.dataset.ext) {
+        const id = t.dataset.ext;
+        s[id] = t.checked;
+        if (id === 'bookingpay' && s[id]) { s.booking = false; s.payment = false; }
+        if ((id === 'booking' || id === 'payment') && s[id]) s.bookingpay = false;
+        if (id === 'language' && !s[id]) K.state.languages[m.id] = 0;
+        if (id === 'page' && !s[id]) { /* retire les pages au-delà de la formule */
+          const f = K.fm(m), p = K.checkedPages(m);
+          if (f.maxPages && p.length > f.maxPages) { K.state.pagesSel[m.id] = p.filter(x => x === 'accueil' || x === 'contact').concat(p.filter(x => x !== 'accueil' && x !== 'contact').slice(0, f.maxPages - 2)); }
+        }
+      } else if (t.dataset.provider) K.prov(m.id)[t.dataset.provider] = t.value;
+      else if (t.dataset.where) { K.state.where = K.state.where || {}; (K.state.where[m.id] = K.state.where[m.id] || {})[t.dataset.where] = t.value; }
+      else if (t.id === 'lang-count') K.state.languages[m.id] = Number(t.value);
+      else if (t.id === 'cat-qty') { K.state.catQty = K.state.catQty || {}; K.state.catQty[m.id] = Number(t.value); }
+      else return;
+      K.save(); refresh(m);
+    });
+    K.$('.detail-main').addEventListener('click', e => {
+      const b = e.target.closest('[data-pick-formula]');
+      if (b) { setFormula(m, b.dataset.pickFormula); K.$('#formules').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
   };
 
   /* ---------- Modales : démonstration, devis, questionnaire ---------- */
@@ -189,8 +305,8 @@
     const m = K.model(id);
     if (K.state.demoAllowed) return K.openDemo(id);
     K.openModal(`
-      <h2>Découvrir ${esc(m.name)}</h2>
-      <p class="lead">Quelques questions rapides avant d’accéder à la démonstration. L’accès n’est pas limité dans le temps.</p>
+      <h2>Visiter le site d’exemple</h2>
+      <p class="lead">Modèle <b>${esc(m.name)}</b>. Quelques questions rapides avant d’ouvrir le site d’exemple : ensuite, tous les sites d’exemple vous sont ouverts, sans limite de temps.</p>
       <form id="lead-form" novalidate data-model="${m.id}">${K.honeypot}<input type="hidden" name="modele" value="${esc(m.name)}">
         <div class="form-grid">
           <div class="field"><label for="ld-nom">Nom et prénom *</label><input class="input" id="ld-nom" name="nom" required autocomplete="name"></div>
@@ -202,7 +318,7 @@
           <label class="check full"><input type="checkbox" name="marketing"> J’accepte de recevoir des informations commerciales de KAAN DIGITAL (facultatif).</label>
         </div>
         <p class="small" id="ld-error" role="alert" style="color:var(--danger-text);margin-top:10px"></p>
-        <div class="btn-row" style="margin-top:16px"><button class="btn btn-metal" type="submit">Accéder à la démonstration ${I('arrow', 16)}</button>${K.simTag('Simulation : rien n’est enregistré')}</div>
+        <div class="btn-row" style="margin-top:16px"><button class="btn btn-metal" type="submit">Ouvrir le site d’exemple ${I('arrow', 16)}</button>${K.simTag('Simulation : rien n’est enregistré')}</div>
       </form>`, 'Accès à la démonstration');
     K.$('#lead-form').addEventListener('submit', e => {
       e.preventDefault();
@@ -212,23 +328,22 @@
     });
   };
   K.openDemo = (id) => {
-    if (id === 'kine-horizon') return K.go('/demo/kine-horizon/accueil');
-    const m = K.model(id);
-    K.info('Démonstration en préparation', `La démonstration navigable de ${esc(m.name)} sera ajoutée prochainement. Pour l’instant, seule Kiné Horizon dispose d’une démo complète de 5 pages.`,
-      `<div class="btn-row"><a href="#/demo/kine-horizon/accueil" class="btn btn-glass" data-close>Voir la démo Kiné Horizon</a></div>`);
+    const m = K.model(id); if (!m) return;
+    const w = window.open(K.exampleUrl(m), '_blank', 'noopener');
+    if (!w) K.info('Site d’exemple', `Votre navigateur a bloqué l’ouverture d’un nouvel onglet.`, `<div class="btn-row"><a href="${K.exampleUrl(m)}" target="_blank" rel="noopener" class="btn btn-metal" data-close>Ouvrir le site d’exemple ${K.icon('arrow', 16)}</a></div>`);
   };
 
   K.quoteModal = (id) => {
     const m = K.model(id);
     K.openModal(`
       <h2>Demander un devis personnalisé</h2>
-      <p class="lead">Modèle : <b>${esc(m.name)}</b>. Décrivez votre besoin : nous l’étudions puis nous vous répondons personnellement. ${esc(K.config.responseTime)}</p>
-      <form id="quote-form" novalidate>${K.honeypot}<input type="hidden" name="modele" value="${esc(m.name)}">
+      <p class="lead">Modèle : <b>${esc(m.name)}</b> (formule ${esc(K.fm(m).name)}). Décrivez votre besoin : nous l’étudions puis nous vous répondons personnellement. ${esc(K.config.responseTime)}</p>
+      <form id="quote-form" novalidate>${K.honeypot}<input type="hidden" name="modele" value="${esc(m.name)}"><input type="hidden" name="formule" value="${esc(K.fm(m).name)}">
         <div class="form-grid">
           <div class="field"><label for="qt-nom">Nom et prénom *</label><input class="input" id="qt-nom" name="nom" required autocomplete="name"></div>
           <div class="field"><label for="qt-email">E-mail *</label><input class="input" id="qt-email" name="email" type="email" required autocomplete="email"></div>
           <div class="field full"><label for="qt-act">Votre activité *</label><input class="input" id="qt-act" name="activite" required></div>
-          <div class="field full"><label for="qt-msg">Votre demande *</label><textarea class="textarea" id="qt-msg" name="demande" required placeholder="Fonctionnalités souhaitées, boutique, nombre de pages, délais…"></textarea></div>
+          <div class="field full"><label for="qt-msg">Votre demande *</label><textarea class="textarea" id="qt-msg" name="demande" required placeholder="Fonctionnalités souhaitées, boutique en ligne, nombre de pages, langues, délais…"></textarea></div>
         </div>
         <p class="small" id="qt-error" role="alert" style="color:var(--danger-text);margin-top:10px"></p>
         <div class="btn-row" style="margin-top:16px"><button class="btn btn-metal" type="submit">Envoyer ma demande</button>${K.simTag('Simulation : aucun e-mail envoyé')}</div>
@@ -248,12 +363,12 @@
 
   K.questionnaireModal = () => K.info('Votre questionnaire de personnalisation',
     'Sur le site définitif, ce bouton ouvrira un formulaire Google Forms organisé en sections, une par page choisie. Le même lien figurera dans votre e-mail de confirmation.',
-    `<div class="notice jade">${I('list', 18)}<span>Contenu prévu : informations générales, logo et couleurs, textes et photos de chacune des 5 pages, coordonnées et réseaux, adaptations souhaitées. Logo, photos et fichiers volumineux sont à envoyer par e-mail.</span></div>`);
+    `<div class="notice jade">${I('list', 18)}<span>Contenu prévu : informations générales, logo et couleurs, textes et photos de chacune de vos pages, coordonnées et réseaux, adaptations souhaitées, comptes des extensions. Logo, photos et fichiers volumineux sont à envoyer par e-mail.</span></div>`);
 
   /* ======================= COMMANDE ======================= */
   K.pages.checkout = () => {
     const m = K.model(K.state.activeModel);
-    if (!m || !m.available) return {
+    if (!m || !m.available || K.totals(m.id).quote || K.orderBlocker(m)) return {
       title: 'Commande', desc: 'Finaliser votre commande KAAN DIGITAL.',
       html: `${K.pageHero('commande', '<span class="steel">Aucun modèle </span><span class="serif-accent">sélectionné</span>', 'Choisissez d’abord un modèle dans le catalogue, puis cliquez sur « Commander ce site ».', `<div class="btn-row" style="justify-content:center;margin-top:28px"><a href="#/sites" class="btn btn-metal">Voir nos sites</a></div>`)}`
     };
@@ -293,15 +408,15 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
     <aside class="summary">
       <div class="card">
         <span class="eyebrow" style="margin-bottom:8px"><b>//</b> récapitulatif</span>
-        <h3>${esc(m.name)}</h3><p class="tagline">${esc(m.profession)}</p>
-        <div class="recap-thumb"><img src="${K.img(m, 'desktop')}" alt="Visuel maquette du site choisi"></div>
-        <div class="sum-row"><span>Site personnalisé · 5 pages</span><strong>499 €</strong></div>
+        <h3>${esc(m.name)}</h3><p class="tagline">Modèle ${esc(m.category.toLowerCase())}</p>
+        <div class="recap-thumb"><img src="${K.img(m, 'desktop')}" alt="Capture du site d’exemple du modèle choisi"></div>
+        <div class="sum-row"><span>Formule ${esc(t.formula.name)}</span><strong>${eur(t.formula.price)}</strong></div>
         <p class="small" style="margin:8px 0">Pages : ${K.pagesFor(m).map(esc).join(' · ')}</p>
-        ${t.items.map(i => `<div class="sum-row"><span>${esc(i.ext.name)}${i.qty > 1 ? ' × ' + i.qty : ''}${i.ext.provider ? `<br><small class="mono">${esc(K.providerLabel(m.id, i.ext))}</small>` : ''}</span><strong>+${eur(i.amount)}</strong></div>`).join('')}
+        ${t.items.map(i => `<div class="sum-row"><span>${esc(i.ext.name)}${i.qty > 1 ? ' × ' + i.qty : ''}${i.ext.provider ? `<br><small class="mono">${esc(K.providerLabel(m.id, i.ext))}</small>` : ''}</span><strong>${i.amount ? '+' + eur(i.amount) : 'comprise'}</strong></div>`).join('')}
         <div class="sum-row total"><span>Total</span><strong>${eur(t.total)}</strong></div>
         <div class="sum-row deposit"><span id="due-label">${full ? 'À régler aujourd’hui' : 'Acompte aujourd’hui (50 %)'}</span><strong id="due-amount">${eur(full ? t.total : t.deposit)}</strong></div>
         <div class="sum-row"><span>Solde avant mise en ligne</span><strong id="due-balance">${eur(full ? 0 : t.balance)}</strong></div>
-        <p class="small">${I('clock', 14)} Délai indicatif : ${K.config.delay} après réception de vos éléments. Garantie technique : ${K.config.warranty}.</p>
+        <p class="small">${I('clock', 14)} En ligne en ${K.config.delay}, après réception de vos éléments. Garantie technique : ${K.config.warranty}.</p>
         <a href="#/sites/${m.id}" class="btn btn-ghost btn-block" style="margin-top:14px">${I('left', 16)} Modifier ma sélection</a>
       </div>
     </aside>
@@ -325,7 +440,7 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
           const f = K.state.payMode === 'full';
           K.state.order = {
             number: 'KD-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000)),
-            model: m.id, pages: K.pagesFor(m), items: t.items.map(i => ({ name: i.ext.name, qty: i.qty, amount: i.amount, provider: i.ext.provider ? K.providerLabel(m.id, i.ext) : '' })),
+            model: m.id, formula: t.formula.name, formulaPrice: t.formula.price, pages: K.pagesFor(m), items: t.items.map(i => ({ name: i.ext.name, qty: i.qty, amount: i.amount, provider: i.ext.provider ? K.providerLabel(m.id, i.ext) : '', where: i.ext.compat ? K.pageName(m, K.whereFor(m, i.ext) || '') : '' })),
             total: t.total, paid: f ? t.total : t.deposit, balance: f ? 0 : t.balance, mode: K.state.payMode, provider: K.state.payProvider === 'paypal' ? 'PayPal' : 'Carte bancaire (Stripe)'
           };
           K.save(); K.go('/confirmation');
@@ -351,8 +466,9 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
     <div class="card">
       <div class="sum-row"><span>Numéro de commande</span><strong class="mono">${esc(o.number)}</strong></div>
       <div class="sum-row"><span>Modèle</span><strong>${esc(m.name)}</strong></div>
+      <div class="sum-row"><span>Formule ${esc(o.formula || '')}</span><strong>${o.formulaPrice ? eur(o.formulaPrice) : ''}</strong></div>
       <div class="sum-row"><span>Pages</span><strong style="white-space:normal;text-align:right">${o.pages.map(esc).join(' · ')}</strong></div>
-      ${o.items.length ? o.items.map(i => `<div class="sum-row"><span>${esc(i.name)}${i.qty > 1 ? ' × ' + i.qty : ''}${i.provider ? ` <small class="mono">(${esc(i.provider)})</small>` : ''}</span><strong>+${eur(i.amount)}</strong></div>`).join('') : '<div class="sum-row"><span>Extensions</span><strong>Aucune</strong></div>'}
+      ${o.items.length ? o.items.map(i => `<div class="sum-row"><span>${esc(i.name)}${i.qty > 1 ? ' × ' + i.qty : ''}${i.provider ? ` <small class="mono">(${esc(i.provider)})</small>` : ''}${i.where ? ` <small class="mono">· ${esc(i.where)}</small>` : ''}</span><strong>${i.amount ? '+' + eur(i.amount) : 'comprise'}</strong></div>`).join('') : '<div class="sum-row"><span>Extensions</span><strong>Aucune</strong></div>'}
       <div class="sum-row"><span>Total de la commande</span><strong>${eur(o.total)}</strong></div>
       <div class="sum-row deposit"><span>${o.mode === 'full' ? 'Paiement intégral simulé' : 'Acompte simulé (50 %)'} · ${esc(o.provider)}</span><strong>${eur(o.paid)}</strong></div>
       <div class="sum-row"><span>Solde avant mise en ligne</span><strong>${eur(o.balance)}</strong></div>
@@ -361,8 +477,9 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
       <h2 style="font-size:24px">Et maintenant ?</h2>
       <ol class="muted" style="margin:14px 0 0;padding-left:20px;display:grid;gap:8px">
         <li>Complétez votre questionnaire : une section par page.</li>
+        <li>Ouvrez à votre nom les comptes des services de vos extensions (Cal.com, Stripe…) : nous vous guidons.</li>
         <li>Envoyez votre logo, vos photos et vos fichiers volumineux par e-mail.</li>
-        <li>Nous créons votre site en ${K.config.delay}, avec deux séries de corrections.</li>
+        <li>Nous créons votre site : en ligne en ${K.config.delay}, après réception de tous vos éléments.</li>
       </ol>
       <div class="btn-row" style="margin-top:22px"><button class="btn btn-metal" data-action="questionnaire">Compléter mon questionnaire ${I('arrow', 16)}</button><a href="#/" class="btn btn-ghost">Retour à l’accueil</a></div>
     </div>
@@ -371,29 +488,4 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
     };
   };
 
-  /* ======================= DÉMO KINÉ HORIZON (5 pages) ======================= */
-  K.pages.demo = (page) => {
-    if (!K.state.demoAllowed) { setTimeout(() => K.leadModal('kine-horizon'), 50); return K.pages.detail('kine-horizon'); }
-    const pages = K.demo.pages, cur = pages.find(p => p[0] === page) ? page : 'accueil';
-    const nav = pages.map(([s, l]) => `<a href="#/demo/kine-horizon/${s}" class="${s === cur ? 'on' : ''}">${l}</a>`).join('');
-    const tile = (h, p) => `<div class="kh-tile"><h3>${h}</h3><p>${p}</p></div>`;
-    const content = {
-      accueil: `<div class="kh-hero"><div><span class="kh-kicker">KINÉSITHÉRAPIE & MOUVEMENT</span><h1>Retrouvez le plaisir de bouger.</h1><p>Au cabinet Kiné Horizon, nous vous accompagnons avec écoute et précision dans votre rééducation et votre bien-être au quotidien.</p><a href="#/demo/kine-horizon/contact" class="kh-btn">Prendre rendez-vous</a></div><div class="kh-art" role="img" aria-label="Visuel maquette"></div></div>
-        <div class="kh-tiles">${tile('Rééducation', 'Un accompagnement personnalisé pour retrouver votre mobilité.')}${tile('Sport & mouvement', 'Prévention, reprise d’activité et progression adaptée.')}${tile('Douleurs chroniques', 'Une approche attentive pour améliorer votre quotidien.')}</div>`,
-      cabinet: `<span class="kh-kicker">LE CABINET</span><h1>Un lieu dédié à votre mouvement.</h1><p>Un cadre calme et lumineux pour vous accompagner à chaque étape. Notre équipe vous reçoit sur rendez-vous et construit avec vous un parcours adapté à vos besoins.</p><div class="kh-tiles" style="margin-top:36px">${tile('Écoute', 'Un premier bilan pour comprendre votre situation.')}${tile('Équipement', 'Un plateau technique moderne et accessible.')}${tile('Accès', 'Cabinet de plain-pied, stationnement à proximité.')}</div>`,
-      soins: `<span class="kh-kicker">NOS SOINS</span><h1>Nos accompagnements.</h1><p>Rééducation fonctionnelle, accompagnement sportif, mobilité et suivi des douleurs : nos prestations sont présentées clairement pour vous aider à vous orienter.</p><div class="kh-tiles" style="margin-top:36px">${tile('Rééducation', 'Après une blessure ou une opération.')}${tile('Kiné du sport', 'Préparation, récupération et reprise.')}${tile('Prévention', 'Bien bouger au quotidien, au travail comme à la maison.')}</div>`,
-      conseils: `<span class="kh-kicker">CONSEILS</span><h1>Conseils & prévention.</h1><p>Des repères simples pour prendre soin de votre mobilité au quotidien. Les informations publiées ici ne remplacent pas une consultation individuelle.</p><div class="kh-tiles" style="margin-top:36px">${tile('Au bureau', 'Trois étirements à faire entre deux réunions.')}${tile('En reprise sportive', 'Pourquoi la progressivité est votre meilleure alliée.')}${tile('Le sommeil', 'Bien récupérer pour mieux bouger.')}</div>`,
-      contact: `<span class="kh-kicker">CONTACT</span><h1>Prenons contact.</h1><p>Pour un renseignement ou un rendez-vous, contactez le cabinet. Coordonnées fictives.</p><form class="kh-form" onsubmit="event.preventDefault()"><input placeholder="Votre nom" disabled><input placeholder="Votre e-mail" disabled><textarea rows="4" placeholder="Votre message" disabled></textarea><button class="kh-btn" type="button" disabled style="opacity:.6;border:0">Envoi désactivé dans la démonstration</button></form>`
-    }[cur];
-    return {
-      title: `Démo Kiné Horizon — ${pages.find(p => p[0] === cur)[1]}`, desc: 'Démonstration navigable du modèle Kiné Horizon.', bare: true,
-      html: `
-<div class="demo-bar"><span class="sim-tag">Mode démonstration</span><span>Aucun paiement, réservation ni envoi réel. Coordonnées fictives.</span><a href="#/sites/kine-horizon" class="btn btn-metal btn-sm">${I('left', 14)} Retour à la fiche</a></div>
-<div class="kh">
-  <div class="kh-wrap"><nav class="kh-nav" aria-label="Navigation de la démo"><a href="#/demo/kine-horizon/accueil" class="kh-logo">Kiné Horizon</a><div class="kh-links">${nav}</div><a href="#/demo/kine-horizon/contact" class="kh-btn" style="padding:11px 20px">Rendez-vous</a></nav></div>
-  ${cur === 'accueil' ? `<div class="kh-wrap">${content}</div>` : `<section class="kh-page"><div class="kh-wrap">${content}</div></section>`}
-  <div class="kh-wrap kh-foot">Kiné Horizon · Cabinet de kinésithérapie (démonstration) · Mentions légales · Confidentialité</div>
-</div>`
-    };
-  };
 })();

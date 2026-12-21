@@ -1,0 +1,40 @@
+/* Design BAT02 « Chantier » — réglages de style
+   Couleurs de base : principale #F5B700 · accent #F5B700 · fond #16191D · foncé #0F1215
+   Polices : Barlow Condensed + Barlow
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --c-etoiles: #F5B700;
+  --c-urgence: #E5392C;
+  --t-h1: clamp(2.8rem,6vw,5rem);
+  --t-h2: clamp(2.1rem,4vw,3.2rem);
+  --t-h3: 1.35rem;
+  --rayon: 4px;
+  --rayon-btn: 3px;
+  --ombre: 0 1px 0 rgba(255,255,255,.04) inset,0 10px 24px -12px rgba(0,0,0,.6);
+  --ombre-forte: 0 24px 50px -20px rgba(0,0,0,.75);
+  --voile-hero: linear-gradient(100deg,rgba(15,18,21,.96) 35%,rgba(15,18,21,.4));
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1240px;
+  --c-primaire: #F5B700;
+  --c-primaire-fonce: #C99600;
+  --c-primaire-pale: #2C2A1D;
+  --c-sur-primaire: #111214;
+  --c-accent: #F5B700;
+  --c-accent-sombre: #F5B700;
+  --c-fond: #16191D;
+  --c-fond-alt: #1C2025;
+  --c-surface: #21262C;
+  --c-entete: rgba(15,18,21,.94);
+  --c-texte: #D5DAE0;
+  --c-texte-doux: #9AA4AF;
+  --c-titres: #FFFFFF;
+  --c-bordure: #313840;
+  --c-sombre: #0F1215;
+  --c-sur-sombre: #E8EAED;
+  --lumiere: rgba(245,183,0,.10);
+  --f-titres: 'Barlow Condensed', Arial Narrow, sans-serif;
+  --f-texte: 'Barlow', system-ui, sans-serif;
+  --graisse-titres: 800;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.06;
+}

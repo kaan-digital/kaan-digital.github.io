@@ -1,0 +1,39 @@
+/* Design SAN01 « Clinique » — réglages de style
+   Couleurs de base : principale #1D5FA8 · accent #1D5FA8 · fond #FFFFFF · foncé #122540
+   Polices : Plus Jakarta Sans + Plus Jakarta Sans
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.3rem,4.6vw,3.5rem);
+  --t-h2: clamp(1.8rem,3vw,2.4rem);
+  --t-h3: 1.2rem;
+  --rayon: 14px;
+  --rayon-btn: 10px;
+  --ombre: 0 1px 2px rgba(18,37,64,.06),0 10px 24px -14px rgba(18,37,64,.22);
+  --ombre-forte: 0 4px 10px rgba(18,37,64,.06),0 24px 50px -24px rgba(29,95,168,.45);
+  --c-etoiles: #F2B33D;
+  --c-urgence: #D8452F;
+  --espace-section: clamp(3.6rem,7vw,5.4rem);
+  --largeur-max: 1200px;
+  --c-primaire: #1D5FA8;
+  --c-primaire-fonce: #164C88;
+  --c-primaire-pale: #EAF2FB;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #1D5FA8;
+  --c-accent-sombre: #9CC2EC;
+  --c-fond: #FFFFFF;
+  --c-fond-alt: #F4F8FC;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(255,255,255,.95);
+  --c-texte: #22324A;
+  --c-texte-doux: #56657C;
+  --c-titres: #122540;
+  --c-bordure: #DCE6F2;
+  --c-sombre: #122540;
+  --c-sur-sombre: #E4ECF6;
+  --lumiere: rgba(29,95,168,.10);
+  --f-titres: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --f-texte: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --graisse-titres: 700;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.05;
+}

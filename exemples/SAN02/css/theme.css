@@ -1,0 +1,39 @@
+/* Design SAN02 « Douceur clinique » — réglages de style
+   Couleurs de base : principale #3E5468 · accent #6F8C77 · fond #FAF7F1 · foncé #2C3B4A
+   Polices : Lora + Nunito Sans
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.4rem,4.8vw,3.7rem);
+  --t-h2: clamp(1.9rem,3.2vw,2.6rem);
+  --t-h3: 1.3rem;
+  --rayon: 16px;
+  --rayon-btn: 12px;
+  --ombre: 0 2px 5px rgba(44,59,74,.05),0 14px 30px -16px rgba(44,59,74,.22);
+  --ombre-forte: 0 6px 14px rgba(44,59,74,.06),0 30px 60px -28px rgba(44,59,74,.42);
+  --c-etoiles: #C9A86B;
+  --c-urgence: #C4573F;
+  --espace-section: clamp(3.8rem,7.5vw,5.8rem);
+  --largeur-max: 1180px;
+  --c-primaire: #3E5468;
+  --c-primaire-fonce: #2C3B4A;
+  --c-primaire-pale: #E7ECEE;
+  --c-sur-primaire: #FAF7F1;
+  --c-accent: #6F8C77;
+  --c-accent-sombre: #B9CDBC;
+  --c-fond: #FAF7F1;
+  --c-fond-alt: #F1ECE2;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(250,247,241,0.9);
+  --c-texte: #33404D;
+  --c-texte-doux: #5E6A75;
+  --c-titres: #2C3B4A;
+  --c-bordure: #E6DED0;
+  --c-sombre: #2C3B4A;
+  --c-sur-sombre: #EEF1EC;
+  --lumiere: rgba(217,195,160,.22);
+  --f-titres: 'Lora', Georgia, serif;
+  --f-texte: 'Nunito Sans', system-ui, sans-serif;
+  --graisse-titres: 500;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.07;
+}

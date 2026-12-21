@@ -1,0 +1,39 @@
+/* Design RESTO01 « Gastronomie » — réglages de style
+   Couleurs de base : principale #C9A45C · accent #E2C68C · fond #0E0D0C · foncé #070606
+   Polices : Playfair Display + Raleway
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.6rem,5.4vw,4.6rem);
+  --t-h2: clamp(2rem,3.6vw,3rem);
+  --t-h3: 1.4rem;
+  --rayon: 2px;
+  --rayon-btn: 0px;
+  --ombre: 0 18px 40px -24px rgba(0,0,0,.8);
+  --ombre-forte: 0 34px 80px -30px rgba(0,0,0,.9);
+  --c-etoiles: #C9A45C;
+  --c-urgence: #B4553E;
+  --espace-section: clamp(5rem,10vw,8rem);
+  --largeur-max: 1160px;
+  --c-primaire: #C9A45C;
+  --c-primaire-fonce: #A98744;
+  --c-primaire-pale: #241D15;
+  --c-sur-primaire: #0E0D0C;
+  --c-accent: #C9A45C;
+  --c-accent-sombre: #E2C68C;
+  --c-fond: #0E0D0C;
+  --c-fond-alt: #15120F;
+  --c-surface: #1B1713;
+  --c-entete: rgba(14,13,12,.9);
+  --c-texte: #D8CFC0;
+  --c-texte-doux: #A39887;
+  --c-titres: #F3EBDD;
+  --c-bordure: #33291F;
+  --c-sombre: #070606;
+  --c-sur-sombre: #D8CFC0;
+  --lumiere: rgba(201,164,92,.10);
+  --f-titres: 'Playfair Display', Georgia, serif;
+  --f-texte: 'Raleway', system-ui, sans-serif;
+  --graisse-titres: 500;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.12;
+}

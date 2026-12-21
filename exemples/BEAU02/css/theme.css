@@ -1,0 +1,39 @@
+/* Design BEAU02 « Éclat » — réglages de style
+   Couleurs de base : principale #C96F57 · accent #7D8A57 · fond #FBF3EE · foncé #3F2F2A
+   Polices : Poppins + DM Sans
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.5rem,5.4vw,4.4rem);
+  --t-h2: clamp(1.9rem,3.6vw,2.8rem);
+  --t-h3: 1.25rem;
+  --rayon: 26px;
+  --rayon-btn: 999px;
+  --ombre: 0 16px 34px -20px rgba(63,47,42,.35);
+  --ombre-forte: 0 26px 50px -22px rgba(63,47,42,.45);
+  --c-etoiles: #E7A33E;
+  --c-urgence: #C96F57;
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1180px;
+  --c-primaire: #C96F57;
+  --c-primaire-fonce: #A85640;
+  --c-primaire-pale: #F6DED5;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #7D8A57;
+  --c-accent-sombre: #C4CDA3;
+  --c-fond: #FBF3EE;
+  --c-fond-alt: #F5E6DD;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(251,243,238,.92);
+  --c-texte: #3F2F2A;
+  --c-texte-doux: #7A665E;
+  --c-titres: #3F2F2A;
+  --c-bordure: #EBD6CB;
+  --c-sombre: #3F2F2A;
+  --c-sur-sombre: #FBF3EE;
+  --lumiere: rgba(217,130,107,.14);
+  --f-titres: 'Poppins', Georgia, serif;
+  --f-texte: 'DM Sans', system-ui, sans-serif;
+  --graisse-titres: 800;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.12;
+}

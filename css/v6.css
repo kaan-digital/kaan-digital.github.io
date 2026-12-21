@@ -1,0 +1,29 @@
+/* ===== KAAN DIGITAL v6 (20/12/2026) ===== */
+
+/* 4. Badge « dès 349 € » plus grand, dans la police du site */
+.hero .terminal-badge { font-family: var(--font-body); font-size: 17px; font-weight: 500; gap: 14px; padding: 14px 26px; border-radius: 14px; margin-top: 22px; color: var(--text); }
+.hero .terminal-badge .p { font-weight: 700; }
+.hero .terminal-badge .it:first-of-type { font-weight: 700; color: var(--jade-text); }
+
+/* 2. Zoom au survol des aperçus de modèles */
+.model-thumb img { transform-origin: 50% 0; transition: transform .7s var(--ease); }
+a.model-card:hover .model-thumb img, a.model-card:focus-visible .model-thumb img { transform: scale(1.12); }
+.detail-preview { overflow: hidden; }
+.detail-preview img { transition: transform .7s var(--ease); transform-origin: 50% 0; }
+.detail-preview:hover img { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) { a.model-card:hover .model-thumb img, .detail-preview:hover img { transform: none; } }
+
+/* Bandeau cookies : texte */
+.cookie-txt { flex: 1; min-width: 220px; }
+
+/* 8. Mobile : badge sur une ligne compacte, bandeau cookies réduit */
+@media (max-width: 640px) {
+  .hero .terminal-badge { flex-wrap: nowrap; font-size: 13.5px; gap: 8px; padding: 10px 14px; max-width: 100%; }
+  .hero .terminal-badge .sep { display: inline; }
+  .cookie-bar { bottom: 10px; gap: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.4; border-radius: 14px; flex-wrap: nowrap; }
+  .cookie-bar > span:first-child { display: none; }
+  .cookie-txt { min-width: 0; }
+  .cookie-bar .btn-row { flex-direction: column; gap: 6px; flex: none; }
+  .cookie-bar .btn-sm { min-height: 34px; padding: 6px 12px; font-size: 12.5px; }
+}
+@media (max-width: 370px) { .hero .terminal-badge { font-size: 12px; gap: 6px; } }

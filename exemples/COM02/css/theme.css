@@ -1,0 +1,39 @@
+/* Design COM02 « Boutique » — réglages de style
+   Couleurs de base : principale #5E6B3A · accent #E9B44C · fond #FFF9EF · foncé #2F2A1F
+   Polices : Fraunces + Work Sans
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.4rem,5vw,4.1rem);
+  --t-h2: clamp(1.9rem,3.4vw,2.7rem);
+  --t-h3: 1.25rem;
+  --rayon: 16px;
+  --rayon-btn: 10px;
+  --ombre: 0 12px 28px -18px rgba(47,42,31,.4);
+  --ombre-forte: 0 22px 44px -22px rgba(47,42,31,.5);
+  --c-etoiles: #E9B44C;
+  --c-urgence: #B5452E;
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1200px;
+  --c-primaire: #5E6B3A;
+  --c-primaire-fonce: #48532B;
+  --c-primaire-pale: #E8EBD9;
+  --c-sur-primaire: #FFF9EF;
+  --c-accent: #E9B44C;
+  --c-accent-sombre: #F2CF84;
+  --c-fond: #FFF9EF;
+  --c-fond-alt: #F6E7C8;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(255,249,239,.95);
+  --c-texte: #2F2A1F;
+  --c-texte-doux: #6A6150;
+  --c-titres: #2F2A1F;
+  --c-bordure: #EADCC0;
+  --c-sombre: #2F2A1F;
+  --c-sur-sombre: #FFF9EF;
+  --lumiere: rgba(233,180,76,.16);
+  --f-titres: 'Fraunces', Georgia, serif;
+  --f-texte: 'Work Sans', system-ui, sans-serif;
+  --graisse-titres: 600;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.12;
+}

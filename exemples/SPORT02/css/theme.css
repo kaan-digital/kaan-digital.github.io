@@ -1,0 +1,40 @@
+/* Design SPORT02 « Plein air » — réglages de style
+   Couleurs de base : principale #2F5D3A · accent #F2B84B · fond #F4FAF6 · foncé #21382A
+   Polices : Archivo + Karla
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.5rem,5.4vw,4.4rem);
+  --t-h2: clamp(1.9rem,3.6vw,2.8rem);
+  --t-h3: 1.25rem;
+  --rayon: 22px;
+  --rayon-btn: 999px;
+  --ombre: 0 14px 30px -18px rgba(33,56,42,.38);
+  --ombre-forte: 0 24px 48px -22px rgba(33,56,42,.48);
+  --c-etoiles: #F2B84B;
+  --c-urgence: #C8553D;
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1200px;
+  --c-primaire: #2F5D3A;
+  --c-primaire-fonce: #22462B;
+  --c-primaire-pale: #DCEBDF;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #F2B84B;
+  --c-accent-sombre: #F6CD7C;
+  --c-fond: #F4FAF6;
+  --c-fond-alt: #E6F2EA;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(244,250,246,.93);
+  --c-texte: #21382A;
+  --c-texte-doux: #56695C;
+  --c-titres: #1F3A28;
+  --c-bordure: #D3E4D8;
+  --c-sombre: #21382A;
+  --c-sur-sombre: #F4FAF6;
+  --lumiere: rgba(242,184,75,.18);
+  --c-ciel: #DDEFF5;
+  --f-titres: 'Archivo', system-ui, 'Segoe UI', Arial, sans-serif;
+  --f-texte: 'Karla', system-ui, sans-serif;
+  --graisse-titres: 800;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.12;
+}

@@ -1,0 +1,39 @@
+/* Design BEAU01 « Atelier chic » — réglages de style
+   Couleurs de base : principale #111111 · accent #5C5C5C · fond #FFFFFF · foncé #111111
+   Polices : Bodoni Moda + Montserrat
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.9rem,6.4vw,5.6rem);
+  --t-h2: clamp(2.1rem,4vw,3.3rem);
+  --t-h3: 1.35rem;
+  --rayon: 0px;
+  --rayon-btn: 0px;
+  --ombre: none;
+  --ombre-forte: 0 24px 50px -30px rgba(0,0,0,.45);
+  --c-etoiles: #111111;
+  --c-urgence: #111111;
+  --espace-section: clamp(4.5rem,9vw,7.5rem);
+  --largeur-max: 1240px;
+  --c-primaire: #111111;
+  --c-primaire-fonce: #000000;
+  --c-primaire-pale: #EDEDED;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #5C5C5C;
+  --c-accent-sombre: #BDBDBD;
+  --c-fond: #FFFFFF;
+  --c-fond-alt: #F4F4F2;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(255,255,255,.96);
+  --c-texte: #1A1A1A;
+  --c-texte-doux: #5C5C5C;
+  --c-titres: #111111;
+  --c-bordure: #D9D9D9;
+  --c-sombre: #111111;
+  --c-sur-sombre: #F4F4F2;
+  --lumiere: rgba(0,0,0,0);
+  --f-titres: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif;
+  --f-texte: 'Montserrat', system-ui, sans-serif;
+  --graisse-titres: 500;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.06;
+}

@@ -1,0 +1,39 @@
+/* Design HEBERG02 « Carnet » — réglages de style
+   Couleurs de base : principale #B5452E · accent #4F7062 · fond #F3EBDD · foncé #3B3A36
+   Polices : Special Elite + Lora
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.3rem,4.8vw,3.9rem);
+  --t-h2: clamp(1.9rem,3.4vw,2.7rem);
+  --t-h3: 1.3rem;
+  --rayon: 3px;
+  --rayon-btn: 3px;
+  --ombre: 0 10px 22px -12px rgba(59,58,54,.45);
+  --ombre-forte: 0 18px 34px -14px rgba(59,58,54,.55);
+  --c-etoiles: #C9852E;
+  --c-urgence: #B5452E;
+  --espace-section: clamp(4.5rem,9vw,7rem);
+  --largeur-max: 1140px;
+  --c-primaire: #B5452E;
+  --c-primaire-fonce: #963622;
+  --c-primaire-pale: #F2DCCF;
+  --c-sur-primaire: #FBF6EC;
+  --c-accent: #4F7062;
+  --c-accent-sombre: #A9C2B4;
+  --c-fond: #F3EBDD;
+  --c-fond-alt: #ECE2CF;
+  --c-surface: #FBF7EF;
+  --c-entete: rgba(243,235,221,.94);
+  --c-texte: #3B3A36;
+  --c-texte-doux: #6A665D;
+  --c-titres: #2E2D2A;
+  --c-bordure: #D9CBB2;
+  --c-sombre: #3B3A36;
+  --c-sur-sombre: #F3EBDD;
+  --lumiere: rgba(181,69,46,.06);
+  --f-titres: 'Special Elite', 'Courier New', monospace;
+  --f-texte: 'Lora', system-ui, sans-serif;
+  --graisse-titres: 400;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.1;
+}

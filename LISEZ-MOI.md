@@ -1,3 +1,29 @@
+# KAAN DIGITAL — Site v6 (20/12/2026)
+
+> Nouveautés de la v6 :
+> - **sites d'exemple à jour** (Atelier v14) dans `exemples/<CODE>/`, avec les photos d'Alain pour BAT01, BEAU01, BIEN01, COM01, CONSEIL01, HEBERG01, RESTO01, SAN01, SAN02, SAN03, SPORT01 ;
+> - **cadres photo vides** : « VISUEL À VENIR » en diagonale sur fond neutre (le nom du fichier attendu reste en petit en bas à gauche) ;
+> - HEBERG01 : bandeau des langues fixé au-dessus de l'en-tête ; titre plus lisible sur la photo ;
+> - **vignettes des modèles** refaites (`assets/models/`) : haut de page en vue ordinateur, avec les photos ; zoom au survol (catalogue et fiche) ;
+> - accueil : texte « <sites-pro /> personnalisés… » retiré ; badge « dès 349 € » agrandi dans la police du site (`css/v6.css`) ;
+> - mobile : badge sur une ligne, bandeau cookies plus compact.
+>
+> Toujours simulés : formulaires (clés Web3Forms/Formspree vides) et paiements.
+> Ajouter des photos à un exemple : les déposer dans `exemples/<CODE>/images/` (noms exacts), puis demander de refaire les vignettes.
+
+# KAAN DIGITAL — Site v5 (11/12/2026)
+
+> Nouveautés de la v5 (fichier « KAAN_v5_decisions.md ») :
+> - **catalogue = les 20 designs** (nom d'ambiance, jamais le code), chacun avec son **site d'exemple** dans `exemples/<CODE>/` (version v12 de l'Atelier, sans Delorme Plomberie, photos allégées) et des **captures réelles** dans `assets/models/` ;
+> - **5 formules** sur chaque fiche : Essentiel 349 € (1 à 3 pages, 1 série de corrections, sans 06), Personnalisé 499 € (1 à 5 pages), Complet 699 € (6 à 8 pages, 3 extensions comprises), Clé en main 899 € (site d'exemple + extensions conseillées du design, 05 en option sur devis), Sur mesure (devis) ;
+> - **pages en cases à cocher**, noms génériques avec exemples en italique ; Accueil et Contact obligatoires ; Blog et « Notre équipe » retirés ; pages métier tirées des exemples (provisoire) ; l'extension 06 permet de cocher jusqu'à 5 pages de plus (29 € l'une) ;
+> - **13 extensions** : nouveaux prix, textes, numérotation (11 = Fil Instagram / Facebook, commandable), emplacement en italique, lien « Voir la notice » ; règles de sélection (case grisée + bulle si la page compatible n'est pas cochée, menu « Intégrer dans ») ; 07 de 1 à 5 langues ; 05 sur devis ; 08, 09, 10, 13 « En construction » (le sélecteur de quantité de la 13 est prêt dans le code) ;
+> - page **Extensions** (texte au survol / au toucher) et nouvelle page **Notice explicative** (`#/notice`, ancre par extension `#/notice/03`) ;
+> - **Comment ça marche** : textes validés des 4 étapes et de « Notre accompagnement ne s'arrête pas là » (image ¼, texte au survol) ; délai « moins de 21 jours » partout (FAQ, CGV, bandeaux) ; FAQ et CGV mises à jour ;
+> - démo Kiné Horizon retirée (remplacée par les sites d'exemple).
+>
+> Les sites d'exemple seront remplacés domaine par domaine (Atelier v13) : déposer chaque site dans `exemples/<CODE>/`, puis refaire les captures.
+
 # KAAN DIGITAL — Site v4 (05/12/2026)
 
 > Nouveautés de la v4 :

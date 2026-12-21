@@ -1,0 +1,39 @@
+/* Design RESTO02 « Bistrot » — réglages de style
+   Couleurs de base : principale #C8362B · accent #2F5D50 · fond #FFF8EC · foncé #2B2B2B
+   Polices : Abril Fatface + Work Sans
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.6rem,5.6vw,4.6rem);
+  --t-h2: clamp(2rem,3.8vw,3rem);
+  --t-h3: 1.35rem;
+  --rayon: 8px;
+  --rayon-btn: 6px;
+  --ombre: 4px 4px 0 rgba(43,43,43,.9);
+  --ombre-forte: 6px 6px 0 rgba(43,43,43,.9);
+  --c-etoiles: #E0A526;
+  --c-urgence: #C8362B;
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1180px;
+  --c-primaire: #C8362B;
+  --c-primaire-fonce: #A42A21;
+  --c-primaire-pale: #FBE3DA;
+  --c-sur-primaire: #FFF8EC;
+  --c-accent: #2F5D50;
+  --c-accent-sombre: #9BC0A6;
+  --c-fond: #FFF8EC;
+  --c-fond-alt: #F7EBD6;
+  --c-surface: #FFFFFF;
+  --c-entete: #C8362B;
+  --c-texte: #2B2B2B;
+  --c-texte-doux: #5E5A53;
+  --c-titres: #2B2B2B;
+  --c-bordure: #E2CDB0;
+  --c-sombre: #2B2B2B;
+  --c-sur-sombre: #F2EFE6;
+  --lumiere: rgba(200,54,43,.08);
+  --f-titres: 'Abril Fatface', Georgia, serif;
+  --f-texte: 'Work Sans', system-ui, sans-serif;
+  --graisse-titres: 400;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.08;
+}

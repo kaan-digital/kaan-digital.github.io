@@ -1,0 +1,39 @@
+/* Design HEBERG01 « Évasion » — réglages de style
+   Couleurs de base : principale #7EC3D4 · accent #E9D7B5 · fond #0B2A33 · foncé #061A20
+   Polices : Prata + Montserrat
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.8rem,6.6vw,5.6rem);
+  --t-h2: clamp(2rem,3.8vw,3.1rem);
+  --t-h3: 1.4rem;
+  --rayon: 4px;
+  --rayon-btn: 2px;
+  --ombre: 0 20px 44px -24px rgba(0,0,0,.65);
+  --ombre-forte: 0 40px 80px -30px rgba(0,0,0,.8);
+  --c-etoiles: #E9D7B5;
+  --c-urgence: #D06A4E;
+  --espace-section: clamp(5rem,10vw,8rem);
+  --largeur-max: 1240px;
+  --c-primaire: #7EC3D4;
+  --c-primaire-fonce: #5FA9BB;
+  --c-primaire-pale: #123E4A;
+  --c-sur-primaire: #0B2A33;
+  --c-accent: #E9D7B5;
+  --c-accent-sombre: #E9D7B5;
+  --c-fond: #0B2A33;
+  --c-fond-alt: #0E323C;
+  --c-surface: #113A45;
+  --c-entete: rgba(11,42,51,.92);
+  --c-texte: #D6E6E9;
+  --c-texte-doux: #9DB9BF;
+  --c-titres: #FFFFFF;
+  --c-bordure: #1E4C57;
+  --c-sombre: #061A20;
+  --c-sur-sombre: #D6E6E9;
+  --lumiere: rgba(126,195,212,.10);
+  --f-titres: 'Prata', Georgia, serif;
+  --f-texte: 'Montserrat', system-ui, sans-serif;
+  --graisse-titres: 400;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.1;
+}

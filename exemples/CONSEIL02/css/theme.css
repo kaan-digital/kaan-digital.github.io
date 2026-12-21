@@ -1,0 +1,39 @@
+/* Design CONSEIL02 « Signature » — réglages de style
+   Couleurs de base : principale #FF5A1F · accent #111111 · fond #F7F5F2 · foncé #111111
+   Polices : Space Grotesk + Inter
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.8rem,6.4vw,5.6rem);
+  --t-h2: clamp(2rem,4vw,3.3rem);
+  --t-h3: 1.3rem;
+  --rayon: 18px;
+  --rayon-btn: 999px;
+  --ombre: 0 14px 30px -22px rgba(17,17,17,.45);
+  --ombre-forte: 0 24px 48px -24px rgba(17,17,17,.5);
+  --c-etoiles: #FF5A1F;
+  --c-urgence: #FF5A1F;
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1200px;
+  --c-primaire: #FF5A1F;
+  --c-primaire-fonce: #D9430D;
+  --c-primaire-pale: #FFE3D7;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #111111;
+  --c-accent-sombre: #FFB08F;
+  --c-fond: #F7F5F2;
+  --c-fond-alt: #EFEBE5;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(247,245,242,.94);
+  --c-texte: #1C1C1C;
+  --c-texte-doux: #5E5A55;
+  --c-titres: #111111;
+  --c-bordure: #E2DDD5;
+  --c-sombre: #111111;
+  --c-sur-sombre: #F7F5F2;
+  --lumiere: rgba(255,90,31,.10);
+  --f-titres: 'Space Grotesk', system-ui, 'Segoe UI', Arial, sans-serif;
+  --f-texte: 'Inter', system-ui, sans-serif;
+  --graisse-titres: 700;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.07;
+}

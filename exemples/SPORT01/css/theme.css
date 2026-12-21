@@ -1,0 +1,39 @@
+/* Design SPORT01 « Énergie » — réglages de style
+   Couleurs de base : principale #FF4D2E · accent #FF4D2E · fond #0B0B0B · foncé #050505
+   Polices : Anton + Inter
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(3.2rem,8vw,7rem);
+  --t-h2: clamp(2.4rem,5vw,4rem);
+  --t-h3: 1.5rem;
+  --rayon: 0px;
+  --rayon-btn: 0px;
+  --ombre: 0 14px 30px -18px rgba(0,0,0,.8);
+  --ombre-forte: 0 26px 50px -22px rgba(0,0,0,.9);
+  --c-etoiles: #FF4D2E;
+  --c-urgence: #FF4D2E;
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1240px;
+  --c-primaire: #FF4D2E;
+  --c-primaire-fonce: #D93A1E;
+  --c-primaire-pale: #2A1510;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #FF4D2E;
+  --c-accent-sombre: #FF7A5F;
+  --c-fond: #0B0B0B;
+  --c-fond-alt: #141414;
+  --c-surface: #1A1A1A;
+  --c-entete: rgba(11,11,11,.94);
+  --c-texte: #D9D9D9;
+  --c-texte-doux: #A3A3A3;
+  --c-titres: #FFFFFF;
+  --c-bordure: #2B2B2B;
+  --c-sombre: #050505;
+  --c-sur-sombre: #EDEDED;
+  --lumiere: rgba(255,77,46,.12);
+  --f-titres: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --f-texte: 'Inter', system-ui, sans-serif;
+  --graisse-titres: 400;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.07;
+}

@@ -13,17 +13,16 @@
     const faqPreview = K.faqs.filter((f, i) => [0, 1, 3, 5, 7, 9].includes(i));
     const half = Math.ceil(K.extensions.length / 2);
     return {
-      title: '', desc: 'KAAN DIGITAL crée votre site internet professionnel à partir de modèles personnalisés : 499 €, personnalisation, SEO/GEO et mise en ligne incluses.',
-      jsonld: { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'KAAN DIGITAL', description: 'Création de sites internet professionnels personnalisés pour indépendants, artisans et petites entreprises.', sameAs: [K.config.instagram], priceRange: 'À partir de 499 €' },
+      title: '', desc: 'KAAN DIGITAL crée votre site internet professionnel à partir de modèles personnalisés : formules de 349 € à 899 €, SEO/GEO et mise en ligne incluses.',
+      jsonld: { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'KAAN DIGITAL', description: 'Création de sites internet professionnels personnalisés pour indépendants, artisans et petites entreprises.', sameAs: [K.config.instagram], priceRange: 'À partir de 349 €' },
       html: `
 <section class="hero">
   ${K.floating()}
-  <span class="eyebrow"><b>&lt;</b>sites-pro<b> /&gt;</b>&nbsp; personnalisés pour votre métier</span>
   <div class="wrap">
     <h1><span class="steel">Votre site internet professionnel, moderne et </span><span class="serif-accent">à votre image.</span></h1>
     <p class="lead">Choisissez parmi nos modèles prêts à l’emploi. Nous personnalisons votre site selon votre activité, vos couleurs et votre identité. Un résultat professionnel, sans partir de zéro.</p>
     <div class="btn-row"><a href="#/sites" class="btn btn-metal">Découvrir nos sites ${I('arrow', 16)}</a><button class="btn btn-glass" data-scroll="etapes">Comment ça marche ?</button></div>
-    <div class="terminal-badge"><span class="p">$</span><span class="it">dès 499 €</span><span class="sep">·</span><span class="it">personnalisation incluse</span><span class="sep">·</span><span class="it">SEO + GEO <span class="p">✓</span></span></div>
+    <div class="terminal-badge"><span class="p">$</span><span class="it">dès 349 €</span><span class="sep">·</span><span class="it">sans abonnement</span><span class="sep">·</span><span class="it">SEO + GEO <span class="p">✓</span></span></div>
   </div>
   ${K.arcGallery()}
 </section>
@@ -52,24 +51,12 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap-md">
-    <div class="section-head reveal"><span class="eyebrow"><b>//</b> tarifs</span><h2><span class="steel">Un prix clair, </span><span class="serif-accent">sans mauvaise surprise</span></h2><p>Les fonctions essentielles sont incluses. Les extensions font évoluer votre site selon vos besoins.</p></div>
-    <div class="grid-2">
-      <div class="price-card featured reveal">
-        <span class="badge chip chip-jade">Tout compris</span>
-        <h3>Site professionnel</h3><p class="muted" style="margin-top:10px">5 pages au choix + pages légales, personnalisé pour vous.</p>
-        <div class="amount steel">499 €</div><p class="small">Acompte de 50 % à la commande, solde avant la mise en ligne.</p>
-        <a href="#/sites" class="btn btn-metal btn-block" style="margin-top:24px">Choisir mon modèle</a>
-        <ul class="check-list">${['5 pages + mentions légales et confidentialité, responsive', 'Textes, images, logo et couleurs personnalisés', 'SEO et GEO travaillés dès la création', 'Deux séries de corrections, mise en ligne', 'Garantie technique de 30 jours'].map(x => `<li>${x}</li>`).join('')}</ul>
-      </div>
-      <div class="price-card reveal">
-        <h3>Extensions</h3><p class="muted" style="margin-top:10px">À ajouter au lancement ou plus tard.</p>
-        <div class="amount" style="color:var(--jade-text)">dès +19 €</div><p class="small">Frais des services tiers (commissions, abonnements éventuels) à votre charge.</p>
-        <a href="#/extensions" class="btn btn-jade btn-block" style="margin-top:24px">Découvrir toutes les extensions</a>
-        <ul class="price-list">${['booking', 'payment', 'language', 'gift', 'page'].map(id => { const e = K.ext(id); return `<li><span>${esc(e.name)}</span><span>${K.extPrice(e)}</span></li>`; }).join('')}</ul>
-      </div>
-    </div>
+<section class="section" id="tarifs">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow"><b>//</b> tarifs</span><h2><span class="steel">Une formule pour </span><span class="serif-accent">chaque besoin</span></h2><p>Sans abonnement. Acompte de 50 % à la commande, solde avant la mise en ligne. Les extensions font évoluer votre site selon vos besoins.</p></div>
+    ${K.formulaGrid()}
+    <p class="small center" style="margin-top:18px">Toutes les formules : site responsive, mentions légales et confidentialité, SEO et GEO, mise en ligne, garantie technique de 30 jours. Frais des services tiers (commissions, abonnements éventuels) à votre charge.</p>
+    <div class="load-more"><a href="#/sites" class="btn btn-metal">Choisir mon modèle ${I('arrow', 16)}</a><a href="#/extensions" class="btn btn-ghost">Découvrir les extensions</a></div>
   </div>
 </section>
 
@@ -115,12 +102,8 @@ ${K.config.showTestimonials ? `<section class="section" aria-label="Ils nous fon
   };
 
   /* ======================= CATALOGUE (v2 : menu de filtres discret) ======================= */
-  const catGroups = () => {
-    const g = {};
-    K.models.forEach(m => { (g[m.category] = g[m.category] || new Set()).add(m.profession); });
-    return Object.keys(g).sort((a, b) => a.localeCompare(b, 'fr')).map(k => [k, [...g[k]].sort((a, b) => a.localeCompare(b, 'fr'))]);
-  };
-  const SORTS = [['default', 'Sélection KAAN'], ['name', 'Ordre alphabétique'], ['latest', 'Ajouts récents'], ['available', 'Disponibles d’abord']];
+  const catGroups = () => [...new Set(K.models.map(m => m.category))].map(k => [k, [k]]);
+  const SORTS = [['default', 'Par activité'], ['name', 'Ordre alphabétique']];
   const catState = () => {
     const c = K.state.catalog;
     ['cats', 'profs', 'styles'].forEach(k => { if (!Array.isArray(c[k])) c[k] = []; });
@@ -132,20 +115,20 @@ ${K.config.showTestimonials ? `<section class="section" aria-label="Ils nous fon
     ((!c.cats.length && !c.profs.length) || c.cats.includes(m.category) || c.profs.includes(m.profession)) &&
     (!c.styles.length || c.styles.includes(m.style)) &&
     (!c.avail || (c.avail === 'available' ? m.available : !m.available)) &&
-    (!q || `${m.name} ${m.profession} ${m.category} ${m.style} ${(m.fits || []).join(' ')}`.toLowerCase().includes(q));
+    (!q || `${m.name} ${m.example.job} ${m.category} ${m.style} ${(m.fits || []).join(' ')}`.toLowerCase().includes(q));
 
   K.pages.catalog = () => {
     const c = catState();
     const styles = [...new Set(K.models.map(m => m.style))].sort((a, b) => a.localeCompare(b, 'fr'));
     const qty = (fn) => K.models.filter(fn).length;
     return {
-      title: 'Nos sites', desc: 'Catalogue des modèles de sites KAAN DIGITAL : restaurant, artisan, santé, bien-être, beauté, tourisme. Dès 499 €, personnalisation incluse.',
+      title: 'Nos sites', desc: 'Les 20 modèles de sites KAAN DIGITAL : artisans et bâtiment, bien-être, santé, restauration, hébergement, beauté, commerces, conseil, sport. Dès 349 €.',
       html: `
-${K.pageHero('nos sites', '<span class="steel">Tous nos </span><span class="serif-accent">modèles</span>', 'Trouvez le design qui correspond à votre activité. Chaque modèle est personnalisé à votre image : dès 499 €, personnalisation incluse.')}
+${K.pageHero('nos sites', '<span class="steel">Tous nos </span><span class="serif-accent">modèles</span>', 'Trouvez le design qui vous ressemble : chacun a son site d’exemple complet, à visiter comme un vrai site. Formules de 349 € à 899 €.')}
 <section class="section tight">
   <div class="wrap">
     <div class="cat-bar">
-      <label class="search-field">${I('search', 18)}<span class="sr-only">Rechercher un modèle</span><input id="cat-search-top" type="search" placeholder="Métier, mot-clé : kiné, plombier, yoga…" value="${esc(c.search)}"></label>
+      <label class="search-field">${I('search', 18)}<span class="sr-only">Rechercher un modèle</span><input id="cat-search-top" type="search" placeholder="Métier, ambiance : kiné, plombier, yoga, sombre…" value="${esc(c.search)}"></label>
       <button class="btn btn-ghost filter-btn" id="open-filters" aria-haspopup="dialog" aria-controls="filters-drawer">${I('filter', 16)} Filtres <span class="count" id="f-count" hidden></span></button>
     </div>
     <div class="active-chips" id="active-chips" aria-live="polite"></div>
@@ -165,8 +148,6 @@ ${K.pageHero('nos sites', '<span class="steel">Tous nos </span><span class="seri
       </div></details>
     <details class="f-group"><summary><span>Style graphique<span class="n" id="n-style"></span></span><span class="chev">${I('chevron', 18)}</span></summary>
       <div class="f-options">${styles.map(st => `<label class="f-opt"><input type="checkbox" data-fstyle="${esc(st)}"> ${esc(st)}<span class="qty">${qty(m => m.style === st)}</span></label>`).join('')}</div></details>
-    <details class="f-group"><summary><span>Disponibilité<span class="n" id="n-av"></span></span><span class="chev">${I('chevron', 18)}</span></summary>
-      <div class="f-options">${[['', 'Tous les modèles'], ['available', 'Disponibles maintenant'], ['soon', 'Bientôt disponibles']].map(([v, l]) => `<label class="f-opt"><input type="radio" name="favail" value="${v}"> ${l}</label>`).join('')}</div></details>
     <details class="f-group"><summary><span>Trier par</span><span class="chev">${I('chevron', 18)}</span></summary>
       <div class="f-options">${SORTS.map(([v, l]) => `<label class="f-opt"><input type="radio" name="fsort" value="${v}"> ${l}</label>`).join('')}</div></details>
   </div>
@@ -182,10 +163,9 @@ ${K.pageHero('nos sites', '<span class="steel">Tous nos </span><span class="seri
             subs.forEach(s => { s.checked = all || c.profs.includes(s.dataset.fprof); });
           });
           K.$$('[data-fstyle]').forEach(i => { i.checked = c.styles.includes(i.dataset.fstyle); });
-          K.$$('input[name="favail"]').forEach(i => { i.checked = i.value === c.avail; });
-          K.$$('input[name="fsort"]').forEach(i => { i.checked = i.value === (c.sort || 'default'); });
+                    K.$$('input[name="fsort"]').forEach(i => { i.checked = i.value === (c.sort || 'default'); });
           const nAct = c.cats.length + c.profs.length;
-          K.$('#n-act').textContent = nAct ? `(${nAct})` : ''; K.$('#n-style').textContent = c.styles.length ? `(${c.styles.length})` : ''; K.$('#n-av').textContent = c.avail ? '(1)' : '';
+          K.$('#n-act').textContent = nAct ? `(${nAct})` : ''; K.$('#n-style').textContent = c.styles.length ? `(${c.styles.length})` : ''; 
         };
         const draw = () => {
           const q = (c.search || '').trim().toLowerCase();
@@ -196,7 +176,7 @@ ${K.pageHero('nos sites', '<span class="steel">Tous nos </span><span class="seri
           else arr.sort((a, b) => a.rank - b.rank);
           const shown = arr.slice(0, c.visible), nAvail = arr.filter(m => m.available).length;
           K.$('#cat-grid').innerHTML = shown.length ? shown.map(K.modelCard).join('') : `<div class="empty">Aucun modèle ne correspond à votre recherche.<br><button class="btn btn-ghost btn-sm" style="margin-top:14px" data-freset>Réinitialiser les filtres</button></div>`;
-          K.$('#cat-count').textContent = `${arr.length} emplacement${arr.length > 1 ? 's' : ''} · ${nAvail} modèle${nAvail > 1 ? 's' : ''} disponible${nAvail > 1 ? 's' : ''}`;
+          K.$('#cat-count').textContent = `${arr.length} modèle${arr.length > 1 ? 's' : ''}`;
           K.$('#cat-more').innerHTML = arr.length > shown.length ? `<button class="btn btn-ghost" id="cat-more-btn">Afficher plus de modèles ${I('chevron', 16)}</button>` : '';
           K.$('#cat-more-btn')?.addEventListener('click', () => { c.visible += 8; K.save(); draw(); });
           const n = activeCount(c), cnt = K.$('#f-count');
@@ -253,64 +233,85 @@ ${K.pageHero('nos sites', '<span class="steel">Tous nos </span><span class="seri
     };
   };
 
-  /* ======================= EXTENSIONS (informative) ======================= */
+  /* ======================= EXTENSIONS (informative, v5) =======================
+     Survol (ordinateur) ou toucher (mobile) d'une extension : texte, emplacement et lien vers la notice. */
+  const extStatus = e => e.soon ? ['', 'en construction'] : e.quote ? ['quote', 'sur devis'] : ['ok', 'disponible'];
   K.pages.extensions = () => ({
-    title: 'Extensions', desc: 'Les extensions KAAN DIGITAL : réservation, paiement, langues, galerie, blog, newsletter, carte cadeau… Faites évoluer votre site.',
+    title: 'Extensions', desc: 'Les 13 extensions KAAN DIGITAL : réservation, paiement, carte cadeau, langues, fil Instagram, formulaire avancé… Faites évoluer votre site selon vos besoins.',
     html: `
-${K.pageHero('extensions', '<span class="steel">Les </span><span class="serif-accent">extensions</span>', 'Un site qui grandit avec votre activité. Découvrez les fonctions disponibles, puis choisissez celles qui vous intéressent sur la fiche du modèle de votre choix.')}
+${K.pageHero('extensions', '<span class="steel">Les </span><span class="serif-accent">extensions</span>', '')}
 <section class="section tight">
   <div class="wrap">
-    <div class="notice" style="margin-bottom:40px">${I('clock', 18)}<span>Les extensions marquées « en construction » ne sont pas encore commandables. Les comptes des services tiers sont ouverts à votre nom ; leurs commissions et abonnements éventuels restent à votre charge, en plus du prix KAAN.</span></div>
+    <div class="ext-intro reveal">
+      <p class="ext-intro-title"><b><i>Faites évoluer votre site selon vos besoins.</i></b></p>
+      <p><span class="hover-only">Survolez</span><span class="touch-only">Touchez</span> une extension pour en savoir plus <i>(vous les sélectionnerez ensuite sur la fiche de votre modèle)</i>.</p>
+      <p><i>Plus de détails dans la notice explicative.</i></p>
+      <a href="#/notice" class="btn btn-jade btn-sm">${I('book', 16)} Voir la notice</a>
+    </div>
     ${K.extGroups.map(g => `
     <div class="ext-section">
       <h2><span class="steel">${g}</span></h2>
-      <div class="grid-3">${K.extensions.filter(e => e.group === g).map(e => `
-        <article class="card ext-tile reveal">
+      <div class="grid-3">${K.extensions.filter(e => e.group === g).map(e => { const st = extStatus(e); return `
+        <article class="card ext-tile reveal" tabindex="0" aria-describedby="ext-more-${e.num}">
           ${K.illus('ext-' + e.id + '.jpg', '', 'ext-wm')}
           ${K.extAnim(e.id)}
-          <div class="top"><span class="ext-ico">${I(e.icon, 20)}</span><span class="status ${e.soon ? '' : 'ok'}">${e.soon ? 'en construction' : 'disponible'}</span></div>
-          <h3>${esc(e.name)}</h3><p>${esc(e.description)}</p>
+          <div class="top"><span class="ext-ico">${I(e.icon, 20)}</span><span class="status ${st[0]}">${st[1]}</span></div>
+          <h3><span class="mono ext-num">${e.num}</span> ${esc(e.name)}</h3>
           <span class="price">${K.extPrice(e)}</span>
-        </article>`).join('')}</div>
+          <div class="ext-more" id="ext-more-${e.num}"><p>${e.fiche}</p><p class="ext-where"><i>(${esc(e.where)})</i></p><a href="#/notice/${e.num}" class="notice-link">Voir la notice ${I('right', 14)}</a></div>
+        </article>`; }).join('')}</div>
     </div>`).join('')}
-    <div class="contact-block" style="margin-top:70px">
-      <h2><span class="steel">Les extensions se choisissent </span><span class="serif-accent">sur la fiche du modèle</span></h2>
-      <p>Cochez les extensions utiles : le prix total et l’acompte se calculent automatiquement.</p>
-      <div class="btn-row"><a href="#/sites" class="btn btn-metal">Choisir un modèle ${I('arrow', 16)}</a></div>
-    </div>
   </div>
 </section>`
+  });
+
+  /* ======================= NOTICE EXPLICATIVE DES EXTENSIONS (v5) ======================= */
+  K.pages.notice = (num) => ({
+    title: 'Notice explicative des extensions', desc: 'Notice des extensions KAAN DIGITAL : pour chaque extension, ce qui est compris dans le prix et ce qui ne l’est pas (comptes à votre nom, commissions des services).',
+    html: `
+${K.pageHero('notice', '<span class="steel"><i>Notice explicative </i></span><span class="serif-accent">des extensions</span>', 'Retrouvez ici, pour chaque extension, ce qui est compris dans le prix et ce qui ne l’est pas.')}
+<section class="section tight">
+  <div class="wrap-md">
+    <div class="notice jade good-to-know reveal">${I('info', 18)}<div><b>Bon à savoir</b><ul>
+      <li><b>Les comptes des services utilisés</b> <i>(Cal.com, Stripe, Gift Up!, Tally, Behold…)</i> <b>sont ouverts à votre nom.</b> Vous en restez propriétaire.</li>
+      <li><b>Leurs commissions ou abonnements éventuels sont à votre charge</b>, en plus du prix KAAN. Chaque fiche ci-dessous les précise.</li>
+      <li><b>Les extensions « En construction »</b> ne sont pas encore commandables.</li></ul></div></div>
+    <nav class="notice-toc" aria-label="Sommaire de la notice">${K.extensions.map(e => `<a href="#/notice/${e.num}">${e.num}</a>`).join('')}</nav>
+    ${K.extensions.map(e => { const st = extStatus(e); return `
+    <article class="card notice-card" id="ext-${e.num}">
+      <header><span class="ext-ico">${I(e.icon, 20)}</span><div><h2><span class="mono ext-num">${e.num}</span> ${esc(e.name)}</h2><p class="small"><i>(${esc(e.where)})</i></p></div><div class="notice-price"><b>${K.extPrice(e)}</b><span class="status ${st[0]}">${st[1]}</span></div></header>
+      <p class="lead-s">${e.fiche}</p>
+      <ul class="check-list">${e.notice.map(x => `<li>${x}</li>`).join('')}</ul>
+    </article>`; }).join('')}
+    <div class="load-more"><a href="#/extensions" class="btn btn-ghost">${I('left', 16)} Retour aux extensions</a><a href="#/sites" class="btn btn-metal">Choisir mon modèle ${I('arrow', 16)}</a></div>
+  </div>
+</section>`,
+    after: () => { if (num) { const el = document.getElementById('ext-' + num); if (el) { el.classList.add('flash'); setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); } } }
   });
 
   /* ======================= COMMENT ÇA MARCHE (v2) =======================
      Ordre : haut de page → 4 étapes → CTA → tout l'essentiel → suivi → CTA
              → SEO/GEO → après la mise en ligne → CTA                         */
-  const HOW_STEPS = [
-    ['comment-etape-1-choisir.jpg', 'Une personne parcourt des modèles de sites sur un ordinateur portable', 'Choisissez votre site',
-      'Parcourez le catalogue et ouvrez la fiche du modèle qui vous plaît. Testez la démonstration lorsqu’elle est disponible.',
-      ['Plus de 9 modèles par métier, et d’autres à venir', 'Aperçus ordinateur, tablette et mobile', 'Démonstration navigable']],
-    ['comment-etape-2-personnaliser.jpg', 'Choix d’options sur un écran, avec un récapitulatif de prix', 'Personnalisez votre commande',
-      'Sur la fiche, sélectionnez vos cinq pages et les extensions utiles. Le total et l’acompte se calculent en direct.',
-      ['Récapitulatif modifiable avant paiement', 'Coordonnées essentielles et acceptation des CGV', 'Acompte de 50 % (ou paiement intégral sur demande)']],
-    ['comment-etape-3-creation.jpg', 'Un créateur de sites travaille sur la maquette à son bureau', 'Nous créons votre site',
-      'Après l’acompte, vous recevez un questionnaire organisé par page. Logo, photos et fichiers volumineux sont envoyés par e-mail.',
-      ['Une première proposition personnalisée', 'Deux séries de corrections regroupées', 'Délai indicatif : 7 à 14 jours ouvrés après réception des éléments']],
-    ['comment-etape-4-mise-en-ligne.jpg', 'Un artisan souriant découvre son site en ligne sur son téléphone', 'Validez et publiez',
-      'Vous validez le résultat par écrit, réglez le solde, puis nous mettons votre site en ligne.',
-      ['Garantie technique de 30 jours', 'Assistance gratuite par e-mail pour les questions simples', 'Modifications ultérieures facturées ponctuellement, sans abonnement']]
+  const HOW_IMGS = [
+    ['comment-etape-1-choisir.jpg', 'Une personne parcourt des modèles de sites sur un ordinateur portable'],
+    ['comment-etape-2-personnaliser.jpg', 'Choix d’options sur un écran, avec un récapitulatif de prix'],
+    ['comment-etape-3-creation.jpg', 'Un créateur de sites travaille sur la maquette à son bureau'],
+    ['comment-etape-4-mise-en-ligne.jpg', 'Un artisan souriant découvre son site en ligne sur son téléphone']
   ];
+  const HOW_STEPS = K.steps.map((st, i) => [HOW_IMGS[i][0], HOW_IMGS[i][1], st[0], st[1], st[2]]);
+  /* « Notre accompagnement ne s’arrête pas là » : textes validés v5 */
   const AFTER = [
-    ['apres-garantie.jpg', 'Bouclier de protection sur un écran d’ordinateur', 'shield', 'Garantie 30 jours', 'Les bugs liés à notre réalisation sont corrigés. Les nouvelles demandes et les pannes de services tiers hors de notre configuration n’en font pas partie.'],
+    ['apres-garantie.jpg', 'Bouclier de protection sur un écran d’ordinateur', 'shield', 'Garantie 30 jours', 'Un souci technique après la mise en ligne ? Nous le corrigeons gratuitement pendant 30 jours.'],
     ['apres-domaine.jpg', 'Barre d’adresse d’un navigateur avec un nom de domaine', 'globe', 'Nom de domaine', 'Nous gérons l’enregistrement et la configuration technique. Le domaine est à votre nom ; ses frais d’enregistrement et de renouvellement sont distincts.'],
-    ['apres-hebergement.jpg', 'Salle de serveurs lumineuse et ordonnée', 'grid', 'Hébergement', 'Vous choisissez votre hébergeur, ou une offre KAAN DIGITAL dont les modalités seront précisées prochainement.'],
-    ['apres-propriete.jpg', 'Remise de clés symbolisant la propriété du site', 'lock', 'Propriété', 'Après paiement intégral, vous disposez des droits sur le site selon le contrat. Les fichiers vous sont transmis gratuitement sur demande, sous réserve des licences tierces.'],
-    ['apres-assistance.jpg', 'Personne qui répond à un e-mail sur son ordinateur', 'mail', 'Assistance', 'Les questions simples par e-mail restent gratuites. Les modifications ponctuelles sont facturées, sans abonnement mensuel.'],
-    ['apres-evolutions.jpg', 'Pièces de puzzle qui s’assemblent sur un site internet', 'sparkle', 'Évolutions', 'Ajoutez des extensions plus tard, idéalement avant la première série de corrections, sinon au cas par cas avec devis.']
+    ['apres-hebergement.jpg', 'Salle de serveurs lumineuse et ordonnée', 'grid', 'Hébergement', 'Vous choisissez votre hébergeur. Nous pouvons aussi vous conseiller une solution simple et gratuite pour les sites vitrines <i>(ex. GitHub Pages ou Netlify, gratuits)</i>.'],
+    ['apres-propriete.jpg', 'Remise de clés symbolisant la propriété du site', 'lock', 'Propriété', 'Après paiement intégral, le site vous appartient. Nous vous transmettons tous ses fichiers gratuitement, sur simple demande.'],
+    ['apres-assistance.jpg', 'Personne qui répond à un e-mail sur son ordinateur', 'mail', 'Assistance', 'Une question ? Écrivez-nous, c’est gratuit. Une modification ? Nous vous faisons un prix, sans abonnement.'],
+    ['apres-evolutions.jpg', 'Pièces de puzzle qui s’assemblent sur un site internet', 'sparkle', 'Évolutions', 'Votre activité grandit ? Ajoutez des extensions à tout moment, même après la mise en ligne.']
   ];
   const TRACK = ['Commande reçue', 'Éléments attendus', 'Création en cours', 'Corrections', 'Solde attendu', 'Livré'];
 
   K.pages.how = () => ({
-    title: 'Comment ça marche', desc: 'Le parcours KAAN DIGITAL : choix du modèle, personnalisation, création avec deux séries de corrections, validation et mise en ligne. SEO et GEO inclus.',
+    title: 'Comment ça marche', desc: 'Le parcours KAAN DIGITAL : choix du modèle, formule et extensions, création en moins de 21 jours, validation et mise en ligne. SEO et GEO inclus, sans abonnement.',
     html: `
 ${K.pageHero('comment ça marche', '<span class="steel">Créer votre site, </span><span class="serif-accent">simplement</span>', 'Vous choisissez un modèle, nous faisons le travail de personnalisation et de mise en ligne. Survolez chaque étape pour en savoir plus.')}
 
@@ -330,12 +331,14 @@ ${K.pageHero('comment ça marche', '<span class="steel">Créer votre site, </spa
   </div>
 </section>
 
-${K.ctaBand('<span class="steel">Prêt à choisir </span><span class="serif-accent">votre modèle ?</span>', 'Dès 499 €, personnalisation, SEO/GEO et mise en ligne incluses.')}
+${K.ctaBand('<span class="steel">Prêt à choisir </span><span class="serif-accent">votre modèle ?</span>', 'Formules de 349 € à 899 €, SEO/GEO et mise en ligne incluses, sans abonnement.')}
 
 <section class="section" aria-labelledby="h-essentiel">
   <div class="wrap-md">
-    <div class="section-head reveal"><span class="eyebrow"><b>//</b> inclus dans 499 €</span><h2 id="h-essentiel"><span class="steel">Tout l’essentiel, </span><span class="serif-accent">sans supplément</span></h2></div>
+    <div class="section-head reveal"><span class="eyebrow"><b>//</b> formules</span><h2 id="h-essentiel"><span class="steel">Tout l’essentiel, </span><span class="serif-accent">dans chaque formule</span></h2></div>
     <div class="card reveal"><div class="included-grid">${K.included.map(x => `<div>${x}</div>`).join('')}</div></div>
+  </div>
+  <div class="wrap" style="margin-top:34px">${K.formulaGrid()}
   </div>
 </section>
 
@@ -350,7 +353,7 @@ ${K.ctaBand('<span class="steel">Prêt à choisir </span><span class="serif-acce
   </div>
 </section>
 
-${K.ctaBand('<span class="steel">Votre site en ligne </span><span class="serif-accent">en 7 à 14 jours</span>', 'Après réception de vos éléments, avec deux séries de corrections incluses.')}
+${K.ctaBand('<span class="steel">Votre site en ligne </span><span class="serif-accent">en moins de 21 jours</span>', 'Après réception de tous vos éléments, avec vos corrections comprises.')}
 
 <section class="section" aria-labelledby="h-seo">
   <div class="wrap">
@@ -367,9 +370,9 @@ ${K.ctaBand('<span class="steel">Votre site en ligne </span><span class="serif-a
 
 <section class="section" aria-labelledby="h-apres">
   <div class="wrap">
-    <div class="section-head reveal"><span class="eyebrow"><b>//</b> après la mise en ligne</span><h2 id="h-apres"><span class="steel">Clair sur ce qui </span><span class="serif-accent">vient après</span></h2></div>
-    <div class="grid-3 after-grid">
-      ${AFTER.map(x => `<div class="card after-card reveal">${K.illus(x[0], x[1], 'after-img')}<div class="after-body"><span class="ext-ico">${I(x[2], 20)}</span><h3>${x[3]}</h3><p>${x[4]}</p></div></div>`).join('')}
+    <div class="section-head reveal"><span class="eyebrow"><b>//</b> après la mise en ligne</span><h2 id="h-apres"><span class="steel">Notre accompagnement </span><span class="serif-accent">ne s’arrête pas là</span></h2><p><span class="hover-only">Survolez</span><span class="touch-only">Touchez</span> chaque engagement pour en savoir plus.</p></div>
+    <div class="acc-grid">
+      ${AFTER.map((x, i) => `<div class="card acc-card reveal" tabindex="0">${K.illus(x[0], x[1], 'acc-img')}<div class="acc-body"><span class="num mono">${i + 1}</span><h3>${x[3]}</h3><p>${x[4]}</p></div></div>`).join('')}
     </div>
   </div>
 </section>
@@ -441,9 +444,9 @@ ${K.ctaBand('<span class="steel">Une question avant </span><span class="serif-ac
     <div class="section-head reveal"><span class="eyebrow"><b>//</b> ma façon de travailler</span><h2><span class="steel">Simple, clair, </span><span class="serif-accent">humain</span></h2></div>
     <div class="grid-4 values">
       ${[['user', 'À l’écoute', 'Je prends le temps de comprendre votre activité, vos clients et ce qui vous rend unique.'],
-         ['tag', 'Un prix transparent', '499 € pour un site complet, des extensions aux tarifs affichés. Aucune mauvaise surprise.'],
+         ['tag', 'Un prix transparent', 'Des formules de 349 € à 899 €, des extensions aux tarifs affichés. Sans abonnement, sans mauvaise surprise.'],
          ['search', 'Pensé pour être trouvé', 'SEO et GEO travaillés dès la création, pour Google, Bing et les moteurs à base d’IA.'],
-         ['shield', 'Un vrai suivi', 'Deux séries de corrections, une garantie de 30 jours et une réponse sous 24 à 48 h ouvrées.']]
+         ['shield', 'Un vrai suivi', 'Des corrections comprises, une garantie de 30 jours et une réponse sous 24 à 48 h ouvrées.']]
         .map(v => `<div class="card adv-card reveal"><span class="round">${I(v[0], 22)}</span><h3>${v[1]}</h3><p>${v[2]}</p></div>`).join('')}
     </div>
   </div>
@@ -535,19 +538,27 @@ ${K.pageHero('contact', '<span class="steel">Parlons de </span><span class="seri
     const X = '<mark>[À COMPLÉTER]</mark>';
     const body = {
       'cgv': `<p class="small"><b>Projet de CGV à faire vérifier</b> par un professionnel du droit avant la première vente.</p>
-<h2>1. Objet</h2><p>Les présentes conditions régissent les prestations de création de sites internet vendues par KAAN DIGITAL (${X}, SIRET ${X}) à des clients professionnels : indépendants, artisans et petites entreprises.</p>
-<h2>2. Offre de base</h2><p>Prix : 499 € ${X} (TTC, ou HT avec la mention « TVA non applicable, art. 293 B du CGI » selon votre statut). Il comprend : un modèle du catalogue personnalisé (textes, images, logo, couleurs), 5 pages commerciales au choix, plus les mentions légales et la politique de confidentialité (7 pages au total), un site adapté aux mobiles, un formulaire de contact simple, un référencement de base sans garantie de classement, une proposition, deux séries de corrections et la mise en ligne. Les textes légaux du site du client sont validés par le client.</p>
-<h2>3. Extensions</h2><p>Les extensions sont facultatives et facturées en plus, selon la grille affichée au moment de la commande. Celles marquées « en construction » ne peuvent pas être commandées. Les comptes des services tiers (réservation, paiement, cartes cadeaux, formulaires…) sont ouverts au nom du client ; leurs commissions et abonnements éventuels restent à sa charge. Une extension demandée après la commande est étudiée au cas par cas, avec un prix et un délai confirmés.</p>
+<h2>1. Objet</h2><p>Les présentes conditions régissent les prestations de création de sites internet vendues par KAAN DIGITAL (Alain DENIZET, entrepreneur individuel, SIRET en cours d’immatriculation, Espita, 97730 Yucatán, Mexique) à des clients professionnels : indépendants, artisans et petites entreprises.</p>
+<h2>2. Formules</h2><p>Prix en euros, nets, sans frais supplémentaires :</p><ul>
+<li><b>Essentiel — 349 €</b> : 1 à 3 pages (Accueil et Contact + 1 page au choix), sans personnalisation du design (couleurs, logo, textes et photos du client), une série de corrections, sans page supplémentaire (sauf la page dédiée d’une extension, comprise dans son prix).</li>
+<li><b>Personnalisé — 499 €</b> : 1 à 5 pages, design personnalisé, deux séries de corrections, extensions en option.</li>
+<li><b>Complet — 699 €</b> : 6 à 8 pages, design personnalisé, deux séries de corrections, 3 extensions au choix comprises.</li>
+<li><b>Clé en main — 899 €</b> : toutes les pages du site d’exemple du modèle choisi et les extensions conseillées pour ce modèle, deux séries de corrections. La boutique e-commerce (05) reste en option, sur devis.</li>
+<li><b>Sur mesure</b> : sur devis.</li></ul>
+<p>Chaque formule comprend un site adapté aux mobiles, les mentions légales et la politique de confidentialité (en plus des pages de la formule), un formulaire de contact simple, un référencement de base sans garantie de classement, une proposition et la mise en ligne. Contact est une page obligatoire. Une extension ne compte jamais dans le nombre de pages. Les textes légaux du site du client sont validés par le client.</p>
+<h2>3. Extensions</h2><p>Les extensions sont facultatives et facturées en plus, selon la grille affichée au moment de la commande. Celles marquées « en construction » ne peuvent pas être commandées. Les comptes des services tiers (réservation, paiement, cartes cadeaux, formulaires…) sont ouverts au nom du client ; leurs commissions et abonnements éventuels restent à sa charge. Une extension peut être ajoutée à tout moment, même après la mise en ligne, avec un prix et un délai confirmés.</p>
 <h2>4. Commande et paiement</h2><p>La commande est ferme après acceptation des présentes conditions et paiement d’un acompte de 50 %. Le solde, extensions ajoutées comprises, est dû après la validation finale et avant la mise en ligne. Le client peut aussi régler la totalité à la commande. ${X} (moyens de paiement, pénalités de retard, indemnité forfaitaire de 40 € pour frais de recouvrement entre professionnels).</p>
-<h2>5. Délais et obligations du client</h2><p>Le délai indicatif est de 7 à 14 jours ouvrés après réception de tous les éléments (textes, photos, logo, accès aux services tiers). Le client garantit disposer des droits sur les contenus qu’il fournit.</p>
-<h2>6. Corrections, validation et mise en ligne</h2><p>Deux séries de corrections sont incluses. Au-delà, ou pour des changements hors du périmètre initial, un devis est établi. La validation finale du client est écrite. Le nom de domaine et l’hébergement sont distincts du prix de création, sauf mention contraire.</p>
+<h2>5. Délais et obligations du client</h2><p>Le site est mis en ligne en moins de 21 jours après réception de tous les éléments (textes, photos, logo, accès aux services tiers). Le client garantit disposer des droits sur les contenus qu’il fournit.</p>
+<h2>6. Corrections, validation et mise en ligne</h2><p>Deux séries de corrections sont incluses (une seule dans la formule Essentiel). Au-delà, ou pour des changements hors du périmètre initial, un devis est établi. La validation finale du client est écrite. Le nom de domaine et l’hébergement sont distincts du prix de création, sauf mention contraire.</p>
 <h2>7. Garantie et assistance</h2><p>Garantie technique de 30 jours après la mise en ligne pour les dysfonctionnements liés à notre réalisation. Ensuite, l’assistance par e-mail reste gratuite pour les questions simples ; les modifications sont facturées ponctuellement, sans forfait mensuel.</p>
-<h2>8. Propriété</h2><p>Après paiement intégral, le client dispose des droits d’utilisation de son site, dans les conditions du contrat et sous réserve des licences de tiers (polices, photos, services). Les fichiers sont transmis sur demande.</p>
+<h2>8. Propriété</h2><p>Après paiement intégral, le client dispose des droits d’utilisation de son site, dans les conditions du contrat et sous réserve des licences de tiers (polices, photos, services). Les fichiers sont transmis gratuitement, sur simple demande.</p>
 <h2>9. Droit de rétractation</h2><p>${X} Entre professionnels, il ne s’applique en principe pas. Exception à vérifier : un professionnel qui emploie 5 salariés au plus et commande hors de son activité principale peut en bénéficier (article L221-3 du Code de la consommation).</p>
-<h2>10. Responsabilité, données et litiges</h2><p>${X} (limitation de responsabilité, traitement des données selon la <a href="#/confidentialite">politique de confidentialité</a>, droit français, tribunal compétent).</p>`,
-      'mentions-legales': `<h2>Éditeur du site</h2><ul><li>Éditeur : Alain DENIZET (KAAN DIGITAL)</li><li>Statut juridique et numéro d’immatriculation : informations non indiquées</li><li>Adresse : Espita, 97730 Yucatán, Mexique</li><li>E-mail : ${K.config.email ? esc(K.config.email) : X}</li><li style="font-size:.9em">Téléphone : ${K.config.phone ? esc(K.config.phone) : X}</li><li>Directeur de la publication : Alain DENIZET</li></ul>
+<h2>10. Responsabilité, données et litiges</h2><p>${X} (limitation de responsabilité, droit applicable, tribunal compétent). Les données personnelles sont traitées selon la <a href="#/confidentialite">politique de confidentialité</a>.</p>
+<h2>11. Médiation de la consommation</h2><p>En cas de litige avec un client consommateur, et après une réclamation écrite adressée à KAAN DIGITAL restée sans solution, le client peut recourir gratuitement au médiateur de la consommation : <b>La Médiation Professionnelle (SMP)</b>, Alteritae, 5 rue Salvaing, 12000 Rodez, France — <a href="https://www.mediateur-consommation-smp.fr/demander-une-mediation/" target="_blank" rel="noopener">www.mediateur-consommation-smp.fr</a>.</p>`,
+      'mentions-legales': `<h2>Éditeur du site</h2><ul><li>Éditeur : Alain DENIZET (KAAN DIGITAL)</li><li>Statut : entrepreneur individuel (micro-entreprise)</li><li>SIRET : en cours d’immatriculation</li><li>Adresse : Espita, 97730 Yucatán, Mexique</li><li>E-mail : ${K.config.email ? esc(K.config.email) : X}</li><li style="font-size:.9em">Téléphone : ${K.config.phone ? esc(K.config.phone) : X}</li><li>Directeur de la publication : Alain DENIZET</li></ul>
 <h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Propriété intellectuelle</h2><p>Les textes, logos, visuels et maquettes de ce site appartiennent à KAAN DIGITAL, sauf mention contraire. Toute reproduction sans autorisation est interdite. Les sites d’exemple présentent des entreprises fictives.</p>
+<h2>Médiation de la consommation</h2><p>La Médiation Professionnelle (SMP), Alteritae, 5 rue Salvaing, 12000 Rodez, France — <a href="https://www.mediateur-consommation-smp.fr/" target="_blank" rel="noopener">www.mediateur-consommation-smp.fr</a>. Voir l’article 11 des <a href="#/cgv">CGV</a>.</p>
 <h2>Données personnelles</h2><p>Voir la <a href="#/confidentialite">politique de confidentialité</a>.</p>`,
       'confidentialite': `<h2>Responsable du traitement</h2><p>KAAN DIGITAL — Alain DENIZET, Espita, 97730 Yucatán, Mexique — ${K.config.email ? esc(K.config.email) : X}.</p>
 <h2>Données collectées et finalités</h2><ul><li><b>Formulaire de contact et demande de devis</b> : nom, e-mail, activité et message, pour répondre à votre demande.</li><li><b>Accès aux démonstrations</b> : nom, e-mail, entreprise ou secteur, et vos réponses, pour vous donner accès et suivre votre intérêt pour nos modèles.</li><li><b>Commande</b> : coordonnées de facturation, pour exécuter la prestation et tenir la comptabilité.</li><li><b>Prospection</b> : seulement si vous cochez la case prévue, facultative et distincte.</li></ul>

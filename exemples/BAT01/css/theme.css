@@ -1,0 +1,40 @@
+/* Design BAT01 « Atelier bois » — réglages de style
+   Couleurs de base : principale #5C3A24 · accent #A0703F · fond #FBF7F1 · foncé #2E1F14
+   Polices : Fraunces + Inter
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --c-etoiles: #C8902F;
+  --c-urgence: #B4442F;
+  --t-h1: clamp(2.4rem,5vw,4.1rem);
+  --t-h2: clamp(1.9rem,3.4vw,2.8rem);
+  --t-h3: 1.3rem;
+  --rayon: 14px;
+  --rayon-btn: 999px;
+  --ombre: 0 1px 2px rgba(60,38,22,.06),0 6px 16px rgba(60,38,22,.08),0 18px 40px -12px rgba(60,38,22,.14);
+  --ombre-forte: 0 2px 4px rgba(60,38,22,.08),0 14px 30px rgba(60,38,22,.14),0 40px 70px -20px rgba(60,38,22,.28);
+  --voile-hero: linear-gradient(90deg,rgba(46,31,20,.78),rgba(46,31,20,.2));
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1200px;
+  --c-primaire: #5C3A24;
+  --c-primaire-fonce: #3F2716;
+  --c-primaire-pale: #F1E7DA;
+  --c-sur-primaire: #FBF7F1;
+  --c-accent: #A0703F;
+  --c-accent-sombre: #E3C59A;
+  --c-fond: #FBF7F1;
+  --c-fond-alt: #F3EADD;
+  --c-surface: #FFFDF9;
+  --c-entete: rgba(251,247,241,.9);
+  --c-texte: #3B2A1E;
+  --c-texte-doux: #6F5A4A;
+  --c-titres: #2E1F14;
+  --c-bordure: #E6D9C7;
+  --c-sombre: #2E1F14;
+  --c-sur-sombre: #F3E6D6;
+  --lumiere: rgba(232,190,130,.40);
+  --f-titres: 'Fraunces', Georgia, serif;
+  --f-texte: 'Inter', system-ui, sans-serif;
+  --graisse-titres: 500;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.085;
+}

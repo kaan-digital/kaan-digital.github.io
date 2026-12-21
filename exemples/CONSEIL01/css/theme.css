@@ -1,0 +1,39 @@
+/* Design CONSEIL01 « Cabinet » — réglages de style
+   Couleurs de base : principale #0E5E6F · accent #C9974F · fond #FFFFFF · foncé #12313A
+   Polices : Libre Baskerville + Source Sans 3
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.3rem,4.6vw,3.7rem);
+  --t-h2: clamp(1.8rem,3.2vw,2.5rem);
+  --t-h3: 1.15rem;
+  --rayon: 10px;
+  --rayon-btn: 6px;
+  --ombre: 0 10px 26px -18px rgba(14,63,75,.35);
+  --ombre-forte: 0 22px 44px -22px rgba(14,63,75,.45);
+  --c-etoiles: #C9974F;
+  --c-urgence: #B23A3A;
+  --espace-section: clamp(4rem,8vw,6.5rem);
+  --largeur-max: 1180px;
+  --c-primaire: #0E5E6F;
+  --c-primaire-fonce: #0A4855;
+  --c-primaire-pale: #E3EFF1;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #A9793A;
+  --c-accent-sombre: #D9AE6E;
+  --c-fond: #FFFFFF;
+  --c-fond-alt: #F3F7F8;
+  --c-surface: #FFFFFF;
+  --c-entete: rgba(255,255,255,.96);
+  --c-texte: #1A2E35;
+  --c-texte-doux: #56707A;
+  --c-titres: #0E3F4B;
+  --c-bordure: #E1E8EA;
+  --c-sombre: #0E5E6F;
+  --c-sur-sombre: #E3F0F2;
+  --lumiere: rgba(201,151,79,.10);
+  --f-titres: 'Libre Baskerville', Georgia, serif;
+  --f-texte: 'Source Sans 3', system-ui, sans-serif;
+  --graisse-titres: 400;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.08;
+}

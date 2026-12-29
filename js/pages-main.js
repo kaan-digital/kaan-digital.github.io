@@ -10,7 +10,7 @@
   /* ======================= ACCUEIL ======================= */
   K.pages.home = () => {
     const cats = ['Tous', ...new Set(avail().map(m => m.category))];
-    const faqPreview = K.faqs.filter((f, i) => [0, 1, 3, 5, 7, 9].includes(i));
+    const faqPreview = K.faqs.filter((f, i) => [0, 1, 4, 6, 8, 10].includes(i));
     const half = Math.ceil(K.extensions.length / 2);
     return {
       title: '', desc: 'KAAN DIGITAL crée votre site internet professionnel à partir de modèles personnalisés : formules de 349 € à 899 €, SEO/GEO et mise en ligne incluses.',
@@ -102,7 +102,7 @@ ${K.config.showTestimonials ? `<section class="section" aria-label="Ils nous fon
   };
 
   /* ======================= CATALOGUE (v2 : menu de filtres discret) ======================= */
-  const catGroups = () => [...new Set(K.models.map(m => m.category))].map(k => [k, [k]]);
+  const catGroups = () => [...new Set(avail().map(m => m.category))].map(k => [k, [k]]);
   const SORTS = [['default', 'Par activité'], ['name', 'Ordre alphabétique']];
   const catState = () => {
     const c = K.state.catalog;
@@ -119,16 +119,16 @@ ${K.config.showTestimonials ? `<section class="section" aria-label="Ils nous fon
 
   K.pages.catalog = () => {
     const c = catState();
-    const styles = [...new Set(K.models.map(m => m.style))].sort((a, b) => a.localeCompare(b, 'fr'));
-    const qty = (fn) => K.models.filter(fn).length;
+    const styles = [...new Set(avail().map(m => m.style))].sort((a, b) => a.localeCompare(b, 'fr'));
+    const qty = (fn) => avail().filter(fn).length;
     return {
-      title: 'Nos sites', desc: 'Les 20 modèles de sites KAAN DIGITAL : artisans et bâtiment, bien-être, santé, restauration, hébergement, beauté, commerces, conseil, sport. Dès 349 €.',
+      title: 'Nos sites', desc: `Les ${avail().length} modèles de sites KAAN DIGITAL : artisans et bâtiment, bien-être, santé, restauration, hébergement, beauté, commerces, conseil, sport. Dès 349 €.`,
       html: `
 ${K.pageHero('nos sites', '<span class="steel">Tous nos </span><span class="serif-accent">modèles</span>', 'Trouvez le design qui vous ressemble : chacun a son site d’exemple complet, à visiter comme un vrai site. Formules de 349 € à 899 €.')}
 <section class="section tight">
   <div class="wrap">
     <div class="cat-bar">
-      <label class="search-field">${I('search', 18)}<span class="sr-only">Rechercher un modèle</span><input id="cat-search-top" type="search" placeholder="Métier, ambiance : kiné, plombier, yoga, sombre…" value="${esc(c.search)}"></label>
+      <label class="search-field">${I('search', 18)}<span class="sr-only">Rechercher un modèle</span><input id="cat-search-top" type="search" placeholder="Métier, ambiance : kiné, menuisier, yoga, sombre…" value="${esc(c.search)}"></label>
       <button class="btn btn-ghost filter-btn" id="open-filters" aria-haspopup="dialog" aria-controls="filters-drawer">${I('filter', 16)} Filtres <span class="count" id="f-count" hidden></span></button>
     </div>
     <div class="active-chips" id="active-chips" aria-live="polite"></div>
@@ -169,7 +169,7 @@ ${K.pageHero('nos sites', '<span class="steel">Tous nos </span><span class="seri
         };
         const draw = () => {
           const q = (c.search || '').trim().toLowerCase();
-          let arr = K.models.filter(m => matches(m, c, q));
+          let arr = avail().filter(m => matches(m, c, q));
           if (c.sort === 'name') arr.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
           else if (c.sort === 'latest') arr.sort((a, b) => b.added - a.added);
           else if (c.sort === 'available') arr.sort((a, b) => Number(b.available) - Number(a.available) || a.rank - b.rank);
@@ -399,10 +399,9 @@ ${K.ctaBand('<span class="steel">Une question avant </span><span class="serif-ac
   };
 
   /* ======================= À PROPOS (v3) =======================
-     Textes provisoires : les passages surlignés [À COMPLÉTER] sont à remplacer
-     par Alain. Photo : assets/img/illustrations/alain.jpg (portrait, 4:5).   */
+     Textes validés par Alain le 29/12/2026.
+     Photo : assets/img/illustrations/alain.jpg (portrait, 4:5).   */
   K.pages.about = () => {
-    const todo = t => `<span class="todo">[À COMPLÉTER : ${t}]</span>`;
     return {
       title: 'À propos', desc: 'Alain, fondateur de KAAN DIGITAL : création de sites internet professionnels personnalisés pour les entrepreneurs, artisans et indépendants.',
       jsonld: { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'À propos de KAAN DIGITAL', mainEntity: { '@type': 'Person', name: 'Alain', jobTitle: 'Fondateur de KAAN DIGITAL' } },
@@ -415,7 +414,8 @@ ${K.ctaBand('<span class="steel">Une question avant </span><span class="serif-ac
         <span class="eyebrow"><b>//</b> à propos</span>
         <h1><span class="steel">Bonjour, je suis </span><span class="serif-accent">Alain</span></h1>
         <p class="role">Fondateur de KAAN DIGITAL</p>
-        <p class="lead">J’aide les entrepreneurs, artisans et indépendants à disposer d’un site internet professionnel, à leur image, sans y passer des semaines ni y laisser un budget démesuré. ${todo('une phrase personnelle sur vous : où vous êtes basé, ce qui vous anime')}</p>
+        <p class="lead">J’aide les entrepreneurs, artisans et indépendants à disposer d’un site internet professionnel, à leur image, sans y passer des semaines ni y laisser un budget démesuré.</p>
+        <p class="lead">Je travaille à distance et je peux créer votre site où que vous soyez. Je reste pourtant proche de vous : entrepreneur moi-même, je connais votre quotidien.</p>
         <div class="btn-row" style="margin-top:22px"><a href="#/sites" class="btn btn-metal">Découvrir nos sites ${I('arrow', 16)}</a><a href="#/contact" class="btn btn-glass">Me contacter</a></div>
       </div>
     </div>
@@ -426,15 +426,17 @@ ${K.ctaBand('<span class="steel">Une question avant </span><span class="serif-ac
   <div class="wrap-md grid-2">
     <div class="card about-text reveal">
       <h2><span class="steel">Mon </span><span class="serif-accent">parcours</span></h2>
-      <p>${todo('votre parcours professionnel avant KAAN DIGITAL : métier, secteur, années d’expérience')}</p>
-      <p>${todo('le déclic : comment et pourquoi vous vous êtes mis à créer des sites web')}</p>
-      <p>${todo('ce que vous avez appris ou construit depuis : compétences, projets, outils')}</p>
+      <p>J’ai exercé des métiers d’ouvrier, de technicien et d’administratif. J’ai notamment accompagné des cabinets infirmiers dans leur gestion administrative, et travaillé en collaboration avec des artisans installés à leur compte.</p>
+      <p>À leur contact, comme auprès d’amis professionnels du bien-être, j’ai vu de près les difficultés des petites entreprises et des auto-entrepreneurs : le temps qui manque, les démarches qui s’accumulent, et tout ce qu’il faut gérer seul en plus de son métier.</p>
+      <p>J’ai vu aussi ce qui attend un salarié qui veut se lancer à son compte : tout ce qu’on lui propose peut coûter cher, et ce n’est pas toujours compréhensible. Un site beau et fluide, à un prix raisonnable, c’est déjà un souci de moins.</p>
+      <p>Je suis également proche des milieux du bien-être, de la spiritualité et de la recherche de soi. Sans prétendre tout en connaître, j’en comprends les valeurs, le vocabulaire et la sensibilité. Votre site saura parler de votre pratique avec justesse.</p>
     </div>
     <div class="card about-text reveal">
       <h2><span class="steel">Pourquoi </span><span class="serif-accent">les entrepreneurs</span></h2>
       <p>Beaucoup d’entrepreneurs savent qu’un site internet est indispensable, mais n’ont ni le temps de le construire eux-mêmes, ni le budget d’une agence. Les solutions « à faire soi-même » laissent souvent un résultat approximatif et mal référencé.</p>
       <p>KAAN DIGITAL est né pour combler ce vide : partir de modèles de qualité, les personnaliser vraiment, et livrer un site prêt à être trouvé sur Google et par les assistants IA, à un prix clair.</p>
-      <p>${todo('une expérience ou une rencontre qui vous a convaincu de vous adresser aux entrepreneurs')}</p>
+      <p>Se faire connaître demande du temps, et il n’est pas toujours simple de mettre en mots et en images ce que l’on fait chaque jour avec passion. Étant moi-même indépendant, je mesure aussi le poids de chaque investissement, surtout lorsque ses bénéfices ne sont pas immédiats.</p>
+      <p>C’est pourquoi je m’adresse à ceux qui entreprennent seuls, à deux ou en petite équipe, avec des sites soignés, réellement personnalisés et proposés à un prix juste.</p>
     </div>
   </div>
 </section>
@@ -499,7 +501,7 @@ ${K.pageHero('contact', '<span class="steel">Parlons de </span><span class="seri
         <div class="field"><label for="ct-act">Votre activité *</label><input class="input" id="ct-act" name="activite" required placeholder="Ex. kinésithérapeute à Lyon"></div>
         <div class="field"><label for="ct-type">Type de projet *</label><select class="select" id="ct-type" name="projet" required><option value="">Choisir…</option><option>Créer mon premier site</option><option>Refaire mon site actuel</option><option>Question sur un modèle</option><option>Demande de devis personnalisé</option><option>Autre</option></select></div>
         <div class="field full"><label for="ct-msg">Votre message *</label><textarea class="textarea" id="ct-msg" name="message" required></textarea></div>
-        <label class="check full"><input type="checkbox" name="rgpd" required> J’accepte que mes informations soient utilisées pour répondre à ma demande (voir la <a href="#/confidentialite">politique de confidentialité</a>).</label>
+        <label class="check full"><input type="checkbox" name="rgpd" required><span>J’accepte que mes informations soient utilisées pour répondre à ma demande (voir la <a href="#/confidentialite">politique de confidentialité</a>).</span></label>
       </div>
       <p class="small" id="ct-error" role="alert" style="color:var(--danger-text);margin-top:12px"></p>
       <div class="btn-row" style="margin-top:16px"><button class="btn btn-metal" type="submit">Envoyer ma demande ${I('send', 16)}</button>${K.simTag('Simulation : aucun envoi')}</div>
@@ -547,29 +549,31 @@ ${K.pageHero('contact', '<span class="steel">Parlons de </span><span class="seri
 <li><b>Sur mesure</b> : sur devis.</li></ul>
 <p>Chaque formule comprend un site adapté aux mobiles, les mentions légales et la politique de confidentialité (en plus des pages de la formule), un formulaire de contact simple, un référencement de base sans garantie de classement, une proposition et la mise en ligne. Contact est une page obligatoire. Une extension ne compte jamais dans le nombre de pages. Les textes légaux du site du client sont validés par le client.</p>
 <h2>3. Extensions</h2><p>Les extensions sont facultatives et facturées en plus, selon la grille affichée au moment de la commande. Celles marquées « en construction » ne peuvent pas être commandées. Les comptes des services tiers (réservation, paiement, cartes cadeaux, formulaires…) sont ouverts au nom du client ; leurs commissions et abonnements éventuels restent à sa charge. Une extension peut être ajoutée à tout moment, même après la mise en ligne, avec un prix et un délai confirmés.</p>
-<h2>4. Commande et paiement</h2><p>La commande est ferme après acceptation des présentes conditions et paiement d’un acompte de 50 %. Le solde, extensions ajoutées comprises, est dû après la validation finale et avant la mise en ligne. Le client peut aussi régler la totalité à la commande. ${X} (moyens de paiement, pénalités de retard, indemnité forfaitaire de 40 € pour frais de recouvrement entre professionnels).</p>
-<h2>5. Délais et obligations du client</h2><p>Le site est mis en ligne en moins de 21 jours après réception de tous les éléments (textes, photos, logo, accès aux services tiers). Le client garantit disposer des droits sur les contenus qu’il fournit.</p>
-<h2>6. Corrections, validation et mise en ligne</h2><p>Deux séries de corrections sont incluses (une seule dans la formule Essentiel). Au-delà, ou pour des changements hors du périmètre initial, un devis est établi. La validation finale du client est écrite. Le nom de domaine et l’hébergement sont distincts du prix de création, sauf mention contraire.</p>
-<h2>7. Garantie et assistance</h2><p>Garantie technique de 30 jours après la mise en ligne pour les dysfonctionnements liés à notre réalisation. Ensuite, l’assistance par e-mail reste gratuite pour les questions simples ; les modifications sont facturées ponctuellement, sans forfait mensuel.</p>
-<h2>8. Propriété</h2><p>Après paiement intégral, le client dispose des droits d’utilisation de son site, dans les conditions du contrat et sous réserve des licences de tiers (polices, photos, services). Les fichiers sont transmis gratuitement, sur simple demande.</p>
-<h2>9. Droit de rétractation</h2><p>${X} Entre professionnels, il ne s’applique en principe pas. Exception à vérifier : un professionnel qui emploie 5 salariés au plus et commande hors de son activité principale peut en bénéficier (article L221-3 du Code de la consommation).</p>
-<h2>10. Responsabilité, données et litiges</h2><p>${X} (limitation de responsabilité, droit applicable, tribunal compétent). Les données personnelles sont traitées selon la <a href="#/confidentialite">politique de confidentialité</a>.</p>
-<h2>11. Médiation de la consommation</h2><p>En cas de litige avec un client consommateur, et après une réclamation écrite adressée à KAAN DIGITAL restée sans solution, le client peut recourir gratuitement au médiateur de la consommation : <b>La Médiation Professionnelle (SMP)</b>, Alteritae, 5 rue Salvaing, 12000 Rodez, France — <a href="https://www.mediateur-consommation-smp.fr/demander-une-mediation/" target="_blank" rel="noopener">www.mediateur-consommation-smp.fr</a>.</p>`,
+<h2>4. Commande et paiement</h2><p>La commande est ferme après acceptation des présentes conditions et paiement d’un acompte de 50 %. Le solde, extensions ajoutées comprises, est dû après la validation finale et avant la mise en ligne. Le client peut aussi régler la totalité à la commande.</p>
+<p>Aucun paiement n’est effectué sur le site. Après vérification de la commande, KAAN DIGITAL envoie au client par e-mail les informations de règlement (virement bancaire ou autre moyen convenu). Une fois la validation finale donnée par écrit et le solde reçu, le site est mis en ligne sous 24 à 48 h ouvrées.</p>
+<p>Entre professionnels, tout retard de paiement entraîne des pénalités au taux directeur de la Banque centrale européenne majoré de 10 points, ainsi qu’une indemnité forfaitaire de 40 € pour frais de recouvrement.</p>
+<h2>5. Annulation</h2><p>Le client peut annuler sa commande par e-mail dans les 48 heures suivant le paiement de l’acompte : les sommes versées lui sont alors intégralement remboursées. Passé ce délai, l’acompte de 50 % reste acquis à KAAN DIGITAL pour le travail engagé. Si KAAN DIGITAL ne peut pas réaliser le site, toutes les sommes versées sont remboursées.</p>
+<h2>6. Délais et obligations du client</h2><p>Le site est mis en ligne en moins de 21 jours après réception de tous les éléments (textes, photos, logo, accès aux services tiers). Le client garantit disposer des droits sur les contenus qu’il fournit.</p>
+<h2>7. Corrections, validation et mise en ligne</h2><p>Deux séries de corrections sont incluses (une seule dans la formule Essentiel). Au-delà, ou pour des changements hors du périmètre initial, un devis est établi. La validation finale du client est écrite. Le nom de domaine et l’hébergement sont distincts du prix de création, sauf mention contraire.</p>
+<h2>8. Garantie et assistance</h2><p>Garantie technique de 30 jours après la mise en ligne pour les dysfonctionnements liés à notre réalisation. Ensuite, l’assistance par e-mail reste gratuite pour les questions simples ; les modifications sont facturées ponctuellement, sans forfait mensuel.</p>
+<h2>9. Propriété</h2><p>Après paiement intégral, le client dispose des droits d’utilisation de son site, dans les conditions du contrat et sous réserve des licences de tiers (polices, photos, services). Les fichiers sont transmis gratuitement, sur simple demande.</p>
+<h2>10. Droit de rétractation</h2><p>Les commandes passées à distance entre professionnels n’ouvrent pas de droit de rétractation légal ; seule l’annulation sous 48 heures prévue à l’article 5 s’applique. Si le contrat est conclu hors établissement, un client employant cinq salariés au plus dispose de 14 jours pour se rétracter lorsque l’objet du contrat n’entre pas dans son activité principale (article L221-3 du Code de la consommation).</p>
+<h2>11. Responsabilité, données et litiges</h2><p>KAAN DIGITAL s’engage à apporter tout le soin nécessaire à sa prestation, sans garantir un classement, un trafic ou un chiffre d’affaires. Sa responsabilité est limitée au montant payé par le client, sauf faute lourde ou dolosive. Elle ne couvre pas les pannes des services tiers ni les contenus fournis par le client.</p>
+<p>Le droit français s’applique. Les parties cherchent d’abord une solution amiable ; à défaut, le tribunal compétent est celui désigné par la loi. Les données personnelles sont traitées selon la <a href="#/confidentialite">politique de confidentialité</a>.</p>`,
       'mentions-legales': `<h2>Éditeur du site</h2><ul><li>Éditeur : Alain DENIZET (KAAN DIGITAL)</li><li>Statut : entrepreneur individuel (micro-entreprise)</li><li>SIRET : en cours d’immatriculation</li><li>Adresse : Espita, 97730 Yucatán, Mexique</li><li>E-mail : ${K.config.email ? esc(K.config.email) : X}</li><li style="font-size:.9em">Téléphone : ${K.config.phone ? esc(K.config.phone) : X}</li><li>Directeur de la publication : Alain DENIZET</li></ul>
 <h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Propriété intellectuelle</h2><p>Les textes, logos, visuels et maquettes de ce site appartiennent à KAAN DIGITAL, sauf mention contraire. Toute reproduction sans autorisation est interdite. Les sites d’exemple présentent des entreprises fictives.</p>
-<h2>Médiation de la consommation</h2><p>La Médiation Professionnelle (SMP), Alteritae, 5 rue Salvaing, 12000 Rodez, France — <a href="https://www.mediateur-consommation-smp.fr/" target="_blank" rel="noopener">www.mediateur-consommation-smp.fr</a>. Voir l’article 11 des <a href="#/cgv">CGV</a>.</p>
 <h2>Données personnelles</h2><p>Voir la <a href="#/confidentialite">politique de confidentialité</a>.</p>`,
       'confidentialite': `<h2>Responsable du traitement</h2><p>KAAN DIGITAL — Alain DENIZET, Espita, 97730 Yucatán, Mexique — ${K.config.email ? esc(K.config.email) : X}.</p>
-<h2>Données collectées et finalités</h2><ul><li><b>Formulaire de contact et demande de devis</b> : nom, e-mail, activité et message, pour répondre à votre demande.</li><li><b>Accès aux démonstrations</b> : nom, e-mail, entreprise ou secteur, et vos réponses, pour vous donner accès et suivre votre intérêt pour nos modèles.</li><li><b>Commande</b> : coordonnées de facturation, pour exécuter la prestation et tenir la comptabilité.</li><li><b>Prospection</b> : seulement si vous cochez la case prévue, facultative et distincte.</li></ul>
-<h2>Destinataires</h2><p>Vos données ne sont ni vendues ni cédées. Elles transitent par nos prestataires techniques : Web3Forms et, en secours, Formspree (envoi des formulaires), ${X} (paiement, messagerie), et GitHub (hébergement). Certains sont situés hors de l’Union européenne. ${X} (garanties encadrant ces transferts).</p>
-<h2>Durées de conservation</h2><p>Les demandes sans suite sont conservées 3 ans au plus après le dernier contact. Les données des clients le sont pendant la relation commerciale, puis pendant les durées légales (10 ans pour les pièces comptables). ${X}</p>
+<h2>Données collectées et finalités</h2><ul><li><b>Formulaire de contact et demande de devis</b> : nom, e-mail, activité et message, pour répondre à votre demande.</li><li><b>Accès aux démonstrations</b> : nom, e-mail, entreprise ou secteur, et vos réponses, pour vous donner accès et suivre votre intérêt pour nos modèles.</li><li><b>Commande</b> : coordonnées, sélection et coordonnées de facturation, pour traiter votre commande, exécuter la prestation et tenir la comptabilité.</li><li><b>Prospection</b> : seulement si vous cochez la case prévue, facultative et distincte.</li></ul>
+<h2>Destinataires</h2><p>Vos données ne sont ni vendues ni cédées. Elles transitent par nos prestataires techniques : Web3Forms et, en secours, Formspree (envoi des formulaires), Gmail (messagerie) et GitHub (hébergement).</p><p>Certains de ces prestataires traitent des données hors de l’Union européenne, notamment aux États-Unis. Web3Forms et GitHub encadrent ces transferts par les clauses contractuelles types de la Commission européenne. KAAN DIGITAL peut aussi consulter vos données depuis le Mexique, pour répondre à votre demande et réaliser votre commande. Pour toute question sur ces transferts, écrivez-nous.</p>
+<h2>Durées de conservation</h2><p>Les demandes sans suite sont conservées 3 ans au plus après le dernier contact. Les données des clients le sont pendant la relation commerciale, puis pendant les durées légales (10 ans pour les pièces comptables).</p>
 <h2>Vos droits</h2><p>Vous pouvez accéder à vos données, les rectifier, les effacer, vous opposer à leur traitement, en limiter l’usage ou en demander une copie (portabilité), en écrivant à ${K.config.email ? esc(K.config.email) : X}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
-<h2>Cookies</h2><p>Ce site n’utilise aucun cookie de mesure d’audience ni de publicité. Vos choix sur le site (modèle, extensions) restent dans votre navigateur le temps de la visite. Les polices sont chargées depuis Google Fonts ${X} (envisager de les héberger sur le site).</p>`
+<h2>Cookies</h2><p>Ce site n’utilise aucun cookie de suivi ni de publicité. Vos choix sur le site (modèle, pages, extensions, coordonnées saisies) restent dans votre navigateur le temps de la visite. Le mode clair ou sombre et la fermeture du bandeau d’information y sont mémorisés plus longtemps. Les polices sont chargées depuis Google Fonts : votre adresse IP est transmise à Google à cette occasion.</p>${K.config.goatcounter ? '<h2>Statistiques de visite</h2><p>Nous comptons les visites avec GoatCounter, sans cookie et sans vous identifier : page vue, date et heure, site d’origine, type de navigateur, taille d’écran et pays approximatif.</p>' : ''}`
     }[which];
     return {
       title: t, desc: t + ' — KAAN DIGITAL.',
-      html: `${K.pageHero('informations légales', `<span class="steel">${t}</span>`, 'Document à compléter (passages surlignés) et à valider avant toute vente.')}
+      html: `${K.pageHero('informations légales', `<span class="steel">${t}</span>`, { 'cgv': 'Les règles applicables aux commandes passées à KAAN DIGITAL.', 'mentions-legales': 'L’éditeur et l’hébergeur de ce site.', 'confidentialite': 'L’usage et la protection de vos données.' }[which])}
 <section class="section tight legal"><div class="wrap-sm"><div class="card">${body}</div><div class="load-more"><a href="#/" class="btn btn-ghost">${I('left', 16)} Retour à l’accueil</a></div></div></section>`
     };
   };

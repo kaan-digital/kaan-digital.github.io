@@ -1,12 +1,12 @@
 /* =========================================================================
    KAAN DIGITAL — Cœur : état, utilitaires, icônes, routeur, SEO
-   Aucune donnée n'est envoyée : paiements, e-mails et formulaires sont SIMULÉS.
+   Contact, devis et commande partent par e-mail (voir K.sendData, ui.js). Aucun paiement en ligne.
    ========================================================================= */
 (function () {
   const K = window.KAAN;
 
   /* ---------- État (conservé pendant la session du navigateur) ---------- */
-  const STORE_KEY = 'kaan-digital-state-v5';
+  const STORE_KEY = 'kaan-digital-state-v6-2';
   const defaults = {
     activeModel: null,
     selected: {},        // { modelId: { extId: true } }
@@ -20,7 +20,7 @@
     faqCat: 'Tous',
     draft: {},
     payMode: 'deposit',
-    payProvider: 'stripe',
+    payProvider: 'virement',
     order: null,
     demoAllowed: false,
     cookies: null

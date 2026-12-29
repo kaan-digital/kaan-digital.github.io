@@ -555,6 +555,14 @@ p{margin:0}
 .cal-note a{color:var(--c-accent);text-decoration:underline}
 @media(max-width:720px){.cal-mois{grid-template-columns:1fr}}
 
+/* v16 (29/12/2026) */
+/* Carte cadeau : le montant choisi reprend la couleur de texte prévue pour l'état actif */
+.cc-m.actif strong,.cc-m.actif span{color:inherit}
+/* Mobile : langues sur une seule ligne (codes seuls) */
+@media(max-width:700px){.langues .wrap{flex-wrap:nowrap}.langues a span,.langues .actif span{display:none}}
+/* Fil Instagram : l'en-tête passe à la ligne au lieu de déborder */
+.fil-tete{flex-wrap:wrap;justify-content:center}
+
 /* DESIGN RESTO02 « Bistrot » — surcouche sur la base BAT01
    Crème, rouge et vert bouteille : en-tête rouge et store rayé, ardoise à la craie,
    titres gourmands, cartes blanches cernées de noir avec ombre décalée. */
@@ -684,6 +692,12 @@ h3{color:var(--c-accent)}
 @media(max-width:860px){.hero-g{grid-template-columns:1fr}.ardoise{transform:none;margin-top:2.6rem}.hero-photos{grid-template-columns:1fr 1fr}.hero-photos .photo:first-child{grid-column:1/-1}.hero-photos .photo{transform:none!important}}
 @media(max-width:600px){.ardoise{border-width:10px;padding:1.4rem 1.2rem}.ardoise li{font-size:1.35rem}.mn-r{padding:1.2rem}.avis{transform:none!important}}
 .hero-photos .photo,.hero-photos .photo:first-child{aspect-ratio:4/3;height:auto;grid-row:auto}
+
+/* v16 (29/12/2026) : bouton du menu mobile visible, page en cours lisible dans « Plus », langues sous le store */
+.burger{background:transparent;border:2px solid var(--c-sur-primaire);box-shadow:none}
+.menu-plus summary[aria-current]{color:var(--c-sur-primaire);text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+@media(min-width:1061px){.menu .menu-plus-l a[aria-current]{color:var(--c-primaire)}}
+.langues{padding-top:18px}
 
 /* Contenus provisoires (à retirer quand tout est complété) */
 .kd-ph{background:#FFF3C4;color:#6B4B00;border:1px dashed #E0B400;border-radius:4px;padding:0 .3em;font-family:inherit;font-style:normal;font-size:.9em}

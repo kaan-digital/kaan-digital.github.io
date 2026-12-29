@@ -1,0 +1,39 @@
+/* Design BIEN04 « Herbier » — réglages de style
+   Couleurs de base : principale #1C5A3C · accent #8A2D5C · fond #F7FAEF · foncé #143A29
+   Polices : Young Serif + Albert Sans
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.5rem,5vw,4.2rem);
+  --t-h2: clamp(1.9rem,3.5vw,2.8rem);
+  --t-h3: 1.4rem;
+  --rayon: 10px;
+  --rayon-btn: 10px;
+  --ombre: 0 2px 12px -3px rgba(20,58,41,.2);
+  --ombre-forte: 0 18px 40px -20px rgba(20,58,41,.45);
+  --c-etoiles: #E0AE12;
+  --c-urgence: #8A2D5C;
+  --espace-section: clamp(4rem,8vw,6.2rem);
+  --largeur-max: 1180px;
+  --c-primaire: #1C5A3C;
+  --c-primaire-fonce: #143A29;
+  --c-primaire-pale: #E3EFCF;
+  --c-sur-primaire: #FFFFFF;
+  --c-accent: #8A2D5C;
+  --c-accent-sombre: #F4C93A;
+  --c-fond: #F7FAEF;
+  --c-fond-alt: #E9F2D8;
+  --c-surface: #FFFEF8;
+  --c-entete: rgba(213,232,184,.96);
+  --c-texte: #234232;
+  --c-texte-doux: #456351;
+  --c-titres: #143A29;
+  --c-bordure: #C9DBB0;
+  --c-sombre: #143A29;
+  --c-sur-sombre: #F1F8E4;
+  --lumiere: rgba(244,201,58,.16);
+  --f-titres: 'Young Serif', Georgia, serif;
+  --f-texte: 'Albert Sans', system-ui, sans-serif;
+  --graisse-titres: 400;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.12;
+}

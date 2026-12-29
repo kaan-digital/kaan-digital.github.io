@@ -555,6 +555,14 @@ p{margin:0}
 .cal-note a{color:var(--c-accent);text-decoration:underline}
 @media(max-width:720px){.cal-mois{grid-template-columns:1fr}}
 
+/* v16 (29/12/2026) */
+/* Carte cadeau : le montant choisi reprend la couleur de texte prévue pour l'état actif */
+.cc-m.actif strong,.cc-m.actif span{color:inherit}
+/* Mobile : langues sur une seule ligne (codes seuls) */
+@media(max-width:700px){.langues .wrap{flex-wrap:nowrap}.langues a span,.langues .actif span{display:none}}
+/* Fil Instagram : l'en-tête passe à la ligne au lieu de déborder */
+.fil-tete{flex-wrap:wrap;justify-content:center}
+
 /* DESIGN BIEN02 « Silence » — surcouche sur la base BAT01
    Nuit apaisante : bleu nuit, lune douce, poussière d'étoiles, typographie fine et centrée, beaucoup d'espace. */
 body{background-image:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 78% 8%,rgba(255,255,255,.3),transparent),radial-gradient(1.5px 1.5px at 44% 32%,rgba(216,199,163,.4),transparent),radial-gradient(1px 1px at 88% 46%,rgba(255,255,255,.25),transparent),radial-gradient(1px 1px at 22% 64%,rgba(255,255,255,.2),transparent);background-attachment:fixed;font-weight:300}

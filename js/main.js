@@ -26,7 +26,21 @@
     return K.pages.notFound();
   };
 
+  /* ---------- Statistiques anonymes, sans cookie (GoatCounter) ----------
+     Actives seulement si KAAN.config.goatcounter est renseigné (js/data.js). */
+  const attente = [];
+  const compter = v => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(v); else if (K.config.goatcounter) attente.push(v); };
+  K.count = (nom, titre) => compter({ path: nom, title: titre || nom, event: true });
+  if (K.config.goatcounter) {
+    window.goatcounter = { no_onload: true };
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = `https://${K.config.goatcounter}.goatcounter.com/count`;
+    s.onload = () => { while (attente.length) compter(attente.shift()); };
+    document.head.append(s);
+  }
+
   /* ---------- Rendu d'une page ---------- */
+  let derniere = null;
   K.render = () => {
     const page = route();
     const bare = !!page.bare;
@@ -40,6 +54,7 @@
     onScroll();
     K.syncThemeButtons && K.syncThemeButtons();
     K.afterRender && K.afterRender();
+    if (K.path() !== derniere) { derniere = K.path(); compter({ path: derniere || '/', title: page.title || 'Accueil' }); }
   };
 
   /* ---------- Apparition au défilement ---------- */
@@ -80,10 +95,9 @@
     const a = t.dataset.action;
     if (a === 'search') { K.go('/sites'); setTimeout(() => document.getElementById('cat-search-top')?.focus(), 80); }
     if (a === 'theme') K.toggleTheme();
-    if (a === 'questionnaire') K.questionnaireModal();
     if (a === 'wa-missing') K.info('WhatsApp', 'Le numéro WhatsApp de KAAN DIGITAL sera ajouté avant la mise en ligne. Le bouton ouvrira alors une conversation avec un message prérempli.');
-    if (a === 'cookies') K.info('Gestion des cookies', 'Cette maquette ne dépose aucun cookie de mesure d’audience ni de publicité. Le bandeau de consentement définitif sera configuré selon les services réellement utilisés.',
-      `<div class="btn-row"><button class="btn btn-ghost btn-sm" data-cookie="refuse" data-close>Tout refuser</button><button class="btn btn-metal btn-sm" data-cookie="accept" data-close>Tout accepter</button></div>`);
+    if (a === 'cookies') K.info('Gestion des cookies', 'Ce site n’utilise aucun cookie publicitaire ni de suivi : il n’y a donc rien à accepter ni à refuser. Votre navigateur garde seulement vos préférences d’affichage et la sélection en cours.' + (K.config.goatcounter ? ' Les visites sont comptées de façon anonyme, sans cookie.' : ''),
+      `<p><a href="#/confidentialite">Lire la politique de confidentialité</a></p>`);
   });
 
   /* Fermeture des modales : fond et touche Échap */

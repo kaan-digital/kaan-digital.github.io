@@ -53,7 +53,7 @@
         <div class="footer-col"><h4>Contact</h4>${mail}${wa}<a href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram @${esc(c.instagramHandle)}</a><span class="small" style="margin-top:6px">${esc(c.responseTime)}</span></div>
         <div class="footer-col"><h4>Légal</h4>${K.link('/cgv', 'CGV')}${K.link('/mentions-legales', 'Mentions légales')}${K.link('/confidentialite', 'Confidentialité')}<button class="linklike" data-action="cookies">Gestion des cookies</button></div>
       </div>
-      <div class="footer-bottom"><span>© ${new Date().getFullYear()} KAAN DIGITAL </span><span class="mono">${K.formsLive() ? 'Paiement de commande simulé' : 'Paiements et formulaires simulés'}</span></div>
+      <div class="footer-bottom"><span>© ${new Date().getFullYear()} KAAN DIGITAL </span>${K.formsLive() ? '' : '<span class="mono">Formulaires simulés</span>'}</div>
     </div>
     <div class="giant-word" aria-hidden="true">KΛΛN</div>
   </footer>`;
@@ -62,7 +62,7 @@
   K.waLink = (text = 'Bonjour KAAN DIGITAL, je souhaite des informations sur la création de mon site internet.') =>
     K.config.whatsapp ? `https://wa.me/${K.config.whatsapp}?text=${encodeURIComponent(text)}` : '';
 
-  /* ---------- Carte modèle (v5 : les 20 designs, avec leur site d'exemple) ---------- */
+  /* ---------- Carte modèle (v5 : les 22 designs, avec leur site d'exemple) ---------- */
   K.modelCard = (m) => `
     <a class="model-card" href="#/sites/${m.id}" aria-label="Modèle ${esc(m.name)}, ${esc(m.category)}, dès 349 €">
       <div class="model-thumb"><img src="${K.img(m)}" alt="Accueil du site d’exemple ${esc(m.example.name)}, modèle ${esc(m.name)}" loading="lazy"></div>
@@ -84,13 +84,15 @@
       ${f.quote ? `<a href="#/contact" class="btn btn-ghost btn-block">Demander un devis</a>` : `<a href="#/sites" class="btn ${f.popular ? 'btn-metal' : 'btn-ghost'} btn-block">Choisir un modèle</a>`}
     </div>`).join('')}</div>`;
 
-  /* ---------- Galerie 3D en arc (20 cartes = les 20 modèles) ---------- */
+  /* ---------- Galerie 3D en arc (22 cartes = les 22 modèles) ---------- */
   K.arcGallery = () => {
-    const nine = K.models.filter(m => m.available);  /* v5 : les 20 modèles */
-    const N = 20, step = 360 / N, R = window.innerWidth < 760 ? 560 : 820;
+    const nine = K.models.filter(m => m.available);  /* v5 : les 22 modèles */
+    /* autant de cartes que de modèles (20 au minimum) ; le rayon suit pour garder le même espacement */
+    const N = Math.max(20, nine.length), step = 360 / N, R = Math.round((window.innerWidth < 760 ? 560 : 820) * N / 20);
     let cards = '';
     for (let i = 0; i < N; i++) {
-      const m = nine[i % nine.length];
+      /* moins de 20 modèles : on complète avec ceux du milieu, pour ne pas voir deux fois le même côte à côte */
+      const m = nine[i < nine.length ? i : (i + Math.floor(nine.length / 2)) % nine.length];
       cards += `<a class="arc-card" href="#/sites/${m.id}" style="transform:rotateY(${(i * step).toFixed(2)}deg) translateZ(-${R}px)" aria-label="${esc(m.name)}, voir la fiche" ${i >= nine.length ? 'tabindex="-1" aria-hidden="true"' : ''}>
         <img src="${K.img(m)}" alt="" loading="${i < 6 ? 'eager' : 'lazy'}"><span class="lbl">${esc(m.name)}</span></a>`;
     }
@@ -175,7 +177,9 @@
   };
   K.sendForm = async (form, subject) => {
     if (form.botcheck && form.botcheck.checked) return { ok: true, mode: 'spam' };
-    const data = K.formData(form);
+    return K.sendData(K.formData(form), subject);
+  };
+  K.sendData = async (data, subject) => {
     if (!K.formsLive()) return { ok: true, mode: 'sim', data };
     const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
       .then(r => r.json().then(j => ({ ok: r.ok && j.success !== false, j })).catch(() => ({ ok: r.ok })))
@@ -208,7 +212,7 @@
   K.cookieBar = () => K.state.cookies ? '' : `
   <div class="cookie-bar" role="region" aria-label="Cookies">
     <span>${I('cookie', 18)}</span>
-    <span class="cookie-txt">Cette maquette n’utilise aucun cookie de mesure ni de publicité. Le bandeau définitif sera configuré selon les services réellement utilisés.</span>
-    <span class="btn-row"><button class="btn btn-ghost btn-sm" data-cookie="refuse">Tout refuser</button><button class="btn btn-metal btn-sm" data-cookie="accept">Accepter</button></span>
+    <span class="cookie-txt">Ce site n’utilise aucun cookie publicitaire ni de suivi. <a href="#/confidentialite">En savoir plus</a></span>
+    <span class="btn-row"><button class="btn btn-metal btn-sm" data-cookie="ok">J’ai compris</button></span>
   </div>`;
 })();

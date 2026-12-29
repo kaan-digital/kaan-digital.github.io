@@ -1,0 +1,39 @@
+/* Design BIEN03 « Ambre » — réglages de style
+   Couleurs de base : principale #8F4B1E · accent #B8671F · fond #F3ECE2 · foncé #35211A
+   Polices : Marcellus + Mulish
+   Seul fichier à modifier pour changer couleurs, polices et filigrane. Les nuances sont calculées par l’Atelier. */
+:root {
+  --t-h1: clamp(2.6rem,5.4vw,4.5rem);
+  --t-h2: clamp(2rem,3.8vw,3rem);
+  --t-h3: 1.4rem;
+  --rayon: 22px;
+  --rayon-btn: 40px 40px 40px 10px;
+  --ombre: 0 14px 30px -20px rgba(53,33,26,.45);
+  --ombre-forte: 0 26px 54px -26px rgba(53,33,26,.6);
+  --c-etoiles: #C97F1E;
+  --c-urgence: #8F4B1E;
+  --espace-section: clamp(4rem,8vw,6.4rem);
+  --largeur-max: 1180px;
+  --c-primaire: #8F4B1E;
+  --c-primaire-fonce: #6B3A1C;
+  --c-primaire-pale: #F2DFC2;
+  --c-sur-primaire: #FFF6E8;
+  --c-accent: #91490F;
+  --c-accent-sombre: #E9A54A;
+  --c-fond: #F3ECE2;
+  --c-fond-alt: #E4DACD;
+  --c-surface: #FCF8F1;
+  --c-entete: #35211A;
+  --c-texte: #3A2A20;
+  --c-texte-doux: #664F3F;
+  --c-titres: #35211A;
+  --c-bordure: #D5C6B3;
+  --c-sombre: #35211A;
+  --c-sur-sombre: #F6E8D4;
+  --lumiere: rgba(226,154,59,.18);
+  --f-titres: 'Marcellus', Georgia, serif;
+  --f-texte: 'Mulish', system-ui, sans-serif;
+  --graisse-titres: 400;
+  --filigrane: url("../images/filigrane.svg");
+  --filigrane-opacite: 0.1;
+}

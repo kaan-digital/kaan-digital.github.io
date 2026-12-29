@@ -27,3 +27,6 @@ a.model-card:hover .model-thumb img, a.model-card:focus-visible .model-thumb img
   .cookie-bar .btn-sm { min-height: 34px; padding: 6px 12px; font-size: 12.5px; }
 }
 @media (max-width: 370px) { .hero .terminal-badge { font-size: 12px; gap: 6px; } }
+
+/* v7 : paragraphes espacés dans les pages légales */
+.legal .card p + p { margin-top: 12px; }

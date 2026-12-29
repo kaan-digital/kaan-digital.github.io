@@ -555,6 +555,14 @@ p{margin:0}
 .cal-note a{color:var(--c-accent);text-decoration:underline}
 @media(max-width:720px){.cal-mois{grid-template-columns:1fr}}
 
+/* v16 (29/12/2026) */
+/* Carte cadeau : le montant choisi reprend la couleur de texte prévue pour l'état actif */
+.cc-m.actif strong,.cc-m.actif span{color:inherit}
+/* Mobile : langues sur une seule ligne (codes seuls) */
+@media(max-width:700px){.langues .wrap{flex-wrap:nowrap}.langues a span,.langues .actif span{display:none}}
+/* Fil Instagram : l'en-tête passe à la ligne au lieu de déborder */
+.fil-tete{flex-wrap:wrap;justify-content:center}
+
 /* DESIGN SAN03 « Cocon » — surcouche sur la base BAT01
    Doux et moderne : lin rosé vers vert d'eau, tout en arrondis, photos rondes, vagues de séparation. */
 body{background:linear-gradient(180deg,var(--c-fond) 0,color-mix(in srgb,var(--c-fond) 60%,var(--c-fond-alt)) 900px,var(--c-fond-alt) 1800px);background-attachment:scroll}
@@ -641,6 +649,9 @@ h1 em,h2 em{font-style:normal;color:var(--c-titres);background:var(--c-primaire-
 @media(max-width:860px){.mosaique .photo{width:150px;height:150px;margin:0 -14px}.mosaique .photo:first-child{width:200px;height:200px}.section.sombre{margin:0;border-radius:0}}
 @media(max-width:600px){.mosaique .photo{width:96px;height:96px;border-width:4px}.mosaique .photo:first-child{width:150px;height:150px}.mosaique-badge{white-space:normal;max-width:92%;bottom:-2.6rem}.hero{padding-bottom:5.5rem}}
 @media(max-width:600px){.mosaique .photo:not(:first-child) .photo-vide{font-size:0}.mosaique .photo:not(:first-child) .photo-vide code{display:none}}
+
+/* v16 (29/12/2026) : lisibilité */
+.pied .logo-txt{color:var(--c-sur-sombre)}.pied .logo-txt small{color:inherit;opacity:.8}
 
 /* Contenus provisoires (à retirer quand tout est complété) */
 .kd-ph{background:#FFF3C4;color:#6B4B00;border:1px dashed #E0B400;border-radius:4px;padding:0 .3em;font-family:inherit;font-style:normal;font-size:.9em}

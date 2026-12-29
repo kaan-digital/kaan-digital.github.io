@@ -1,4 +1,20 @@
+# KAAN WEBSITE v7 (29/12/2026)
+
+> - 7 modèles masqués en attendant leurs photos : liste `KAAN.hiddenModels` dans `js/data.js` (retirer un code pour réafficher le modèle) ;
+> - page « À propos » complète, avec la photo ; CGV et confidentialité complétées (CGV à faire vérifier par un professionnel du droit) ; médiateur retiré jusqu'à l'adhésion ; question « annulation » dans la FAQ ;
+> - sites d'exemple : montants des cartes cadeaux, pieds de page, langues sur mobile, menu mobile de RESTO02 et autres défauts de lisibilité corrigés ;
+> - image de partage (`assets/img/partage.jpg`) et illustrations allégées.
+
 # KAAN DIGITAL — Site v6 (20/12/2026)
+
+> **v6-3 (28/12/2026)** : photos ajoutées dans `exemples/` pour SAN01, SAN02, SAN03, SPORT01 (complétés), BIEN02 et RESTO02 (complets) ; vignettes de ces 6 modèles refaites ; RESTO02 : « Léna Hamon » devient « Léo Hamon ».
+
+> **v6-2 (28/12/2026)** : bandeau cookies définitif ; la commande est envoyée par e-mail (Web3Forms, secours Formspree), sans paiement en ligne ; lien des cases à cocher remis dans le fil du texte ; statistiques GoatCounter prêtes (`goatcounter` dans `js/data.js`, vide = désactivées).
+
+> **Ajout du 24/12/2026 — deux modèles bien-être (22 modèles) :**
+> - **Ambre** (`exemples/BIEN03/`, Maison Soléa, massage et spa) et **Herbier** (`exemples/BIEN04/`, Les Simples, naturopathie) ;
+> - `js/data.js` (2 fiches), `js/ui.js` (galerie en arc : autant de cartes que de modèles), `js/pages-main.js` (« Les 22 modèles ») ;
+> - vignettes `assets/models/BIEN03*.jpg` et `BIEN04*.jpg`.
 
 > Nouveautés de la v6 :
 > - **sites d'exemple à jour** (Atelier v14) dans `exemples/<CODE>/`, avec les photos d'Alain pour BAT01, BEAU01, BIEN01, COM01, CONSEIL01, HEBERG01, RESTO01, SAN01, SAN02, SAN03, SPORT01 ;
@@ -8,7 +24,7 @@
 > - accueil : texte « <sites-pro /> personnalisés… » retiré ; badge « dès 349 € » agrandi dans la police du site (`css/v6.css`) ;
 > - mobile : badge sur une ligne, bandeau cookies plus compact.
 >
-> Toujours simulés : formulaires (clés Web3Forms/Formspree vides) et paiements.
+> Depuis la v6-2 : contact, devis et commande partent réellement par e-mail ; seul le paiement en ligne reste absent.
 > Ajouter des photos à un exemple : les déposer dans `exemples/<CODE>/images/` (noms exacts), puis demander de refaire les vignettes.
 
 # KAAN DIGITAL — Site v5 (11/12/2026)
@@ -142,8 +158,8 @@ Les polices (Stack Sans Headline, Instrument Serif, Inter, JetBrains Mono) se ch
 
 ## Ce qui est SIMULÉ (rien n'est réellement envoyé)
 
-- Paiements (acompte ou intégral), factures, numéros de commande.
-- Envoi des formulaires **tant que les clés Web3Forms / Formspree ne sont pas renseignées** ; le formulaire de commande reste simulé.
+- Paiement en ligne et factures (la commande, elle, est envoyée par e-mail).
+- Envoi des formulaires **tant que les clés Web3Forms / Formspree ne sont pas renseignées**.
 - E-mails de confirmation, questionnaire Google Forms, suivi Google Sheets.
 - Les choix sont seulement gardés dans le navigateur pendant la session.
 

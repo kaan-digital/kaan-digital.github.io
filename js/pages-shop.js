@@ -1,6 +1,6 @@
 /* =========================================================================
    KAAN DIGITAL — Parcours d'achat : fiche modèle, commande, confirmation,
-   sites d’exemple. Tous les paiements et envois sont SIMULÉS.
+   sites d’exemple. La commande est envoyée par e-mail ; aucun paiement en ligne.
    ========================================================================= */
 (function () {
   const K = window.KAAN, esc = K.esc, I = K.icon, eur = K.euros;
@@ -154,7 +154,7 @@
   /* ======================= FICHE MODÈLE ======================= */
   K.pages.detail = (id) => {
     const m = K.model(id);
-    if (!m) return K.pages.notFound();
+    if (!m || !m.available) return K.pages.notFound();
     K.state.activeModel = m.id; K.save();
     const list = avail(), i = list.findIndex(x => x.id === m.id);
     const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
@@ -208,7 +208,7 @@
             <div class="dev-tablet"><img src="${K.img(m)}" alt="Aperçu tablette"></div>
             <div class="dev-phone"><img src="${K.img(m, 'mobile')}" alt="Aperçu smartphone"></div>
           </div>
-          <p class="small center">Captures du site d’exemple. Les cadres encore vides attendent leurs photos définitives.</p>
+          <p class="small center">Captures du site d’exemple.</p>
         </div>
 
         <div class="card" id="extensions">
@@ -300,7 +300,7 @@
     });
   };
 
-  /* ---------- Modales : démonstration, devis, questionnaire ---------- */
+  /* ---------- Modales : démonstration, devis ---------- */
   K.leadModal = (id) => {
     const m = K.model(id);
     if (K.state.demoAllowed) return K.openDemo(id);
@@ -315,7 +315,7 @@
           <div class="field"><label for="ld-site">Avez-vous déjà un site ? *</label><select class="select" id="ld-site" name="site" required><option value="">Choisir…</option><option>Non</option><option>Oui</option></select></div>
           <div class="field"><label for="ld-obj">Votre objectif principal *</label><select class="select" id="ld-obj" name="objectif" required><option value="">Choisir…</option><option>Gagner en visibilité</option><option>Attirer de nouveaux clients</option><option>Présenter mon activité</option><option>Vendre ou prendre des réservations</option><option>Moderniser mon image</option></select></div>
           <div class="field"><label for="ld-del">Échéance de création *</label><select class="select" id="ld-del" name="echeance" required><option value="">Choisir…</option><option>Dès que possible</option><option>Dans 1 à 3 mois</option><option>Plus tard</option><option>Je me renseigne</option></select></div>
-          <label class="check full"><input type="checkbox" name="marketing"> J’accepte de recevoir des informations commerciales de KAAN DIGITAL (facultatif).</label>
+          <label class="check full"><input type="checkbox" name="marketing"><span>J’accepte de recevoir des informations commerciales de KAAN DIGITAL (facultatif).</span></label>
         </div>
         <p class="small" id="ld-error" role="alert" style="color:var(--danger-text);margin-top:10px"></p>
         <div class="btn-row" style="margin-top:16px"><button class="btn btn-metal" type="submit">Ouvrir le site d’exemple ${I('arrow', 16)}</button>${K.simTag('Simulation : rien n’est enregistré')}</div>
@@ -329,6 +329,7 @@
   };
   K.openDemo = (id) => {
     const m = K.model(id); if (!m) return;
+    K.count && K.count('demo-' + m.code, 'Démo ouverte : ' + m.name);
     const w = window.open(K.exampleUrl(m), '_blank', 'noopener');
     if (!w) K.info('Site d’exemple', `Votre navigateur a bloqué l’ouverture d’un nouvel onglet.`, `<div class="btn-row"><a href="${K.exampleUrl(m)}" target="_blank" rel="noopener" class="btn btn-metal" data-close>Ouvrir le site d’exemple ${K.icon('arrow', 16)}</a></div>`);
   };
@@ -361,10 +362,6 @@
     });
   };
 
-  K.questionnaireModal = () => K.info('Votre questionnaire de personnalisation',
-    'Sur le site définitif, ce bouton ouvrira un formulaire Google Forms organisé en sections, une par page choisie. Le même lien figurera dans votre e-mail de confirmation.',
-    `<div class="notice jade">${I('list', 18)}<span>Contenu prévu : informations générales, logo et couleurs, textes et photos de chacune de vos pages, coordonnées et réseaux, adaptations souhaitées, comptes des extensions. Logo, photos et fichiers volumineux sont à envoyer par e-mail.</span></div>`);
-
   /* ======================= COMMANDE ======================= */
   K.pages.checkout = () => {
     const m = K.model(K.state.activeModel);
@@ -375,34 +372,35 @@
     const t = K.totals(m.id), d = K.state.draft, full = K.state.payMode === 'full';
     const fields = [['nom', 'Nom et prénom *', 'text', 'name'], ['entreprise', 'Entreprise / nom commercial *', 'text', 'organization'], ['email', 'Adresse e-mail *', 'email', 'email'], ['telephone', 'Téléphone *', 'tel', 'tel'], ['activite', 'Activité professionnelle *', 'text', ''], ['ville', 'Ville ou zone d’activité *', 'text', 'address-level2'], ['facturation', 'Adresse de facturation *', 'text', 'street-address'], ['siret', 'SIRET (si applicable)', 'text', '']];
     return {
-      title: 'Finaliser ma commande', desc: 'Finalisez votre commande de site KAAN DIGITAL : récapitulatif, coordonnées et acompte de 50 %.',
+      title: 'Finaliser ma commande', desc: 'Finalisez votre commande de site KAAN DIGITAL : récapitulatif, coordonnées et envoi, sans paiement immédiat.',
       html: `
-${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="serif-accent">prend forme</span>', 'Vérifiez votre sélection, complétez vos coordonnées et validez votre acompte.', `<div class="checkout-steps"><span class="on">1 · Sélection</span><span class="on">2 · Informations</span><span>3 · Paiement simulé</span><span>4 · Confirmation</span></div>`)}
+${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="serif-accent">prend forme</span>', 'Vérifiez votre sélection, complétez vos coordonnées et envoyez votre commande. Vous ne payez rien maintenant.', `<div class="checkout-steps"><span class="on">1 · Sélection</span><span class="on">2 · Informations</span><span>3 · Envoi</span><span>4 · Confirmation</span></div>`)}
 <section class="section tight">
   <div class="wrap checkout-grid">
-    <form id="order-form" novalidate>
+    <form id="order-form" novalidate>${K.honeypot}
       <div class="card">
         <h2>1. Vos coordonnées</h2>
         <div class="form-grid">${fields.map(f => `<div class="field ${f[0] === 'facturation' ? 'full' : ''}"><label for="o-${f[0]}">${f[1]}</label><input class="input" id="o-${f[0]}" name="${f[0]}" type="${f[2]}" ${f[1].includes('*') ? 'required' : ''} ${f[3] ? `autocomplete="${f[3]}"` : ''} value="${esc(d[f[0]] || '')}"></div>`).join('')}</div>
       </div>
       <div class="card">
-        <h2>2. Modalités de paiement</h2>
+        <h2>2. Règlement souhaité</h2><p class="muted" style="margin:0 0 16px">Aucun paiement sur cette page : nous vous envoyons les informations de règlement par e-mail.</p>
         <div class="radio-cards">
-          <label class="radio-card"><input type="radio" name="paymode" value="deposit" ${!full ? 'checked' : ''}><span><b>Acompte de 50 % aujourd’hui : ${eur(t.deposit)}</b><small>Le solde de ${eur(t.balance)} est réglé après votre validation finale, avant la mise en ligne.</small></span></label>
-          <label class="radio-card"><input type="radio" name="paymode" value="full" ${full ? 'checked' : ''}><span><b>Paiement intégral : ${eur(t.total)}</b><small>Possible sur demande, si vous préférez tout régler maintenant.</small></span></label>
+          <label class="radio-card"><input type="radio" name="paymode" value="deposit" ${!full ? 'checked' : ''}><span><b>Acompte de 50 % : ${eur(t.deposit)}</b><small>Le solde de ${eur(t.balance)} est réglé après votre validation finale, avant la mise en ligne.</small></span></label>
+          <label class="radio-card"><input type="radio" name="paymode" value="full" ${full ? 'checked' : ''}><span><b>Paiement intégral : ${eur(t.total)}</b><small>Si vous préférez tout régler en une fois.</small></span></label>
         </div>
         <h3 style="font-size:17px;margin:22px 0 12px">Moyen de paiement</h3>
         <div class="radio-cards" style="grid-template-columns:1fr 1fr">
-          <label class="radio-card"><input type="radio" name="provider" value="stripe" ${K.state.payProvider !== 'paypal' ? 'checked' : ''}><span><b>Carte bancaire</b><small>Via Stripe</small></span></label>
-          <label class="radio-card"><input type="radio" name="provider" value="paypal" ${K.state.payProvider === 'paypal' ? 'checked' : ''}><span><b>PayPal</b><small>Compte PayPal</small></span></label>
+          <label class="radio-card"><input type="radio" name="provider" value="virement" ${K.state.payProvider !== 'autre' ? 'checked' : ''}><span><b>Virement bancaire</b><small>Coordonnées envoyées par e-mail</small></span></label>
+          <label class="radio-card"><input type="radio" name="provider" value="autre" ${K.state.payProvider === 'autre' ? 'checked' : ''}><span><b>Autre moyen</b><small>À convenir ensemble</small></span></label>
         </div>
       </div>
       <div class="card">
-        <h2>3. Validation</h2>
-        <label class="check"><input type="checkbox" name="cgv" required> J’ai lu et j’accepte les ${K.link('/cgv', 'conditions générales de vente')} (document à finaliser juridiquement avant toute vente réelle). *</label>
-        <div class="notice" style="margin-top:18px">${I('lock', 18)}<span><b>Mode démonstration :</b> aucune transaction bancaire, aucune facture et aucune commande réelle ne seront créées. Aucune donnée n’est transmise.</span></div>
+        <h2>3. Envoi de la commande</h2>
+        <div class="field" style="margin-bottom:18px"><label for="o-message">Une précision ? (facultatif)</label><textarea class="textarea" id="o-message" name="message" rows="4" placeholder="Délai souhaité, question, contexte…">${esc(d.message || '')}</textarea></div>
+        <label class="check"><input type="checkbox" name="accord" required><span>J’accepte que mes informations soient utilisées pour traiter ma commande (voir la ${K.link('/confidentialite', 'politique de confidentialité')}). *</span></label>
+        <div class="notice jade" style="margin-top:18px">${I('lock', 18)}<span><b>Vous ne payez rien maintenant.</b> Nous vérifions votre commande, puis nous vous écrivons avec les ${K.link('/cgv', 'conditions générales de vente')} et les informations de règlement. Elle devient ferme seulement après votre accord et la réception de l’acompte.</span></div>
         <p class="small" id="o-error" role="alert" style="color:var(--danger-text);margin-top:12px"></p>
-        <button class="btn btn-metal btn-block" type="submit" style="margin-top:18px" id="pay-btn">Simuler le paiement de ${eur(full ? t.total : t.deposit)} ${I('lock', 16)}</button>
+        <button class="btn btn-metal btn-block" type="submit" style="margin-top:18px" id="pay-btn">Envoyer ma commande ${I('send', 16)}</button>
       </div>
     </form>
     <aside class="summary">
@@ -414,7 +412,7 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
         <p class="small" style="margin:8px 0">Pages : ${K.pagesFor(m).map(esc).join(' · ')}</p>
         ${t.items.map(i => `<div class="sum-row"><span>${esc(i.ext.name)}${i.qty > 1 ? ' × ' + i.qty : ''}${i.ext.provider ? `<br><small class="mono">${esc(K.providerLabel(m.id, i.ext))}</small>` : ''}</span><strong>${i.amount ? '+' + eur(i.amount) : 'comprise'}</strong></div>`).join('')}
         <div class="sum-row total"><span>Total</span><strong>${eur(t.total)}</strong></div>
-        <div class="sum-row deposit"><span id="due-label">${full ? 'À régler aujourd’hui' : 'Acompte aujourd’hui (50 %)'}</span><strong id="due-amount">${eur(full ? t.total : t.deposit)}</strong></div>
+        <div class="sum-row deposit"><span id="due-label">${full ? 'Paiement intégral' : 'Acompte (50 %)'}</span><strong id="due-amount">${eur(full ? t.total : t.deposit)}</strong></div>
         <div class="sum-row"><span>Solde avant mise en ligne</span><strong id="due-balance">${eur(full ? 0 : t.balance)}</strong></div>
         <p class="small">${I('clock', 14)} En ligne en ${K.config.delay}, après réception de vos éléments. Garantie technique : ${K.config.warranty}.</p>
         <a href="#/sites/${m.id}" class="btn btn-ghost btn-block" style="margin-top:14px">${I('left', 16)} Modifier ma sélection</a>
@@ -428,21 +426,36 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
         K.$$('input[name="paymode"]').forEach(r => r.addEventListener('change', e => {
           K.state.payMode = e.target.value; K.save();
           const f = e.target.value === 'full';
-          K.$('#due-label').textContent = f ? 'À régler aujourd’hui' : 'Acompte aujourd’hui (50 %)';
+          K.$('#due-label').textContent = f ? 'Paiement intégral' : 'Acompte (50 %)';
           K.$('#due-amount').textContent = eur(f ? t.total : t.deposit);
           K.$('#due-balance').textContent = eur(f ? 0 : t.balance);
-          K.$('#pay-btn').innerHTML = `Simuler le paiement de ${eur(f ? t.total : t.deposit)} ${I('lock', 16)}`;
         }));
         K.$$('input[name="provider"]').forEach(r => r.addEventListener('change', e => { K.state.payProvider = e.target.value; K.save(); }));
-        form.addEventListener('submit', e => {
+        form.addEventListener('submit', async e => {
           e.preventDefault();
-          if (!form.checkValidity()) { K.$('#o-error').textContent = 'Merci de compléter les champs obligatoires et d’accepter les CGV.'; form.reportValidity(); return; }
+          if (!form.checkValidity()) { K.$('#o-error').textContent = 'Merci de compléter les champs obligatoires et de cocher la case.'; form.reportValidity(); return; }
           const f = K.state.payMode === 'full';
-          K.state.order = {
+          K.$('#o-error').textContent = '';
+          const order = {
             number: 'KD-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000)),
             model: m.id, formula: t.formula.name, formulaPrice: t.formula.price, pages: K.pagesFor(m), items: t.items.map(i => ({ name: i.ext.name, qty: i.qty, amount: i.amount, provider: i.ext.provider ? K.providerLabel(m.id, i.ext) : '', where: i.ext.compat ? K.pageName(m, K.whereFor(m, i.ext) || '') : '' })),
-            total: t.total, paid: f ? t.total : t.deposit, balance: f ? 0 : t.balance, mode: K.state.payMode, provider: K.state.payProvider === 'paypal' ? 'PayPal' : 'Carte bancaire (Stripe)'
+            total: t.total, paid: f ? t.total : t.deposit, balance: f ? 0 : t.balance, mode: K.state.payMode, provider: K.state.payProvider === 'autre' ? 'Autre moyen, à convenir' : 'Virement bancaire'
           };
+          /* Envoi de la commande par e-mail ; la page de confirmation ne s'affiche que si l'envoi a réussi */
+          const c = K.formData(form), btn = K.$('#pay-btn');
+          const mail = {
+            commande: order.number, nom: c.nom, email: c.email, telephone: c.telephone, entreprise: c.entreprise, activite: c.activite, ville: c.ville,
+            adresse_facturation: c.facturation, siret: c.siret || 'non indiqué',
+            modele: `${m.name} (${m.code})`, formule: `${order.formula} : ${eur(order.formulaPrice)}`, pages: order.pages.join(', '),
+            extensions: order.items.map(i => `${i.name}${i.qty > 1 ? ' x ' + i.qty : ''}${i.provider ? ' [' + i.provider + ']' : ''}${i.where ? ' (page ' + i.where + ')' : ''} : ${i.amount ? eur(i.amount) : 'comprise'}`).join('\n') || 'aucune',
+            total: eur(order.total), a_regler_en_premier: `${eur(order.paid)} (${f ? 'paiement intégral' : 'acompte de 50 %'})`, solde: eur(order.balance), reglement_souhaite: order.provider, message: c.message || 'aucun'
+          };
+          btn.disabled = true; btn.textContent = 'Envoi en cours…';
+          const r = form.botcheck && form.botcheck.checked ? { ok: true, mode: 'spam' } : await K.sendData(mail, `Nouvelle commande ${order.number} : ${m.name}, ${order.formula}`);
+          btn.disabled = false; btn.innerHTML = `Envoyer ma commande ${I('send', 16)}`;
+          if (!r.ok) return K.sendFailed(r.data);
+          order.sim = r.mode === 'sim'; order.recap = Object.entries(mail).map(([k, v]) => `${k.replace(/_/g, ' ')} : ${v}`).join('\n');
+          K.state.order = order; K.state.draft = {}; K.count && K.count('commande-envoyee', m.name);
           K.save(); K.go('/confirmation');
         });
       }
@@ -455,14 +468,14 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
     if (!o) return K.pages.checkout();
     const m = K.model(o.model);
     return {
-      title: 'Commande confirmée (simulation)', desc: 'Confirmation de commande KAAN DIGITAL (démonstration).',
+      title: 'Commande envoyée', desc: 'Votre commande KAAN DIGITAL est envoyée.',
       html: `
 <section class="confirm">
   <div class="wrap-sm">
     <div class="ok-ring">${I('check', 36)}</div>
-    <span class="sim-tag">Démonstration : aucun paiement, aucun e-mail</span>
-    <h1 style="margin-top:18px"><span class="steel">Merci, votre commande </span><span class="serif-accent">est enregistrée</span></h1>
-    <p class="muted" style="margin-top:14px">Dans le parcours réel, vous recevrez un e-mail de confirmation contenant ce récapitulatif et le lien vers votre questionnaire de personnalisation.</p>
+    ${o.sim ? '<span class="sim-tag">Simulation : aucun e-mail envoyé</span>' : ''}
+    <h1 style="margin-top:18px"><span class="steel">Merci, votre commande </span><span class="serif-accent">est bien envoyée</span></h1>
+    <p class="muted" style="margin-top:14px">Nous la vérifions et nous vous répondons personnellement par e-mail, généralement sous 24 à 48 h ouvrées. Aucun paiement n’a été effectué.</p>
     <div class="card">
       <div class="sum-row"><span>Numéro de commande</span><strong class="mono">${esc(o.number)}</strong></div>
       <div class="sum-row"><span>Modèle</span><strong>${esc(m.name)}</strong></div>
@@ -470,21 +483,27 @@ ${K.pageHero('commande', '<span class="steel">Votre projet </span><span class="s
       <div class="sum-row"><span>Pages</span><strong style="white-space:normal;text-align:right">${o.pages.map(esc).join(' · ')}</strong></div>
       ${o.items.length ? o.items.map(i => `<div class="sum-row"><span>${esc(i.name)}${i.qty > 1 ? ' × ' + i.qty : ''}${i.provider ? ` <small class="mono">(${esc(i.provider)})</small>` : ''}${i.where ? ` <small class="mono">· ${esc(i.where)}</small>` : ''}</span><strong>${i.amount ? '+' + eur(i.amount) : 'comprise'}</strong></div>`).join('') : '<div class="sum-row"><span>Extensions</span><strong>Aucune</strong></div>'}
       <div class="sum-row"><span>Total de la commande</span><strong>${eur(o.total)}</strong></div>
-      <div class="sum-row deposit"><span>${o.mode === 'full' ? 'Paiement intégral simulé' : 'Acompte simulé (50 %)'} · ${esc(o.provider)}</span><strong>${eur(o.paid)}</strong></div>
+      <div class="sum-row deposit"><span>${o.mode === 'full' ? 'Paiement intégral, à régler' : 'Acompte (50 %), à régler'} · ${esc(o.provider)}</span><strong>${eur(o.paid)}</strong></div>
       <div class="sum-row"><span>Solde avant mise en ligne</span><strong>${eur(o.balance)}</strong></div>
     </div>
     <div class="card" style="margin-top:20px">
       <h2 style="font-size:24px">Et maintenant ?</h2>
       <ol class="muted" style="margin:14px 0 0;padding-left:20px;display:grid;gap:8px">
-        <li>Complétez votre questionnaire : une section par page.</li>
+        <li>Vous recevez notre e-mail avec les conditions générales de vente et les informations de règlement. Votre commande devient ferme après votre accord et la réception de l’acompte.</li>
+        <li>Vous remplissez un questionnaire simple, que nous vous envoyons.</li>
         <li>Ouvrez à votre nom les comptes des services de vos extensions (Cal.com, Stripe…) : nous vous guidons.</li>
         <li>Envoyez votre logo, vos photos et vos fichiers volumineux par e-mail.</li>
         <li>Nous créons votre site : en ligne en ${K.config.delay}, après réception de tous vos éléments.</li>
       </ol>
-      <div class="btn-row" style="margin-top:22px"><button class="btn btn-metal" data-action="questionnaire">Compléter mon questionnaire ${I('arrow', 16)}</button><a href="#/" class="btn btn-ghost">Retour à l’accueil</a></div>
+      <div class="btn-row" style="margin-top:22px"><button class="btn btn-metal" id="copy-recap">Copier mon récapitulatif</button><a href="#/" class="btn btn-ghost">Retour à l’accueil</a></div>
     </div>
   </div>
-</section>`
+</section>`,
+      after: () => K.$('#copy-recap').addEventListener('click', e => {
+        const b = e.currentTarget, fini = () => { b.textContent = 'Copié ✓'; };
+        const secours = () => { const x = document.createElement('textarea'); x.value = o.recap; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); fini(); };
+        navigator.clipboard ? navigator.clipboard.writeText(o.recap).then(fini, secours) : secours();
+      })
     };
   };
 

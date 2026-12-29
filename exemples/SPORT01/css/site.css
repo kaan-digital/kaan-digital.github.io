@@ -555,6 +555,14 @@ p{margin:0}
 .cal-note a{color:var(--c-accent);text-decoration:underline}
 @media(max-width:720px){.cal-mois{grid-template-columns:1fr}}
 
+/* v16 (29/12/2026) */
+/* Carte cadeau : le montant choisi reprend la couleur de texte prévue pour l'état actif */
+.cc-m.actif strong,.cc-m.actif span{color:inherit}
+/* Mobile : langues sur une seule ligne (codes seuls) */
+@media(max-width:700px){.langues .wrap{flex-wrap:nowrap}.langues a span,.langues .actif span{display:none}}
+/* Fil Instagram : l'en-tête passe à la ligne au lieu de déborder */
+.fil-tete{flex-wrap:wrap;justify-content:center}
+
 /* DESIGN SPORT01 « Énergie » — surcouche sur la base BAT01
    Sombre et percutant : noir, orange sanguine, typographie massive en capitales,
    formes inclinées, boutons penchés, liserés orange, planning en bandes. */

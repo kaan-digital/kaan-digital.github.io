@@ -18,6 +18,9 @@ KAAN.config = {
   // Formulaires réels (v4) : sans clé, les formulaires restent en SIMULATION
   web3formsKey: 'efd9a52a-e9e1-4a46-82c5-984b6fbca115',          // clé d'accès Web3Forms (gratuit, 250 envois / mois)
   formspreeId: 'xoewkpyg',         // identifiant Formspree de secours (ex. xabcdwxy), utilisé si Web3Forms échoue ou atteint sa limite
+  // Statistiques de visite anonymes, sans cookie (goatcounter.com, gratuit). Mettre ici le code choisi à l'inscription
+  // (ex. 'kaan-digital' pour kaan-digital.goatcounter.com). Vide : aucune statistique.
+  goatcounter: 'kaan-digital',
   instagram: 'https://www.instagram.com/kaan.digital.pro/',
   instagramHandle: 'kaan.digital.pro',
   // Section « Ils nous font confiance » : masquée tant qu'il n'y a pas de vrais avis
@@ -59,7 +62,7 @@ KAAN.basePages = [
   { id: 'avis', name: 'Avis', short: true }
 ];
 
-/* ---------- Modèles = les 20 designs (codes internes, jamais affichés) ----------
+/* ---------- Modèles = les 22 designs (codes internes, jamais affichés) ----------
    rec : extensions conseillées (formule Clé en main), validées le 11/12/2026.
    langs : langues ajoutées par la 07. optShop : 05 en option sur devis. */
 const M = (code, id, name, category, style, ex, job, city, description, fits, examplePages, metier, rec, langs, extra = {}) =>
@@ -86,6 +89,14 @@ KAAN.models = [
     'Sombre et apaisant : bleu nuit profond, beaucoup d’espace, typographie fine et centrée, une lune douce. Pour l’esprit.',
     ['Sophrologue', 'Méditation', 'Hypnose', 'Naturopathe'], ['Accueil', 'Accompagnements', 'À propos', 'Contact', 'Ressources', 'Tarifs', 'Cartes cadeaux', 'Avis', 'Journal', 'FAQ'], ['Planning'],
     ['bookingpay', 'gift', 'language', 'blog', 'newsletter', 'social', 'catalog'], ['EN', 'ES']),
+  M('BIEN03', 'ambre', 'Ambre', 'Bien-être', 'Sombre', 'Maison Soléa', 'Massage et spa', 'Annecy',
+    'Chaud et sensoriel : brun profond, lumière de bougie, formes de galets. Les soins s’empilent comme des pierres chaudes. Pour le corps qui se dépose.',
+    ['Massage', 'Spa', 'Hammam', 'Réflexologie'], ['Accueil', 'Les soins', 'Le lieu', 'Cartes cadeaux', 'Contact', 'Tarifs', 'Produits', 'Galerie', 'Avis', 'FAQ'], [],
+    ['bookingpay', 'gift', 'language', 'newsletter', 'social', 'catalog'], ['EN', 'ES']),
+  M('BIEN04', 'herbier', 'Herbier', 'Bien-être', 'Coloré', 'Les Simples', 'Naturopathie et plantes', 'Nancy',
+    'Frais et végétal : planche d’herbier, plantes dessinées avec leur nom latin, vert tendre, jaune pollen et baie. Le site suit les saisons, et il lui faut très peu de photos.',
+    ['Naturopathe', 'Herboristerie', 'Huiles essentielles', 'Tisanerie'], ['Accueil', 'Consultations', 'Les plantes', 'Ateliers', 'Contact', 'À propos', 'Tarifs', 'Produits', 'Journal', 'Avis', 'FAQ'], ['Les plantes', 'Ateliers'],
+    ['bookingpay', 'language', 'blog', 'newsletter', 'social', 'form', 'catalog'], ['EN']),
   M('SAN01', 'clinique', 'Clinique', 'Santé', 'Épuré', 'Cabinet Horizon', 'Kinésithérapie, rééducation', 'Nantes',
     'Classique et rassurant : blanc et bleu, grille très structurée, barre d’infos (horaires, téléphone), rendez-vous toujours visible. Pour cabinets et centres de soins.',
     ['Kinésithérapeute', 'Infirmier', 'Centre de soins', 'Podologue'], ['Accueil', 'Les soins', 'Le cabinet', 'Galerie', 'Infos pratiques', 'Contact', 'Conseils', 'FAQ'], ['Infos pratiques', 'Conseils'],
@@ -146,7 +157,12 @@ KAAN.models = [
     'Nature et lumineux : ciel, vert forêt et soleil, courbes de niveau, collines, photos et cartes d’activités très arrondies. Pour le sport et les activités en extérieur.',
     ['Éducateur canin', 'Randonnée', 'Club sportif', 'École de danse'], ['Accueil', 'Éducation', 'Planning et tarifs', 'L’équipe', 'Contact', 'Matériel', 'Galerie', 'Cartes cadeaux', 'Actualités', 'Avis', 'FAQ'], ['Planning'],
     ['bookingpay', 'gift', 'language', 'blog', 'newsletter', 'social', 'form', 'catalog'], ['EN'])
-].map((m, i) => Object.assign(m, { available: true, rank: i + 1, added: 20 - i }));
+];
+
+/* ---------- Modèles masqués pour le moment (photos à venir) ----------
+   Pour réafficher un modèle : retirer son code de cette liste. */
+KAAN.hiddenModels = ['BAT02', 'BAT03', 'BEAU02', 'COM02', 'CONSEIL02', 'HEBERG02', 'SPORT02'];
+KAAN.models.forEach((m, i) => Object.assign(m, { available: !KAAN.hiddenModels.includes(m.code), rank: i + 1, added: KAAN.models.length - i }));
 
 KAAN.langNames = { EN: 'anglais', ES: 'espagnol', DE: 'allemand', IT: 'italien', NL: 'néerlandais' };
 
@@ -270,6 +286,7 @@ KAAN.faqs = [
   ['Tarifs', 'Quel est le prix d’un site KAAN DIGITAL ?', 'Nos formules vont de 349 € (Essentiel : 1 à 3 pages) à 899 € (Clé en main : le site d’exemple complet avec ses extensions conseillées), en passant par 499 € (Personnalisé : 1 à 5 pages) et 699 € (Complet : 6 à 8 pages et 3 extensions). Pour un projet particulier, nous établissons un devis sur mesure.'],
   ['Tarifs', 'Dois-je payer la totalité dès la commande ?', 'Non. Vous réglez un acompte de 50 % à la commande, puis le solde après votre validation finale et avant la mise en ligne. Vous pouvez aussi tout régler en une fois.'],
   ['Tarifs', 'Y a-t-il des frais récurrents ?', 'Nos sites sont sans abonnement. Le nom de domaine, l’hébergement éventuel et les services tiers (réservation, paiement…) sont distincts : leurs frais éventuels, à votre nom, vous sont présentés clairement.'],
+  ['Tarifs', 'Puis-je annuler ma commande ?', 'Oui. Dans les 48 heures suivant le paiement de l’acompte, vous êtes intégralement remboursé. Ensuite, l’acompte reste acquis pour le travail engagé.'],
   ['Personnalisation', 'Puis-je modifier la disposition du modèle ?', 'Oui, à partir de la formule Personnalisé : nous pouvons ajouter, supprimer ou réorganiser des sections, en conservant l’identité générale du modèle. La formule Essentiel reprend le modèle tel quel, à vos couleurs, avec votre logo, vos textes et vos photos.'],
   ['Personnalisation', 'Combien de séries de corrections sont incluses ?', 'Deux séries de corrections regroupées (une seule dans la formule Essentiel), après la première proposition.'],
   ['Création', 'Combien de temps faut-il pour créer mon site ?', 'Votre site est en ligne en moins de 21 jours, après réception de tous vos éléments.'],

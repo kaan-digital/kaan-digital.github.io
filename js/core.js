@@ -173,7 +173,13 @@
   K.langLabel = m => (m.langs || []).map(c => c).join(', ');
 
   /* ---------- Routeur (adresses lisibles via #/…) ---------- */
-  K.path = () => decodeURIComponent(location.hash.replace(/^#/, '') || '/');
+  /* Instagram et Facebook ajoutent parfois un suffixe au lien (ex. « #_=_ ») : tout ce qui
+     ne commence pas par « #/ » ouvre l'accueil, au lieu de « Page introuvable ». */
+  K.path = () => {
+    const h = location.hash.replace(/^#/, '');
+    if (!h.startsWith('/')) return '/';
+    try { return decodeURIComponent(h); } catch (e) { return '/'; }
+  };
   K.go = (p) => { if (K.path() === p) { K.render(); window.scrollTo(0, 0); } else location.hash = p; };
   K.link = (to, label, cls = '', attrs = '') => `<a href="#${to}" class="${cls}" ${attrs}>${label}</a>`;
 

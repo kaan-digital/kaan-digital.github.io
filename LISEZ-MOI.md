@@ -1,3 +1,9 @@
+# KAAN WEBSITE v8 (31/12/2026)
+
+> - nouvelle adresse https://kaandigitalpro.com partout (adresse officielle pour Google, partage, sitemap, robots) ;
+> - fichier `CNAME` inclus : il relie le domaine à GitHub, ne jamais le supprimer ;
+> - page `404.html` aux couleurs de KAAN ; un lien abîmé par un réseau social ouvre l'accueil.
+
 # KAAN WEBSITE v7 (29/12/2026)
 
 > - 7 modèles masqués en attendant leurs photos : liste `KAAN.hiddenModels` dans `js/data.js` (retirer un code pour réafficher le modèle) ;
